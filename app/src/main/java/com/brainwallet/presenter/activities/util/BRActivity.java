@@ -1,6 +1,7 @@
 package com.brainwallet.presenter.activities.util;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -8,8 +9,8 @@ import android.os.Handler;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.os.LocaleListCompat;
 import com.brainwallet.BrainwalletApp;
+import com.brainwallet.data.model.Language;
 import com.brainwallet.data.repository.SettingRepository;
 import com.brainwallet.presenter.activities.DisabledActivity;
 import com.brainwallet.tools.animation.BRAnimator;
@@ -19,12 +20,11 @@ import com.brainwallet.tools.security.BRKeyStore;
 import com.brainwallet.tools.util.LitecoinURIHandler;
 import com.brainwallet.tools.security.PostAuth;
 import com.brainwallet.tools.threads.BRExecutor;
+import com.brainwallet.tools.util.Wwc3LocaleHelper;
 import com.brainwallet.constants.BWConstants;
 import com.brainwallet.wallet.BRWalletManager;
 
 import org.koin.java.KoinJavaComponent;
-
-import java.util.Locale;
 
 import timber.log.Timber;
 
@@ -36,11 +36,14 @@ public class BRActivity extends AppCompatActivity {
     private SettingRepository settingRepository = (SettingRepository) KoinJavaComponent.inject(SettingRepository.class).getValue();
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(Wwc3LocaleHelper.INSTANCE.wrapContext(newBase));
+    }
 
-        String languageCode = settingRepository.getCurrentLanguage().getCode();
-        Locale.setDefault(settingRepository.getCurrentLanguage().toLocale());
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageCode));
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        Language currentLanguage = settingRepository.getCurrentLanguage();
+        Wwc3LocaleHelper.INSTANCE.applyLocaleInProcess(this, currentLanguage);
         AppCompatDelegate.setDefaultNightMode(settingRepository.isDarkMode() ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
 
         super.onCreate(savedInstanceState);

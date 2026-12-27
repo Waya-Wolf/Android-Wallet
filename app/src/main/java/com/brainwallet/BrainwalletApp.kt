@@ -13,6 +13,7 @@ import com.brainwallet.presenter.entities.ServiceItems
 import com.brainwallet.tools.listeners.SyncReceiver
 import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.tools.util.Utils
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.constants.BWConstants
 import com.getkeepsafe.relinker.ReLinker
 import com.google.firebase.FirebaseApp
@@ -30,6 +31,7 @@ open class BrainwalletApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Wwc3LocaleHelper.applyLocaleInProcess(this, Wwc3LocaleHelper.getSavedLanguage(this))
         loadNativeLibrary()
         val enableCrashlytics = !Utils.isEmulatorOrDebug(this)
         notificationHandler.setupNotificationChannels(this)

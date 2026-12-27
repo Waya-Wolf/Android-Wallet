@@ -40,15 +40,28 @@ enum class Language(
     ;
 
     companion object {
-        fun find(code: String?): Language = entries.find { it.code == code } ?: ENGLISH
+        fun find(code: String?): Language {
+            val normalized = code?.trim()?.lowercase()?.replace('_', '-').orEmpty()
+            return when {
+                normalized == "id" || normalized == "in" -> INDONESIAN
+                normalized == "pt" || normalized == "pt-br" || normalized == "pt-pt" -> PORTUGUESE
+                normalized == "zh-hans" || normalized == "zh-cn" -> CHINESE_SIMPLIFIED
+                normalized == "zh-hant" || normalized == "zh-tw" -> CHINESE_TRADITIONAL
+                else -> entries.find { it.code.equals(normalized, ignoreCase = true) }
+                    ?: entries.find { normalized.startsWith("${it.code.lowercase()}-") }
+                    ?: ENGLISH
+            }
+        }
     }
 
-    fun toLocale(): Locale {
-        val codes = code.split("-")
-        return if (codes.size == 2) {
-            Locale(codes[0], codes[1])
-        } else {
-            Locale(codes[0])
+    fun toLocale(): Locale = when (this) {
+        PORTUGUESE -> Locale("pt", "BR")
+        INDONESIAN -> Locale("in")
+        CHINESE_SIMPLIFIED -> Locale("zh", "CN")
+        CHINESE_TRADITIONAL -> Locale("zh", "TW")
+        else -> {
+            val codes = code.split("-")
+            if (codes.size == 2) Locale(codes[0], codes[1]) else Locale(codes[0])
         }
     }
 }

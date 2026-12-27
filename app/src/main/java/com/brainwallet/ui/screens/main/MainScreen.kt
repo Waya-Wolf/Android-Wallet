@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -53,6 +54,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.BWConstants.EXPAND_DURATION
 import com.brainwallet.constants.BWConstants.FADE_IN_DURATION
@@ -72,7 +74,9 @@ import com.brainwallet.tools.animation.BRAnimator
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.GitHubUpdateManager
 import com.brainwallet.tools.manager.GitHubUpdateState
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.tools.util.withTheme
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoEvent
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoScreen
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoViewModel
@@ -147,7 +151,7 @@ fun MainScreen(
     settingsViewModel: SettingsViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
-    var selectedTab by remember { mutableStateOf(Wwc3Tab.HOME) }
+    var selectedTab by rememberSaveable { mutableStateOf(Wwc3Tab.HOME) }
     var selectedTxForDetail by remember { mutableStateOf<TxItem?>(null) }
     var showSpvTerminal by remember { mutableStateOf(false) }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -370,7 +374,7 @@ fun MainScreen(
                                     BRClipboardManager.putClipboard(context, address)
                                     android.widget.Toast.makeText(
                                         context,
-                                        com.brainwallet.R.string.Receive_copied,
+                                        Wwc3LocaleHelper.getString(context, R.string.Receive_copied),
                                         android.widget.Toast.LENGTH_SHORT
                                     ).show()
                                 }
@@ -570,9 +574,9 @@ fun MainScreen(
                 title = {
                     androidx.compose.material3.Text(
                         text = if (updateState is GitHubUpdateState.ReadyToInstall) {
-                            "Actualizare gata de instalare"
+                            ww3Str(R.string.ww3_update_dialog_ready_title)
                         } else {
-                            "Actualizare WW3 disponibilă"
+                            ww3Str(R.string.ww3_update_dialog_avail_title)
                         },
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
                     )
@@ -580,7 +584,7 @@ fun MainScreen(
                 text = {
                     androidx.compose.material3.Text(
                         text = buildString {
-                            append("Versiune nouă pe GitHub: ${pendingUpdateRelease.versionName}")
+                            append(ww3Str(R.string.ww3_update_dialog_new_ver, pendingUpdateRelease.versionName))
                             if (pendingUpdateRelease.releaseNotes.isNotBlank()) {
                                 append("\n\n")
                                 append(pendingUpdateRelease.releaseNotes.take(260))
@@ -605,7 +609,11 @@ fun MainScreen(
                         }
                     ) {
                         androidx.compose.material3.Text(
-                            if (updateState is GitHubUpdateState.ReadyToInstall) "Instalează" else "Descarcă"
+                            if (updateState is GitHubUpdateState.ReadyToInstall) {
+                                ww3Str(R.string.ww3_update_action_install)
+                            } else {
+                                ww3Str(R.string.ww3_update_action_download)
+                            }
                         )
                     }
                 },
@@ -615,7 +623,7 @@ fun MainScreen(
                             GitHubUpdateManager.dismissUpdateBanner(context, pendingUpdateRelease.versionCode)
                         }
                     ) {
-                        androidx.compose.material3.Text("Mai târziu")
+                        androidx.compose.material3.Text(ww3Str(R.string.ww3_update_action_later))
                     }
                 }
             )

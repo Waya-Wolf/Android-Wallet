@@ -1,10 +1,10 @@
 {
-  "versionCode": 202506362,
-  "versionName": "v4.14.0-beta2",
-  "tag": "WW3-Wallet-beta2",
-  "apkUrl": "https://github.com/aetherischain/ww3-android-wallet/raw/main/releases/WW3-Wallet-beta2.apk",
-  "apkSizeBytes": 74960789,
-  "sha256": "a0cd2dfc8091035d5e9283ac702ff57320336252d5128377eac7212e1bceb909",
-  "releaseUrl": "https://github.com/aetherischain/ww3-android-wallet/releases/tag/WW3-Wallet-beta2",
-  "notes": "WW3 Wallet beta2 (v4.14.0-beta2): adds STAKE WW3 native SPV UTXO maturity tracking (1440 blocks / 72h), on-chain UTXO split/consolidation builder, optional wayawolfcoind RPC monitor, automatic GitHub Releases/version.json updater with SHA-256 verification, and official WW3 wolf emblem artwork."
+  "versionCode": 202506363,
+  "versionName": "v4.14.0-beta3",
+  "tag": "WW3-Wallet-beta3",
+  "apkUrl": "https://github.com/aetherischain/ww3-android-wallet/raw/main/releases/WW3-Wallet-beta3.apk",
+  "apkSizeBytes": 75303961,
+  "sha256": "92d1bddd61d690cf084e1256d6745f4999d5872b27ecc11624173cca2bfadd32",
+  "releaseUrl": "https://github.com/aetherischain/ww3-android-wallet/releases/tag/WW3-Wallet-beta3",
+  "notes": "WW3 Wallet beta3 (v4.14.0-beta3): fixes in-app language switching across Android 10-16, adds complete 23-language localization across Home, Send, Receive, History, Market, Stake, SPV Terminal, Settings, Onboarding, and GitHub Auto-Updater, plus Portuguese (pt/pt-BR) and Indonesian (in/id) locale resolution."
 }

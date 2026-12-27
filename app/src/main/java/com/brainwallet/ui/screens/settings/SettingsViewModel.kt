@@ -1,8 +1,6 @@
 package com.brainwallet.ui.screens.settings
 
 import android.app.Application
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.viewModelScope
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.Language
@@ -14,6 +12,7 @@ import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.FeeManager
 import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.util.TrustedNode
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.ui.BrainwalletViewModel
 import com.brainwallet.wallet.BRPeerManager
 import com.brainwallet.util.EventBus
@@ -207,11 +206,7 @@ class SettingsViewModel(
             }.let {
                 viewModelScope.launch {
                     languageSwitcherUseCase.switchLanguage(event.language)
-                    AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(
-                            event.language.code
-                        )
-                    )
+                    Wwc3LocaleHelper.applyLocaleInProcess(app, event.language)
                 }
             }
 

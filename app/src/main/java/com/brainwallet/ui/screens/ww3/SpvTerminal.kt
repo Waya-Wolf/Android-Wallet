@@ -61,8 +61,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.brainwallet.R
 import com.brainwallet.tools.manager.BRClipboardManager
 import com.brainwallet.tools.threads.BRExecutor
+import com.brainwallet.tools.util.Wwc3LocaleHelper
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoState
 import com.brainwallet.ui.theme.IBMPlexSans
 import com.brainwallet.ui.theme.ww3Amber
@@ -91,12 +94,12 @@ private enum class SpvLogSeverity {
     ERROR
 }
 
-private enum class SpvLogFilter(val label: String) {
-    ALL("Toate"),
-    P2P("P2P"),
-    BLOCKS("Blocuri"),
-    WALLET("Explorer/Tx"),
-    ERRORS("Erori")
+private enum class SpvLogFilter(val labelRes: Int? = null, val literal: String = "") {
+    ALL(labelRes = R.string.ww3_terminal_filter_all),
+    P2P(literal = "P2P"),
+    BLOCKS(labelRes = R.string.ww3_terminal_filter_blocks),
+    WALLET(labelRes = R.string.ww3_open_explorer),
+    ERRORS(labelRes = R.string.ww3_terminal_filter_errors)
 }
 
 private data class SpvLogLine(
@@ -414,10 +417,10 @@ private fun Wwc3SpvTerminalContent(
         else -> ww3Red
     }
     val statusLabel = when {
-        connectedPeers > 0 && isSynced -> "SINCRONIZAT"
-        connectedPeers > 0 -> "SYNC SPV ${(effectiveProgress * 100).toInt()}%"
-        snapshot.peers.any { it.status == 1 } -> "CONECTARE..."
-        else -> "FĂRĂ PEERI"
+        connectedPeers > 0 && isSynced -> ww3Str(R.string.ww3_terminal_synced)
+        connectedPeers > 0 -> ww3Str(R.string.ww3_terminal_syncing_pct, (effectiveProgress * 100).toInt())
+        snapshot.peers.any { it.status == 1 } -> ww3Str(R.string.ww3_terminal_connecting)
+        else -> ww3Str(R.string.ww3_terminal_no_peers)
     }
 
     Column(
@@ -456,7 +459,7 @@ private fun Wwc3SpvTerminalContent(
                         color = ww3TextPrimary
                     )
                     Text(
-                        text = "Port 9952 · Peer handshake, blocuri & explorer",
+                        text = ww3Str(R.string.ww3_terminal_sub),
                         fontFamily = IBMPlexSans,
                         fontSize = 11.sp,
                         color = ww3TextMuted
@@ -491,7 +494,7 @@ private fun Wwc3SpvTerminalContent(
                     )
                 }
                 IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Închide", tint = ww3TextMuted, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.Close, contentDescription = ww3Str(R.string.ww3_close), tint = ww3TextMuted, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -512,7 +515,7 @@ private fun Wwc3SpvTerminalContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("BLOC SPV / ȚINTĂ", fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = ww3TextMuted)
+                    Text(ww3Str(R.string.ww3_terminal_block_target), fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = ww3TextMuted)
                     Text(
                         text = "#$effectiveCurrent / #${if (targetHeight > 0L) targetHeight else "?"}",
                         fontFamily = FontFamily.Monospace,
@@ -525,7 +528,7 @@ private fun Wwc3SpvTerminalContent(
                     val lastBlockTimeText = if (snapshot.lastBlockTimestamp > 0L) {
                         SimpleDateFormat("dd.MM HH:mm:ss", Locale.US).format(Date(snapshot.lastBlockTimestamp * 1000L))
                     } else "--:--:--"
-                    Text("PROGRES · ULTIMUL BLOC", fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = ww3TextMuted)
+                    Text(ww3Str(R.string.ww3_terminal_prog_last), fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = ww3TextMuted)
                     Text(
                         text = "${(effectiveProgress * 100).toInt()}% · $lastBlockTimeText",
                         fontFamily = FontFamily.Monospace,
@@ -546,7 +549,15 @@ private fun Wwc3SpvTerminalContent(
             )
             val fixedSummary = snapshot.fixedPeer.ifBlank { "Auto Discovery" }
             Text(
-                text = "Peeri cunoscuți: ${snapshot.knownPeersCount} · Activi: $connectedPeers/${snapshot.peers.size} · Orphans: ${snapshot.orphansCount} · Adrese: $walletAddressCount · Mod: $fixedSummary",
+                text = ww3Str(
+                    R.string.ww3_terminal_metrics,
+                    snapshot.knownPeersCount,
+                    connectedPeers,
+                    snapshot.peers.size,
+                    snapshot.orphansCount,
+                    walletAddressCount,
+                    fixedSummary
+                ),
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 color = ww3TextMuted,
@@ -571,7 +582,7 @@ private fun Wwc3SpvTerminalContent(
             ) {
                 Icon(Icons.Rounded.Hub, contentDescription = null, tint = ww3Purple, modifier = Modifier.size(14.dp))
                 Text(
-                    text = "CONEXIUNI P2P (${snapshot.peers.size})",
+                    text = ww3Str(R.string.ww3_terminal_p2p, snapshot.peers.size),
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
@@ -580,7 +591,7 @@ private fun Wwc3SpvTerminalContent(
             }
             if (snapshot.peers.isEmpty()) {
                 Text(
-                    text = "Se inițiază conexiunile TCP către nodurile WWC3 (161.97.124.118, 95.146.94.117, 194.103.107.14 :9952)...",
+                    text = ww3Str(R.string.ww3_terminal_connecting_peers),
                     fontFamily = FontFamily.Monospace,
                     fontSize = 11.sp,
                     color = ww3TextMuted
@@ -688,7 +699,7 @@ private fun Wwc3SpvTerminalContent(
         ) {
             SpvTerminalActionChip(
                 icon = Icons.Rounded.Sync,
-                label = "Reconectare",
+                label = ww3Str(R.string.ww3_terminal_reconnect),
                 tint = ww3Emerald,
                 onClick = {
                     SpvTerminalLogBridge.appendAppLog("CTRL", "Reconectare manuală SPV inițiată...")
@@ -700,7 +711,7 @@ private fun Wwc3SpvTerminalContent(
             )
             SpvTerminalActionChip(
                 icon = Icons.Rounded.Refresh,
-                label = "Rescan",
+                label = ww3Str(R.string.ww3_terminal_rescan),
                 tint = Color(0xFF38BDF8),
                 onClick = {
                     SpvTerminalLogBridge.appendAppLog("CTRL", "Rescan blockchain SPV inițiat...")
@@ -712,7 +723,7 @@ private fun Wwc3SpvTerminalContent(
             )
             SpvTerminalActionChip(
                 icon = Icons.Rounded.Hub,
-                label = "Explorer",
+                label = ww3Str(R.string.ww3_open_explorer),
                 tint = Color(0xFFA78BFA),
                 onClick = {
                     SpvTerminalLogBridge.appendAppLog("EXPLORER", "Verificare manuală tranzacții 5.189.147.158:3030...")
@@ -721,7 +732,7 @@ private fun Wwc3SpvTerminalContent(
             )
             SpvTerminalActionChip(
                 icon = Icons.Rounded.ContentCopy,
-                label = "Copiază",
+                label = ww3Str(R.string.ww3_terminal_copy),
                 tint = ww3TextPrimary,
                 onClick = {
                     val exportText = buildString {
@@ -735,12 +746,16 @@ private fun Wwc3SpvTerminalContent(
                         filteredLogs.forEach { appendLine(it.text) }
                     }
                     BRClipboardManager.putClipboard(context, exportText)
-                    Toast.makeText(context, "Log SPV copiat în clipboard", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        Wwc3LocaleHelper.getString(context, R.string.ww3_terminal_copied),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             )
             SpvTerminalActionChip(
                 icon = Icons.Rounded.DeleteOutline,
-                label = "Curăță",
+                label = ww3Str(R.string.ww3_terminal_clear),
                 tint = ww3Red,
                 onClick = {
                     runCatching { BRPeerManager.getInstance().clearSpvLogs() }
@@ -769,7 +784,7 @@ private fun Wwc3SpvTerminalContent(
                         onClick = { activeFilter = filter },
                         label = {
                             Text(
-                                text = filter.label,
+                                text = filter.labelRes?.let { ww3Str(it) } ?: filter.literal,
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 10.sp
                             )

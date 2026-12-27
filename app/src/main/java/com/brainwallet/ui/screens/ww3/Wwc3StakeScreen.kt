@@ -72,6 +72,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.data.repository.ExternalStakingNodeConfig
 import com.brainwallet.data.repository.ExternalStakingNodeStatus
@@ -84,9 +85,11 @@ import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.security.BiometricAuthHelper
 import com.brainwallet.tools.security.PostAuth
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.tools.util.Wwc3StakeUtxo
 import com.brainwallet.tools.util.Wwc3StakingCalculator
 import com.brainwallet.tools.util.Wwc3StakingSummary
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoState
 import com.brainwallet.ui.composable.passcode.PasscodeIndicator
 import com.brainwallet.ui.composable.passcode.PasscodeKeypad
@@ -176,7 +179,7 @@ fun Wwc3StakeScreen(
             }
             if (nodeConfig.enabled && nodeConfig.url.isNotBlank()) {
                 isCheckingNode = true
-                nodeStatus = Wwc3StakingNodeClient.queryExternalNode(nodeConfig)
+                nodeStatus = Wwc3StakingNodeClient.queryExternalNode(nodeConfig, context)
                 isCheckingNode = false
             }
             isLoading = false
@@ -201,7 +204,7 @@ fun Wwc3StakeScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Wwc3HeaderBar(
-            title = "STAKE",
+            title = ww3Str(R.string.ww3_stake_title),
             highlightedWord = "WW3",
             isDarkMode = isDarkMode,
             onBack = onBack,
@@ -210,7 +213,7 @@ fun Wwc3StakeScreen(
                     if (isLoading) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
                     } else {
-                        Icon(Icons.Rounded.Refresh, contentDescription = "Actualizează UTXO", tint = accent)
+                        Icon(Icons.Rounded.Refresh, contentDescription = ww3Str(R.string.ww3_stake_refresh), tint = accent)
                     }
                 }
             }
@@ -245,7 +248,7 @@ fun Wwc3StakeScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "BALANȚĂ ELIGIBILĂ STAKE",
+                    text = ww3Str(R.string.ww3_stake_eligible_bal),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp,
@@ -262,7 +265,7 @@ fun Wwc3StakeScreen(
                 ) {
                     Icon(Icons.Rounded.Bolt, contentDescription = null, tint = accent, modifier = Modifier.size(13.dp))
                     Text(
-                        text = "${stakingSummary.eligibleCount} UTXO mature",
+                        text = ww3Str(R.string.ww3_stake_mature_count, stakingSummary.eligibleCount),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,
@@ -287,7 +290,7 @@ fun Wwc3StakeScreen(
                 val maturingCoins = BigDecimal(stakingSummary.maturingSat + stakingSummary.unconfirmedSat)
                     .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("ÎN MATURARE", fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
+                    Text(ww3Str(R.string.ww3_stake_maturing), fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
                     Text(
                         text = "${formatWwc3Coins(maturingCoins)} WW3",
                         fontFamily = IBMPlexSans,
@@ -297,7 +300,10 @@ fun Wwc3StakeScreen(
                     )
                     if (stakingSummary.shortestRemainingSec > 0L) {
                         Text(
-                            text = "Deblocare în ~${Wwc3StakingCalculator.formatDurationCompact(stakingSummary.shortestRemainingSec)}",
+                            text = ww3Str(
+                                R.string.ww3_stake_unlock_in,
+                                formatDurationWwc3(stakingSummary.shortestRemainingSec)
+                            ),
                             fontFamily = IBMPlexSans,
                             fontSize = 10.sp,
                             color = secondaryText
@@ -307,7 +313,7 @@ fun Wwc3StakeScreen(
                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                     val rewardCoins = BigDecimal(stakingSummary.blockRewardSat)
                         .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
-                    Text("RECOMPENSĂ PoS / BLOC", fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
+                    Text(ww3Str(R.string.ww3_stake_pos_reward), fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
                     Text(
                         text = "${formatWwc3Coins(rewardCoins)} WW3",
                         fontFamily = IBMPlexSans,
@@ -316,7 +322,11 @@ fun Wwc3StakeScreen(
                         color = accent
                     )
                     val diffLabel = explorerStats?.posDifficulty?.takeIf { it.isNotBlank() }?.let { "PoS Diff: $it" }
-                        ?: if (effectiveHeight > 0L) "Bloc #$effectiveHeight" else "Sincronizare SPV"
+                        ?: if (effectiveHeight > 0L) {
+                            ww3Str(R.string.ww3_home_block_num, effectiveHeight.toInt())
+                        } else {
+                            ww3Str(R.string.ww3_market_connecting)
+                        }
                     Text(diffLabel, fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -335,7 +345,7 @@ fun Wwc3StakeScreen(
         ) {
             Icon(Icons.Rounded.Schedule, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
             Text(
-                text = "WWC3 PoS cere minimum 1440 confirmări (72h) per UTXO. Poți pregăti loturi UTXO on-chain aici sau monitoriza nodul tău full wayawolfcoind.",
+                text = ww3Str(R.string.ww3_stake_info_banner),
                 fontFamily = IBMPlexSans,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
@@ -356,7 +366,7 @@ fun Wwc3StakeScreen(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Rounded.Layers, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
                 Text(
-                    text = "Pregătire loturi UTXO pentru Staking",
+                    text = ww3Str(R.string.ww3_stake_split_title),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
@@ -365,7 +375,7 @@ fun Wwc3StakeScreen(
             }
 
             Text(
-                text = "Împarte sau consolidează monedele în portofelul tău propriu (își resetează vechimea UTXO la confirmare).",
+                text = ww3Str(R.string.ww3_stake_split_desc),
                 fontFamily = IBMPlexSans,
                 fontSize = 11.sp,
                 color = secondaryText
@@ -373,10 +383,10 @@ fun Wwc3StakeScreen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
-                    1 to "1 (Consolidare)",
-                    2 to "2 loturi",
-                    4 to "4 loturi",
-                    8 to "8 loturi"
+                    1 to ww3Str(R.string.ww3_stake_lot_consolidate),
+                    2 to ww3Str(R.string.ww3_stake_lots_n, 2),
+                    4 to ww3Str(R.string.ww3_stake_lots_n, 4),
+                    8 to ww3Str(R.string.ww3_stake_lots_n, 8)
                 ).forEach { (countOption, label) ->
                     val selected = splitCount == countOption
                     FilterChip(
@@ -404,8 +414,8 @@ fun Wwc3StakeScreen(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                label = { Text("Sumă totală (WW3)", fontSize = 12.sp) },
-                placeholder = { Text("ex. 100", fontSize = 12.sp) },
+                label = { Text(ww3Str(R.string.ww3_stake_total_amount), fontSize = 12.sp) },
+                placeholder = { Text(ww3Str(R.string.ww3_stake_amount_hint), fontSize = 12.sp) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 trailingIcon = {
                     Text(
@@ -446,7 +456,7 @@ fun Wwc3StakeScreen(
                 val perChunkCoins = BigDecimal(previewAmounts.last())
                     .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 6, BWConstants.ROUNDING_MODE)
                 Text(
-                    text = "Rezultat: $splitCount × ~${formatWwc3Coins(perChunkCoins)} WW3 către adresele tale din portofel.",
+                    text = ww3Str(R.string.ww3_stake_split_preview, splitCount, formatWwc3Coins(perChunkCoins)),
                     fontFamily = IBMPlexSans,
                     fontSize = 11.sp,
                     color = accent
@@ -466,12 +476,12 @@ fun Wwc3StakeScreen(
                 onClick = {
                     splitError = null
                     if (parsedInputSat <= 0L) {
-                        splitError = "Introdu o sumă validă în WW3."
+                        splitError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_err_invalid_amt)
                         return@Button
                     }
                     val amounts = Wwc3StakingCalculator.buildSplitAmounts(parsedInputSat, splitCount, minOutputSat)
                     if (amounts == null) {
-                        splitError = "Suma este prea mică pentru a fi împărțită în $splitCount loturi."
+                        splitError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_err_too_small, splitCount)
                         return@Button
                     }
                     scope.launch {
@@ -488,7 +498,7 @@ fun Wwc3StakeScreen(
                         }
                         isPreparingSplit = false
                         if (serialized == null) {
-                            splitError = "Fonduri insuficiente sau rețeaua necesită sincronizare pentru taxa tranzacției."
+                            splitError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_err_funds)
                         } else {
                             pendingSplitPayload = parsedInputSat to serialized
                         }
@@ -504,7 +514,11 @@ fun Wwc3StakeScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                 }
                 Text(
-                    text = if (splitCount == 1) "Consolidează UTXO (On-Chain)" else "Împarte în $splitCount loturi Stake",
+                    text = if (splitCount == 1) {
+                        ww3Str(R.string.ww3_stake_btn_consolidate)
+                    } else {
+                        ww3Str(R.string.ww3_stake_btn_split, splitCount)
+                    },
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -535,7 +549,7 @@ fun Wwc3StakeScreen(
                     Icon(Icons.Rounded.Hub, contentDescription = null, tint = ww3Purple, modifier = Modifier.size(18.dp))
                     Column {
                         Text(
-                            text = "Monitor Nod Full (wayawolfcoind) / Pool",
+                            text = ww3Str(R.string.ww3_stake_node_title),
                             fontFamily = IBMPlexSans,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
@@ -543,7 +557,7 @@ fun Wwc3StakeScreen(
                         )
                         Text(
                             text = nodeStatus?.statusMessage?.takeIf { it.isNotBlank() }
-                                ?: if (nodeConfig.enabled) nodeConfig.url else "Opțional: conectare RPC getstakinginfo",
+                                ?: if (nodeConfig.enabled) nodeConfig.url else ww3Str(R.string.ww3_stake_node_opt),
                             fontFamily = IBMPlexSans,
                             fontSize = 11.sp,
                             color = secondaryText,
@@ -570,7 +584,7 @@ fun Wwc3StakeScreen(
                         onValueChange = { nodeConfig = nodeConfig.copy(url = it) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        label = { Text("URL Nod RPC / API (ex. http://192.168.1.10:9951)", fontSize = 11.sp) },
+                        label = { Text(ww3Str(R.string.ww3_stake_node_url), fontSize = 11.sp) },
                         shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = accent,
@@ -585,7 +599,7 @@ fun Wwc3StakeScreen(
                             onValueChange = { nodeConfig = nodeConfig.copy(rpcUser = it) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            label = { Text("RPC User", fontSize = 11.sp) },
+                            label = { Text(ww3Str(R.string.ww3_stake_rpc_user), fontSize = 11.sp) },
                             shape = RoundedCornerShape(10.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = accent,
@@ -600,7 +614,7 @@ fun Wwc3StakeScreen(
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
-                            label = { Text("RPC Parolă", fontSize = 11.sp) },
+                            label = { Text(ww3Str(R.string.ww3_stake_rpc_pass), fontSize = 11.sp) },
                             shape = RoundedCornerShape(10.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = accent,
@@ -616,7 +630,7 @@ fun Wwc3StakeScreen(
                             nodeConfig = nodeConfig.copy(enabled = true)
                             scope.launch {
                                 isCheckingNode = true
-                                nodeStatus = Wwc3StakingNodeClient.queryExternalNode(nodeConfig)
+                                nodeStatus = Wwc3StakingNodeClient.queryExternalNode(nodeConfig, context)
                                 isCheckingNode = false
                             }
                         },
@@ -626,12 +640,17 @@ fun Wwc3StakeScreen(
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), color = accent, strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
                         }
-                        Text("Salvează & Verifică nodul (`getstakinginfo`)", color = accent, fontSize = 12.sp)
+                        Text(ww3Str(R.string.ww3_stake_node_save), color = accent, fontSize = 12.sp)
                     }
                     nodeStatus?.let { st ->
                         if (st.connected) {
+                            val activeStr = if (st.stakingActive) {
+                                ww3Str(R.string.ww3_stake_node_active)
+                            } else {
+                                ww3Str(R.string.ww3_stake_node_waiting)
+                            }
                             Text(
-                                text = "Staking: ${if (st.stakingActive) "ACTIV" else "AȘTEPTARE"} · Weight: ${st.weight} · NetWeight: ${st.netStakeWeight}",
+                                text = ww3Str(R.string.ww3_stake_node_summary, activeStr, st.weight, st.netStakeWeight),
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp,
                                 color = if (st.stakingActive) accent else ww3Amber
@@ -649,7 +668,7 @@ fun Wwc3StakeScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "POZIȚII UTXO (${stakingSummary.utxos.size})",
+                text = ww3Str(R.string.ww3_stake_utxo_list_title, stakingSummary.utxos.size),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
@@ -657,7 +676,7 @@ fun Wwc3StakeScreen(
                 color = secondaryText
             )
             Text(
-                text = "Prag PoS: ≥1440 conf și 72h",
+                text = ww3Str(R.string.ww3_stake_threshold),
                 fontFamily = IBMPlexSans,
                 fontSize = 11.sp,
                 color = secondaryText
@@ -676,14 +695,14 @@ fun Wwc3StakeScreen(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = "Nu există încă UTXO-uri disponibile",
+                    text = ww3Str(R.string.ww3_stake_empty_title),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     color = primaryText
                 )
                 Text(
-                    text = "Primește WW3 pe adresa ta pentru a monitoriza maturitatea de staking.",
+                    text = ww3Str(R.string.ww3_stake_empty_sub),
                     fontFamily = IBMPlexSans,
                     fontSize = 12.sp,
                     color = secondaryText
@@ -696,7 +715,11 @@ fun Wwc3StakeScreen(
                     isDarkMode = isDarkMode,
                     onCopyTx = {
                         BRClipboardManager.putClipboard(context, utxo.txId)
-                        Toast.makeText(context, "TXID copiat", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            context,
+                            Wwc3LocaleHelper.getString(context, R.string.ww3_copied_txid),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     },
                     onOpenExplorer = {
                         openExternalUrl(context, "$WWC3_EXPLORER_URL/tx/${utxo.txId}")
@@ -743,12 +766,16 @@ fun Wwc3StakeScreen(
                 }
                 pendingSplitPayload = null
                 if (ok) {
-                    SpvTerminalLogBridge.appendAppLog("STAKE", "Tranzacție pregătire $splitCount loturi UTXO trimisă.")
-                    Toast.makeText(context, "Tranzacție UTXO Stake trimisă!", Toast.LENGTH_LONG).show()
+                    SpvTerminalLogBridge.appendAppLog("STAKE", "Stake UTXO split tx ($splitCount lots) submitted.")
+                    Toast.makeText(
+                        context,
+                        Wwc3LocaleHelper.getString(context, R.string.ww3_stake_tx_broadcasted, splitCount),
+                        Toast.LENGTH_LONG
+                    ).show()
                     onRefreshWallet()
                     refreshAll()
                 } else {
-                    splitError = "Autentificarea sau trimiterea a eșuat. Reîncearcă."
+                    splitError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_tx_failed)
                 }
             }
         }
@@ -767,14 +794,14 @@ fun Wwc3StakeScreen(
             ) {
                 Icon(Icons.Rounded.Lock, contentDescription = null, tint = accent, modifier = Modifier.size(28.dp))
                 Text(
-                    text = "Confirmă pregătirea UTXO Stake",
+                    text = ww3Str(R.string.ww3_stake_confirm_title),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     color = primaryText
                 )
                 Text(
-                    text = "Introdu codul PIN ($targetPinLen cifre) sau confirmă cu amprenta.",
+                    text = ww3Str(R.string.ww3_stake_confirm_sub, targetPinLen),
                     fontFamily = IBMPlexSans,
                     fontSize = 12.sp,
                     color = secondaryText
@@ -795,8 +822,8 @@ fun Wwc3StakeScreen(
                         PasscodeKeypadEvent.OnBiometric -> {
                             BiometricAuthHelper.authenticate(
                                 context = context,
-                                title = "Confirmă UTXO Stake WW3",
-                                subtitle = "Scanează amprenta pentru a semna tranzacția",
+                                title = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_bio_title),
+                                subtitle = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_bio_sub),
                                 onSuccess = executePublish,
                                 onError = { msg -> if (msg.isNotBlank()) authError = msg }
                             )
@@ -811,7 +838,7 @@ fun Wwc3StakeScreen(
                                     executePublish()
                                 } else {
                                     enteredDigits.clear()
-                                    authError = "Cod PIN incorect"
+                                    authError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_wrong_pin)
                                 }
                             }
                         }
@@ -839,9 +866,9 @@ private fun Wwc3UtxoStakeCard(
         else -> Color(0xFF38BDF8)
     }
     val statusLabel = when {
-        utxo.isEligible -> "MATUR · ELIGIBIL"
-        utxo.isConfirmed -> "MATURARE · ~${Wwc3StakingCalculator.formatDurationCompact(utxo.remainingSeconds)}"
-        else -> "NECONFIRMAT"
+        utxo.isEligible -> ww3Str(R.string.ww3_stake_status_mature)
+        utxo.isConfirmed -> ww3Str(R.string.ww3_stake_status_maturing, formatDurationWwc3(utxo.remainingSeconds))
+        else -> ww3Str(R.string.ww3_stake_status_unconfirmed)
     }
 
     val coins = BigDecimal(utxo.amountSat)
@@ -907,11 +934,11 @@ private fun Wwc3UtxoStakeCard(
             val ageText = when {
                 utxo.isEligible -> "≥72h"
                 utxo.isConfirmed && utxo.ageSeconds > 0L ->
-                    "${Wwc3StakingCalculator.formatDurationCompact(utxo.ageSeconds)}/72h"
+                    "${formatDurationWwc3(utxo.ageSeconds)}/72h"
                 else -> "0m/72h"
             }
             Text(
-                text = "${shortWwc3Address(utxo.address)} · ${utxo.confirmations} conf · $ageText",
+                text = "${shortWwc3AddressUi(utxo.address)} · ${utxo.confirmations} conf · $ageText",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
                 color = secondaryText,
@@ -921,12 +948,26 @@ private fun Wwc3UtxoStakeCard(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = onCopyTx, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = "Copiază TXID", tint = secondaryText, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Rounded.ContentCopy, contentDescription = ww3Str(R.string.ww3_settings_copy_addr), tint = secondaryText, modifier = Modifier.size(15.dp))
                 }
                 IconButton(onClick = onOpenExplorer, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Explorer", tint = accent, modifier = Modifier.size(15.dp))
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = ww3Str(R.string.ww3_open_explorer), tint = accent, modifier = Modifier.size(15.dp))
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun formatDurationWwc3(seconds: Long): String {
+    if (seconds <= 0L) return ww3Str(R.string.ww3_stake_ready)
+    val hours = seconds / 3600L
+    val mins = (seconds % 3600L) / 60L
+    val days = hours / 24L
+    val remHours = hours % 24L
+    return when {
+        days > 0L -> ww3Str(R.string.ww3_duration_days, days.toInt(), remHours.toInt())
+        hours > 0L -> "${hours}h ${mins}m"
+        else -> "${maxOf(mins, 1L)}m"
     }
 }

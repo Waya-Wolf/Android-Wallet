@@ -1,12 +1,12 @@
 package com.brainwallet.ui.screens.welcome
 
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
+import android.app.Application
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.Language
 import com.brainwallet.data.repository.SettingRepository
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.ui.BrainwalletViewModel
 import com.brainwallet.wallet.BRWalletManager
 import com.brainwallet.worker.SyncBlockWorker
@@ -25,7 +25,8 @@ import org.koin.android.annotation.KoinViewModel
 // TODO: revisit this later
 @KoinViewModel
 class WelcomeViewModel(
-    private val settingRepository: SettingRepository
+    private val settingRepository: SettingRepository,
+    private val app: Application
 ) : BrainwalletViewModel<WelcomeEvent>() {
 
     private val _state = MutableStateFlow(WelcomeState())
@@ -92,12 +93,7 @@ class WelcomeViewModel(
             }.let {
                 viewModelScope.launch {
                     settingRepository.save(appSetting.value.copy(languageCode = event.language.code))
-
-                    AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(
-                            event.language.code
-                        )
-                    )
+                    Wwc3LocaleHelper.applyLocaleInProcess(app, event.language)
                 }
             }
 

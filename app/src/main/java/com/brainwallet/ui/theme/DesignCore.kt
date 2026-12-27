@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlurEffect
@@ -17,10 +18,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.brainwallet.data.model.Language
 import com.brainwallet.gameinterface.GameSlot
 import com.brainwallet.gameinterface.LocalGameSlot
+import com.brainwallet.tools.util.LocalLocalizedResources
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import org.koin.compose.getKoin
 
 val LocalLanguageISOCode = staticCompositionLocalOf {
@@ -41,27 +47,40 @@ fun DesignTheme(
     content: @Composable () -> Unit
 ) {
     val view = LocalView.current
+    val context = LocalContext.current
+    val baseConfiguration = LocalConfiguration.current
+    val targetLanguage = remember(languageCode) { Language.find(languageCode) }
+    val localizedConfiguration = remember(baseConfiguration, targetLanguage) {
+        Wwc3LocaleHelper.createLocalizedConfiguration(baseConfiguration, targetLanguage)
+    }
+    val localizedResources = remember(context, targetLanguage, baseConfiguration.uiMode) {
+        Wwc3LocaleHelper.applyLocaleInProcess(context, targetLanguage)
+        Wwc3LocaleHelper.getLocalizedResources(context, targetLanguage.code)
+    }
     val colors = if (isDarkMode) darkScheme else lightScheme
 
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                // Sets the color to transparent
+                window.statusBarColor = Color.Transparent.toArgb()
 
-            // Sets the color to transparent
-            window.statusBarColor = Color.Transparent.toArgb()
-
-            // Adjusts the icon colors (dark icons for light theme, light icons for dark theme)
-            val insetsController = WindowCompat.getInsetsController(window, view)
-            insetsController.isAppearanceLightStatusBars = !isDarkMode
-            insetsController.isAppearanceLightNavigationBars = !isDarkMode
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDarkMode
+                // Adjusts the icon colors (dark icons for light theme, light icons for dark theme)
+                val insetsController = WindowCompat.getInsetsController(window, view)
+                insetsController.isAppearanceLightStatusBars = !isDarkMode
+                insetsController.isAppearanceLightNavigationBars = !isDarkMode
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDarkMode
+            }
         }
     }
 
     CompositionLocalProvider(
         LocalBWColors provides colors,
-        LocalLanguageISOCode provides languageCode,
+        LocalLanguageISOCode provides targetLanguage.code,
         LocalIsDarkModeFlag provides isDarkMode,
+        LocalConfiguration provides localizedConfiguration,
+        LocalLocalizedResources provides localizedResources,
         LocalGameSlot provides getKoin().getOrNull<GameSlot>()
     ) {
         MaterialTheme(

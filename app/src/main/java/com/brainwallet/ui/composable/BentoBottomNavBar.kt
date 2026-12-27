@@ -29,6 +29,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.brainwallet.R
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.screens.ww3.Wwc3Tab
 import com.brainwallet.ui.theme.IBMPlexSans
 import com.brainwallet.ui.theme.ww3BorderDark
@@ -50,11 +52,11 @@ fun BentoBottomNavBar(
     val inactiveColor = if (isDarkMode) ww3TextMuted else Color(0xFF64748B)
 
     val items: List<Triple<Wwc3Tab, String, ImageVector>> = listOf(
-        Triple(Wwc3Tab.HOME, "Acasă", Icons.Rounded.Home),
-        Triple(Wwc3Tab.WALLET, "Portofel", Icons.Outlined.AccountBalanceWallet),
-        Triple(Wwc3Tab.STAKE, "Stake", Icons.Rounded.Layers),
-        Triple(Wwc3Tab.MARKET, "Piață", Icons.Outlined.ShoppingCart),
-        Triple(Wwc3Tab.SETTINGS, "Setări", Icons.Rounded.Settings)
+        Triple(Wwc3Tab.HOME, ww3Str(R.string.ww3_nav_home), Icons.Rounded.Home),
+        Triple(Wwc3Tab.WALLET, ww3Str(R.string.ww3_nav_wallet), Icons.Outlined.AccountBalanceWallet),
+        Triple(Wwc3Tab.STAKE, ww3Str(R.string.ww3_nav_stake), Icons.Rounded.Layers),
+        Triple(Wwc3Tab.MARKET, ww3Str(R.string.ww3_nav_market), Icons.Outlined.ShoppingCart),
+        Triple(Wwc3Tab.SETTINGS, ww3Str(R.string.ww3_nav_settings), Icons.Rounded.Settings)
     )
 
     Column(

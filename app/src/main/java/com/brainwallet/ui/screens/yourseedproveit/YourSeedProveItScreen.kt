@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.brainwallet.R
 import com.brainwallet.navigation.OnNavigate
 import com.brainwallet.navigation.UiEffect
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.composable.BrainwalletScaffold
 import com.brainwallet.ui.composable.BrainwalletTopAppBar
 import com.brainwallet.ui.theme.DesignTheme
@@ -131,9 +132,9 @@ fun YourSeedProveItScreen(
         ) {
             Text(
                 text = if (state.orderCorrected) {
-                    "Frază confirmată!"
+                    ww3Str(R.string.ww3_seed_confirmed_title)
                 } else {
-                    "Confirmă cuvintele de recuperare"
+                    ww3Str(R.string.ww3_seed_confirm_title)
                 },
                 style = MaterialTheme.typography.headlineSmall.copy(
                     fontFamily = IBMPlexSans,
@@ -145,9 +146,9 @@ fun YourSeedProveItScreen(
 
             Text(
                 text = if (state.orderCorrected) {
-                    "Toate cele ${state.correctSeedWords.size} cuvinte au fost introduse corect."
+                    ww3Str(R.string.ww3_seed_confirmed_desc, state.correctSeedWords.size)
                 } else {
-                    "Scrie pe rând cele ${state.correctSeedWords.size} cuvinte salvate la pasul anterior (cu litere mici, fără spații)."
+                    ww3Str(R.string.ww3_seed_confirm_desc, state.correctSeedWords.size)
                 },
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = IBMPlexSans,
@@ -268,7 +269,7 @@ fun YourSeedProveItScreen(
                     )
                 ) {
                     Text(
-                        text = "CONTINUĂ ÎN PORTOFEL",
+                        text = ww3Str(R.string.ww3_seed_continue),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp
                     )

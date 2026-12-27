@@ -5,6 +5,8 @@ import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.CancellationSignal
+import com.brainwallet.R
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import timber.log.Timber
 
 object BiometricAuthHelper {
@@ -24,24 +26,28 @@ object BiometricAuthHelper {
 
     fun authenticate(
         context: Context,
-        title: String = "Autentificare biometrică WW3",
-        subtitle: String = "Confirmă cu amprenta pentru a continua",
-        negativeText: String = "Folosește PIN",
+        title: String? = null,
+        subtitle: String? = null,
+        negativeText: String? = null,
         onSuccess: () -> Unit,
         onError: (String) -> Unit = {}
     ): CancellationSignal? {
         if (!isBiometricAvailable(context)) {
-            onError("Biometria nu este disponibilă sau nu există amprente configurate.")
+            onError(Wwc3LocaleHelper.getString(context, R.string.ww3_bio_unavailable))
             return null
         }
+
+        val resolvedTitle = title ?: Wwc3LocaleHelper.getString(context, R.string.ww3_bio_default_title)
+        val resolvedSubtitle = subtitle ?: Wwc3LocaleHelper.getString(context, R.string.ww3_bio_default_sub)
+        val resolvedNegative = negativeText ?: Wwc3LocaleHelper.getString(context, R.string.ww3_bio_use_pin)
 
         val cancellationSignal = CancellationSignal()
         return runCatching {
             val executor = context.mainExecutor
             val builder = BiometricPrompt.Builder(context)
-                .setTitle(title)
-                .setSubtitle(subtitle)
-                .setNegativeButton(negativeText, executor) { _, _ -> }
+                .setTitle(resolvedTitle)
+                .setSubtitle(resolvedSubtitle)
+                .setNegativeButton(resolvedNegative, executor) { _, _ -> }
 
             builder.build().authenticate(
                 cancellationSignal,

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><resources xmlns:tools="http://schemas.android.com/tools">
     <!-- App name -->
     <string name="app_name" translatable="false">WW3 Wallet</string>
     <!-- Close modal button accessibility label -->
@@ -73,7 +72,7 @@
     <!-- Transaction rejected prompt title -->
     <string name="Prompts.RecommendRescan.title">Transaction Rejected</string>
     <!-- Upgrade PIN prompt body. -->
-    <string name="Prompts.UpgradePin.body">Brainwallet has upgraded to using a 6-digit PIN. Tap here to upgrade.</string>
+    <string name="Prompts.UpgradePin.body">WW3 Wallet uses a 6-digit PIN. Tap here to upgrade.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Upgrade PIN</string>
     <!-- Address copied message. -->
@@ -93,7 +92,7 @@
     <!-- Alert message title -->
     <string name="ReScan.alertTitle">Sync with Blockchain?</string>
     <!-- Syncing explanation -->
-    <string name="ReScan.body2">If a transaction shows as completed on the Litecoin network but not in your Brainwallet.</string>
+    <string name="ReScan.body2">If a transaction shows as completed on the WWC3 network but not in your WW3 Wallet.</string>
     <!-- Syncing explanation -->
     <string name="ReScan.body3">You repeatedly get an error saying your transaction was rejected.</string>
     <!-- Start Sync button label -->
@@ -107,7 +106,7 @@
     <!-- Instructions how to allow the camera access for the app -->
     <string name="Send.cameraUnavailabeMessage.android">Allow camera access in Settings</string>
     <!-- Permission required to access camera -->
-    <string name="Send.cameraUnavailabeTitle.android">Brainwallet is not allowed to access the camera</string>
+    <string name="Send.cameraUnavailabeTitle.android">WW3 Wallet is not allowed to access the camera</string>
     <!-- Invalid address alert title -->
     <string name="Send.invalidAddressTitle">Invalid Address</string>
     <!-- Is rescanning error message -->
@@ -121,7 +120,7 @@
     <!-- Sync blockchain label -->
     <string name="Settings.sync">Sync Blockchain</string>
     <!-- Paper key explanation text. -->
-    <string name="StartPaperPhrase.body">Your paper key is the only way to restore your Brainwallet if your phone is lost, stolen, broken, or upgraded.\n\nWe will show you a list of words to write down on a piece of paper and keep safe.</string>
+    <string name="StartPaperPhrase.body">Your paper key is the only way to restore your WW3 Wallet if your phone is lost, stolen, broken, or upgraded.\n\nWe will show you a list of words to write down on a piece of paper and keep safe.</string>
     <!-- button label -->
     <string name="StartPaperPhrase.buttonTitle">Write Down Paper Key</string>
     <!-- Syncing view header text -->
@@ -153,7 +152,7 @@
     <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
     <string name="TransactionDetails.to">to %1$s</string>
     <!-- Transaction ID header -->
-    <string name="TransactionDetails.txHashHeader">Litecoin Transaction ID</string>
+    <string name="TransactionDetails.txHashHeader">WW3 Transaction ID</string>
     <!-- (this transaction was) Received at this address: -->
     <string name="TransactionDirection.address">Received at this Address</string>
     <!-- (this transaction was) Sent to this address: -->
@@ -171,7 +170,7 @@
     <!-- Device authentication title -->
     <string name="UnlockScreen.touchIdTitle.android">Authentication required</string>
     <!-- PIN creation info. -->
-    <string name="UpdatePin.createInstruction">Your PIN will be used to unlock your Brainwallet and send money.</string>
+    <string name="UpdatePin.createInstruction">Your PIN will be used to unlock WW3 Wallet and send coins.</string>
     <!-- Enter current PIN instruction -->
     <string name="UpdatePin.enterCurrent">Enter your current PIN.</string>
     <string name="URLHandling.copy">Copy</string>
@@ -245,7 +244,7 @@
     <string name="settings_title_app_version">App version:</string>
     <string name="settings_title_sync_metadata">Sync metadata:</string>
     <string name="settings_blockchain_litecoin_button">Sync</string>
-    <string name="settings_blockchain_litecoin_description">Sync duration: >20 min.</string>
+    <string name="settings_blockchain_litecoin_description">Sync duration: &gt;20 min.</string>
     <string name="game_title">Game %1$d:</string>
     <string name="game_buy_price_1" translatable="false">%s</string>
     <string name="game_buy_price_2" translatable="false">%s</string>
@@ -366,4 +365,222 @@
     <string name="peer_toggle_label">Toggle mode</string>
     <string name="mainnet_peer_label">WWC3 Mainnet (SPV)</string>
     <string name="continue_cta">CONFIRM SEND</string>
-</resources>
+
+    <string name="ww3_nav_home">Home</string>
+    <string name="ww3_nav_wallet">Wallet</string>
+    <string name="ww3_nav_stake">Stake</string>
+    <string name="ww3_nav_market">Market</string>
+    <string name="ww3_nav_settings">Settings</string>
+    <string name="ww3_back">Back</string>
+    <string name="ww3_close">Close</string>
+    <string name="ww3_generating_address">Generating address...</string>
+    <string name="ww3_copied_txid">TXID copied</string>
+    <string name="ww3_open_explorer">Explorer</string>
+    <string name="ww3_home_menu">Menu</string>
+    <string name="ww3_home_total_balance">TOTAL BALANCE</string>
+    <string name="ww3_home_toggle_balance">Hide / Show balance</string>
+    <string name="ww3_home_offline">Offline · No internet connection</string>
+    <string name="ww3_home_syncing_pct">Syncing SPV %1$d%% · Block #%2$d</string>
+    <string name="ww3_home_connecting_explorer">Connecting SPV (9952) · Explorer Block #%1$d</string>
+    <string name="ww3_home_connecting_spv">Connecting WWC3 SPV (9952)...</string>
+    <string name="ww3_home_synced_block">SPV Synced · Block #%1$d</string>
+    <string name="ww3_home_last_24h">LAST 24H PERFORMANCE</string>
+    <string name="ww3_home_block_num">Block #%1$d</string>
+    <string name="ww3_home_quick_actions">QUICK ACTIONS</string>
+    <string name="ww3_action_send">Send</string>
+    <string name="ww3_action_receive">Receive</string>
+    <string name="ww3_action_buy">Buy</string>
+    <string name="ww3_action_swap">Swap</string>
+    <string name="ww3_home_stake_banner_title">Stake WW3 (PoS 1440 blocks)</string>
+    <string name="ww3_home_stake_banner_sub">Block reward: %1$s WW3 · UTXO lots</string>
+    <string name="ww3_open_arrow">Open →</string>
+    <string name="ww3_home_recent_tx">RECENT TRANSACTIONS</string>
+    <string name="ww3_view_all">View all</string>
+    <string name="ww3_no_tx_yet">No transactions yet</string>
+    <string name="ww3_your_address_prefix">Your address: %1$s</string>
+    <string name="ww3_tx_unconfirmed">Unconfirmed</string>
+    <string name="ww3_tx_sent">Sent</string>
+    <string name="ww3_tx_received">Received</string>
+    <string name="ww3_tx_completed">Completed</string>
+    <string name="ww3_tx_pending">Pending</string>
+    <string name="ww3_history_title">TRANSACTION HISTORY</string>
+    <string name="ww3_history_search_hint">Search address, amount, or TXID</string>
+    <string name="ww3_filter_label">Filter</string>
+    <string name="ww3_filter_all">All</string>
+    <string name="ww3_filter_received">Received</string>
+    <string name="ww3_filter_sent">Sent</string>
+    <string name="ww3_history_empty_filter">No transactions match this filter.</string>
+    <string name="ww3_view_tx_explorer">View transaction on WWC3 Explorer</string>
+    <string name="ww3_market_title_prefix">MARKET</string>
+    <string name="ww3_market_current_block">Current Block (Explorer)</string>
+    <string name="ww3_market_connecting">Connecting...</string>
+    <string name="ww3_market_algo">Algorithm</string>
+    <string name="ww3_market_ports">P2P Port / Addresses</string>
+    <string name="ww3_market_ports_val">9952 / Prefix W...</string>
+    <string name="ww3_market_est_price">Estimated Price (%1$s)</string>
+    <string name="ww3_market_listed_exchanges">Listed on Qutrade / Cratex</string>
+    <string name="ww3_market_qutrade_title">Buy / Trade on Qutrade</string>
+    <string name="ww3_market_qutrade_sub">Open WW3 markets on Qutrade Exchange</string>
+    <string name="ww3_market_cratex_title">Cratex Exchange</string>
+    <string name="ww3_market_cratex_sub">External Waya Wolf Coin V3 market</string>
+    <string name="ww3_market_explorer_title">WWC3 Block Explorer Live</string>
+    <string name="ww3_market_copy_addr">Copy my address: %1$s</string>
+    <string name="ww3_settings_title">ACCOUNT SETTINGS</string>
+    <string name="ww3_settings_wallet_name">WW3 SPV Wallet</string>
+    <string name="ww3_settings_copy_addr">Copy address</string>
+    <string name="ww3_settings_security">Security (PIN, Fingerprint)</string>
+    <string name="ww3_settings_biometric_title">Fingerprint unlock &amp; send</string>
+    <string name="ww3_settings_biometric_ready">Enabled on device</string>
+    <string name="ww3_settings_biometric_missing">No fingerprint enrolled on device</string>
+    <string name="ww3_settings_change_pin">Change PIN (6)</string>
+    <string name="ww3_settings_lock">Lock</string>
+    <string name="ww3_settings_backup_seed">Backup recovery phrase</string>
+    <string name="ww3_settings_networks">Networks &amp; Nodes</string>
+    <string name="ww3_settings_trusted_undefined">Unset</string>
+    <string name="ww3_settings_trusted_peer">Use dedicated node (Trusted Peer)</string>
+    <string name="ww3_settings_current_block">Current block: #%1$d</string>
+    <string name="ww3_settings_rescan_spv">Rescan SPV</string>
+    <string name="ww3_settings_open_terminal">Live SPV Terminal (Sync &amp; Peers)</string>
+    <string name="ww3_settings_default_fee">Default Network Fee</string>
+    <string name="ww3_fee_low">Low</string>
+    <string name="ww3_fee_medium">Medium</string>
+    <string name="ww3_fee_high">Fast</string>
+    <string name="ww3_settings_terminal_row">SPV Terminal (Sync &amp; Peers)</string>
+    <string name="ww3_settings_updates_row">GitHub Updates (Auto-Update)</string>
+    <string name="ww3_update_ready_badge">Ready: %1$s</string>
+    <string name="ww3_update_new_badge">New: %1$s</string>
+    <string name="ww3_update_checking_short">Checking...</string>
+    <string name="ww3_update_current_ver">Current version: %1$s (%2$d)</string>
+    <string name="ww3_update_source">Source: %1$s/%2$s</string>
+    <string name="ww3_update_auto_check">Auto check on startup</string>
+    <string name="ww3_update_auto_download">Auto download new APK</string>
+    <string name="ww3_update_downloading">Downloading %1$s: %2$d%%</string>
+    <string name="ww3_update_install_btn">Install %1$s</string>
+    <string name="ww3_update_download_btn">Download %1$s</string>
+    <string name="ww3_update_uptodate">You already have the latest version (%1$s).</string>
+    <string name="ww3_update_checking_releases">Checking GitHub Releases...</string>
+    <string name="ww3_update_check_now">Check for updates now</string>
+    <string name="ww3_settings_language_row">Language</string>
+    <string name="ww3_settings_theme_row">Theme (Dark/Light)</string>
+    <string name="ww3_settings_help_row">Help &amp; Support</string>
+    <string name="ww3_language_sheet_title">Language</string>
+    <string name="ww3_currency_link">Currency: %1$s →</string>
+    <string name="ww3_currency_sheet_title">Display Currency (Fiat)</string>
+    <string name="ww3_update_dialog_ready_title">Update ready to install</string>
+    <string name="ww3_update_dialog_avail_title">WW3 update available</string>
+    <string name="ww3_update_dialog_new_ver">New version on GitHub: %1$s</string>
+    <string name="ww3_update_action_install">Install</string>
+    <string name="ww3_update_action_download">Download</string>
+    <string name="ww3_update_action_later">Later</string>
+    <string name="ww3_update_err_check">Could not check updates on GitHub.</string>
+    <string name="ww3_update_err_http">HTTP %1$d downloading APK</string>
+    <string name="ww3_update_err_empty">Empty response downloading APK</string>
+    <string name="ww3_update_err_sha">APK SHA-256 checksum failed.</string>
+    <string name="ww3_update_err_pkg">Downloaded APK does not match %1$s.</string>
+    <string name="ww3_update_err_dl">Error downloading update</string>
+    <string name="ww3_update_perm_install">Allow installing updates from WW3 Wallet source.</string>
+    <string name="ww3_update_err_installer">Could not launch installer: %1$s</string>
+    <string name="ww3_stake_title">STAKE</string>
+    <string name="ww3_stake_refresh">Refresh UTXOs</string>
+    <string name="ww3_stake_eligible_bal">ELIGIBLE STAKE BALANCE</string>
+    <string name="ww3_stake_mature_count">%1$d mature UTXOs</string>
+    <string name="ww3_stake_maturing">MATURING</string>
+    <string name="ww3_stake_unlock_in">Unlocks in ~%1$s</string>
+    <string name="ww3_stake_pos_reward">PoS REWARD / BLOCK</string>
+    <string name="ww3_stake_info_banner">WWC3 PoS requires at least 1440 confirmations (72h) per UTXO. Prepare UTXO lots on-chain here or monitor your full wayawolfcoind node.</string>
+    <string name="ww3_stake_split_title">Prepare UTXO Lots for Staking</string>
+    <string name="ww3_stake_split_desc">Split or consolidate coins inside your own wallet (resets UTXO age upon confirmation).</string>
+    <string name="ww3_stake_lot_consolidate">1 (Consolidate)</string>
+    <string name="ww3_stake_lots_n">%1$d lots</string>
+    <string name="ww3_stake_total_amount">Total amount (WW3)</string>
+    <string name="ww3_stake_amount_hint">e.g. 100</string>
+    <string name="ww3_stake_split_preview">Result: %1$d × ~%2$s WW3 to your wallet addresses.</string>
+    <string name="ww3_stake_err_invalid_amt">Enter a valid WW3 amount.</string>
+    <string name="ww3_stake_err_too_small">Amount is too small to split into %1$d lots.</string>
+    <string name="ww3_stake_err_funds">Insufficient funds or network needs sync for tx fee.</string>
+    <string name="ww3_stake_btn_consolidate">Consolidate UTXOs (On-Chain)</string>
+    <string name="ww3_stake_btn_split">Split into %1$d Stake lots</string>
+    <string name="ww3_stake_node_title">Full Node (wayawolfcoind) / Pool Monitor</string>
+    <string name="ww3_stake_node_opt">Optional: connect RPC getstakinginfo</string>
+    <string name="ww3_stake_node_url">RPC / API Node URL (e.g. http://192.168.1.10:9951)</string>
+    <string name="ww3_stake_rpc_user">RPC User</string>
+    <string name="ww3_stake_rpc_pass">RPC Password</string>
+    <string name="ww3_stake_node_save">Save &amp; Check node (getstakinginfo)</string>
+    <string name="ww3_stake_node_active">ACTIVE</string>
+    <string name="ww3_stake_node_waiting">WAITING</string>
+    <string name="ww3_stake_node_summary">Staking: %1$s · Weight: %2$d · NetWeight: %3$d</string>
+    <string name="ww3_stake_utxo_list_title">UTXO POSITIONS (%1$d)</string>
+    <string name="ww3_stake_threshold">PoS Threshold: ≥1440 conf &amp; 72h</string>
+    <string name="ww3_stake_empty_title">No UTXOs available yet</string>
+    <string name="ww3_stake_empty_sub">Receive WW3 at your address to track staking maturity.</string>
+    <string name="ww3_stake_confirm_title">Confirm UTXO Stake Preparation</string>
+    <string name="ww3_stake_confirm_sub">Enter your PIN (%1$d digits) or confirm with fingerprint.</string>
+    <string name="ww3_stake_wrong_pin">Incorrect PIN code</string>
+    <string name="ww3_stake_bio_title">Confirm WW3 Stake UTXO</string>
+    <string name="ww3_stake_bio_sub">Scan fingerprint to sign transaction</string>
+    <string name="ww3_stake_tx_broadcasted">Stake UTXO transaction broadcast (%1$d lots).</string>
+    <string name="ww3_stake_tx_failed">Could not broadcast transaction.</string>
+    <string name="ww3_stake_status_mature">MATURE · ELIGIBLE</string>
+    <string name="ww3_stake_status_maturing">MATURING · ~%1$s</string>
+    <string name="ww3_stake_status_unconfirmed">UNCONFIRMED</string>
+    <string name="ww3_stake_ready">Ready</string>
+    <string name="ww3_duration_days">%1$dd %2$dh</string>
+    <string name="ww3_home_mainnet">WWC3 Mainnet</string>
+    <string name="ww3_node_err_url">Enter RPC node URL (e.g. http://IP:9951) or API server.</string>
+    <string name="ww3_node_rpc_active">RPC node active · Staking started</string>
+    <string name="ww3_node_rpc_wait">RPC node connected · Waiting maturity/unlock</string>
+    <string name="ww3_node_rpc_err">RPC Error: %1$s</string>
+    <string name="ww3_node_rpc_401">RPC authentication rejected (401): check user/password.</string>
+    <string name="ww3_node_rest_unavail">Server unavailable (HTTP %1$d)</string>
+    <string name="ww3_node_rest_ok">Connected to external staking server</string>
+    <string name="ww3_node_conn_fail">Connection failed: %1$s</string>
+    <string name="ww3_receive_title">RECEIVE WW3</string>
+    <string name="ww3_receive_addr_label">YOUR WAYA WOLF COIN V3 ADDRESS</string>
+    <string name="ww3_receive_copy">Copy address</string>
+    <string name="ww3_receive_share">Share</string>
+    <string name="ww3_receive_share_chooser">Share WW3 address</string>
+    <string name="ww3_send_header">SEND</string>
+    <string name="ww3_send_recipient_hdr">RECIPIENT ADDRESS (OR SCAN QR)</string>
+    <string name="ww3_send_addr_hint">W... (WW3 address)</string>
+    <string name="ww3_send_paste_cd">Paste address</string>
+    <string name="ww3_send_scan_cd">Scan QR</string>
+    <string name="ww3_send_amount_hdr">WW3 AMOUNT</string>
+    <string name="ww3_send_est_fiat_hdr">ESTIMATED AMOUNT IN %1$s</string>
+    <string name="ww3_send_fee_hdr">NETWORK FEE</string>
+    <string name="ww3_send_fee_cur_low">Network Fee · Low</string>
+    <string name="ww3_send_fee_cur_reg">Network Fee · Medium</string>
+    <string name="ww3_send_fee_cur_high">Network Fee · Fast</string>
+    <string name="ww3_send_fee_opt_low">Low (Economy)</string>
+    <string name="ww3_send_fee_opt_reg">Medium (Regular)</string>
+    <string name="ww3_send_fee_opt_high">Fast (Priority)</string>
+    <string name="ww3_send_memo_hint">Note / Memo (optional)</string>
+    <string name="ww3_send_bio_title">Confirm WW3 Send</string>
+    <string name="ww3_bio_default_title">WW3 Biometric Authentication</string>
+    <string name="ww3_bio_default_sub">Confirm with fingerprint to continue</string>
+    <string name="ww3_bio_use_pin">Use PIN</string>
+    <string name="ww3_bio_unavailable">Biometrics unavailable or no fingerprint enrolled.</string>
+    <string name="ww3_welcome_subtitle">Decentralized mobile wallet for WWC3 network (HMQ1725 · Port 9952)</string>
+    <string name="ww3_welcome_bullets">• Direct SPV verification without central servers\n• 12-word recovery phrase stays on your phone\n• Native WW3 addresses (W...), QR &amp; custom node</string>
+    <string name="ww3_seed_confirmed_title">Phrase confirmed!</string>
+    <string name="ww3_seed_confirm_title">Confirm recovery words</string>
+    <string name="ww3_seed_confirmed_desc">All %1$d words were entered correctly.</string>
+    <string name="ww3_seed_confirm_desc">Type each of the %1$d words saved in the previous step (lowercase, no spaces).</string>
+    <string name="ww3_seed_continue">CONTINUE TO WALLET</string>
+    <string name="ww3_terminal_synced">SYNCED</string>
+    <string name="ww3_terminal_syncing_pct">SPV SYNC %1$d%%</string>
+    <string name="ww3_terminal_connecting">CONNECTING...</string>
+    <string name="ww3_terminal_no_peers">NO PEERS</string>
+    <string name="ww3_terminal_sub">Port 9952 · Peer handshake, blocks &amp; explorer</string>
+    <string name="ww3_terminal_block_target">SPV BLOCK / TARGET</string>
+    <string name="ww3_terminal_prog_last">PROGRESS · LAST BLOCK</string>
+    <string name="ww3_terminal_metrics">Known peers: %1$d · Active: %2$d/%3$d · Orphans: %4$d · Addrs: %5$d · Mode: %6$s</string>
+    <string name="ww3_terminal_p2p">P2P CONNECTIONS (%1$d)</string>
+    <string name="ww3_terminal_connecting_peers">Opening TCP connections to WWC3 nodes (161.97.124.118, 95.146.94.117, 194.103.107.14 :9952)...</string>
+    <string name="ww3_terminal_reconnect">Reconnect</string>
+    <string name="ww3_terminal_rescan">Rescan</string>
+    <string name="ww3_terminal_copy">Copy</string>
+    <string name="ww3_terminal_clear">Clear</string>
+    <string name="ww3_terminal_copied">SPV log copied to clipboard</string>
+    <string name="ww3_terminal_filter_all">All</string>
+    <string name="ww3_terminal_filter_blocks">Blocks</string>
+    <string name="ww3_terminal_filter_errors">Errors</string></resources>

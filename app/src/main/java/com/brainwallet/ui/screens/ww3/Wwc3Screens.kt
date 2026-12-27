@@ -118,7 +118,9 @@ import com.brainwallet.tools.manager.GitHubUpdateManager
 import com.brainwallet.tools.manager.GitHubUpdateState
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
 import com.brainwallet.tools.util.TrustedNode
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.tools.util.Wwc3StakingCalculator
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoState
 import com.brainwallet.ui.bentosections.transactionbento.subscreens.TransactionDetail
 import com.brainwallet.ui.screens.main.MainScreenState
@@ -190,14 +192,18 @@ fun formatWwc3Coins(coins: BigDecimal): String {
     return df.format(coins)
 }
 
-fun shortWwc3Address(address: String?): String {
+fun shortWwc3Address(address: String?, emptyLabel: String = "..."): String {
     val clean = address.orEmpty().trim()
     return when {
-        clean.isBlank() -> "Se generează adresa..."
+        clean.isBlank() -> emptyLabel
         clean.length <= 16 -> clean
         else -> "${clean.take(8)}...${clean.takeLast(6)}"
     }
 }
+
+@Composable
+fun shortWwc3AddressUi(address: String?): String =
+    shortWwc3Address(address, ww3Str(R.string.ww3_generating_address))
 
 internal fun openExternalUrl(context: Context, url: String) {
     runCatching {
@@ -251,7 +257,7 @@ fun Wwc3HomeDashboard(
             IconButton(onClick = onMenuClick) {
                 Icon(
                     imageVector = Icons.Rounded.Menu,
-                    contentDescription = "Menu",
+                    contentDescription = ww3Str(R.string.ww3_home_menu),
                     tint = primaryText
                 )
             }
@@ -313,7 +319,7 @@ fun Wwc3HomeDashboard(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.AccountBalanceWallet,
-                        contentDescription = "Primește WW3",
+                        contentDescription = ww3Str(R.string.ww3_receive_title),
                         tint = accent,
                         modifier = Modifier.size(20.dp)
                     )
@@ -367,7 +373,7 @@ fun Wwc3HomeDashboard(
                 ) {
                     Spacer(modifier = Modifier.size(24.dp))
                     Text(
-                        text = "TOTAL BALANCE",
+                        text = ww3Str(R.string.ww3_home_total_balance),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.Medium,
                         fontSize = 12.sp,
@@ -376,7 +382,7 @@ fun Wwc3HomeDashboard(
                     )
                     Icon(
                         imageVector = if (hideBalance) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                        contentDescription = "Ascunde / Afișează sold",
+                        contentDescription = ww3Str(R.string.ww3_home_toggle_balance),
                         tint = secondaryText,
                         modifier = Modifier
                             .size(20.dp)
@@ -413,14 +419,14 @@ fun Wwc3HomeDashboard(
                 // Real SPV Status Pill
                 val syncPercent = (balanceState.syncProgress * 100f).coerceIn(0f, 100f).toInt()
                 val statusText = when {
-                    !mainState.isInternetReachable -> "Offline · Lipsă conexiune internet"
+                    !mainState.isInternetReachable -> ww3Str(R.string.ww3_home_offline)
                     balanceState.brainwalletIsSyncing && balanceState.currentBlockHeight > 0 ->
-                        "Sincronizare SPV $syncPercent% · Bloc #${balanceState.currentBlockHeight}"
+                        ww3Str(R.string.ww3_home_syncing_pct, syncPercent, balanceState.currentBlockHeight)
                     balanceState.brainwalletIsSyncing && latestHeight > 0 ->
-                        "Conectare SPV (9952) · Explorer Bloc #$latestHeight"
+                        ww3Str(R.string.ww3_home_connecting_explorer, latestHeight)
                     balanceState.brainwalletIsSyncing ->
-                        "Conectare SPV WWC3 (9952)..."
-                    else -> "SPV Sincronizat · Bloc #$latestHeight"
+                        ww3Str(R.string.ww3_home_connecting_spv)
+                    else -> ww3Str(R.string.ww3_home_synced_block, latestHeight)
                 }
                 val dotColor = when {
                     !mainState.isInternetReachable -> ww3Red
@@ -483,7 +489,7 @@ fun Wwc3HomeDashboard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "LAST 24H PERFORMANCE",
+                    text = ww3Str(R.string.ww3_home_last_24h),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
@@ -491,7 +497,11 @@ fun Wwc3HomeDashboard(
                     color = secondaryText
                 )
                 Text(
-                    text = if (latestHeight > 0) "Bloc #$latestHeight" else "WWC3 Mainnet",
+                    text = if (latestHeight > 0) {
+                        ww3Str(R.string.ww3_home_block_num, latestHeight)
+                    } else {
+                        ww3Str(R.string.ww3_home_mainnet)
+                    },
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.Medium,
                     fontSize = 11.sp,
@@ -515,7 +525,7 @@ fun Wwc3HomeDashboard(
         // QUICK ACTIONS
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "QUICK ACTIONS",
+                text = ww3Str(R.string.ww3_home_quick_actions),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
@@ -527,7 +537,7 @@ fun Wwc3HomeDashboard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 QuickActionTile(
-                    label = "Trimite",
+                    label = ww3Str(R.string.ww3_action_send),
                     icon = Icons.AutoMirrored.Rounded.CallMade,
                     tint = accent,
                     isDarkMode = isDarkMode,
@@ -535,7 +545,7 @@ fun Wwc3HomeDashboard(
                     modifier = Modifier.weight(1f)
                 )
                 QuickActionTile(
-                    label = "Primește",
+                    label = ww3Str(R.string.ww3_action_receive),
                     icon = Icons.Rounded.ArrowDownward,
                     tint = accent,
                     isDarkMode = isDarkMode,
@@ -543,7 +553,7 @@ fun Wwc3HomeDashboard(
                     modifier = Modifier.weight(1f)
                 )
                 QuickActionTile(
-                    label = "Cumpără",
+                    label = ww3Str(R.string.ww3_action_buy),
                     icon = Icons.Outlined.ShoppingCart,
                     tint = secondaryText,
                     isDarkMode = isDarkMode,
@@ -551,7 +561,7 @@ fun Wwc3HomeDashboard(
                     modifier = Modifier.weight(1f)
                 )
                 QuickActionTile(
-                    label = "Schimbă",
+                    label = ww3Str(R.string.ww3_action_swap),
                     icon = Icons.Rounded.SwapHoriz,
                     tint = accent,
                     isDarkMode = isDarkMode,
@@ -593,14 +603,14 @@ fun Wwc3HomeDashboard(
                 }
                 Column {
                     Text(
-                        text = "Stake WW3 (PoS 1440 blocuri)",
+                        text = ww3Str(R.string.ww3_home_stake_banner_title),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         color = primaryText
                     )
                     Text(
-                        text = "Recompensă bloc: $rewardPreview WW3 · Loturi UTXO",
+                        text = ww3Str(R.string.ww3_home_stake_banner_sub, rewardPreview),
                         fontFamily = IBMPlexSans,
                         fontSize = 11.sp,
                         color = secondaryText,
@@ -610,7 +620,7 @@ fun Wwc3HomeDashboard(
                 }
             }
             Text(
-                text = "Deschide →",
+                text = ww3Str(R.string.ww3_open_arrow),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -626,7 +636,7 @@ fun Wwc3HomeDashboard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "RECENT TRANSACTIONS",
+                    text = ww3Str(R.string.ww3_home_recent_tx),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
@@ -634,7 +644,7 @@ fun Wwc3HomeDashboard(
                     color = secondaryText
                 )
                 Text(
-                    text = "Vezi tot",
+                    text = ww3Str(R.string.ww3_view_all),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
@@ -656,14 +666,14 @@ fun Wwc3HomeDashboard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "Nicio tranzacție încă",
+                        text = ww3Str(R.string.ww3_no_tx_yet),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
                         color = primaryText
                     )
                     Text(
-                        text = "Adresa ta: ${shortWwc3Address(receiveAddress)}",
+                        text = ww3Str(R.string.ww3_your_address_prefix, shortWwc3AddressUi(receiveAddress)),
                         fontFamily = IBMPlexSans,
                         fontSize = 12.sp,
                         color = secondaryText
@@ -811,13 +821,14 @@ fun Wwc3TransactionCard(
     val isConfirmed = txItem.blockHeight in 1 until Int.MAX_VALUE &&
         (currentBlockHeight <= 0 || (currentBlockHeight - txItem.blockHeight + 1) >= 2)
 
-    val formattedDate = remember(txItem.timeStamp) {
-        if (txItem.timeStamp <= 0L) "Neconfirmată"
+    val unconfirmedText = ww3Str(R.string.ww3_tx_unconfirmed)
+    val formattedDate = remember(txItem.timeStamp, unconfirmedText) {
+        if (txItem.timeStamp <= 0L) unconfirmedText
         else SimpleDateFormat("dd MMM · HH:mm", Locale.getDefault()).format(Date(txItem.timeStamp * 1000L))
     }
 
     val rawAddress = if (wasSent) txItem.to?.firstOrNull() else txItem.from?.firstOrNull() ?: txItem.to?.firstOrNull()
-    val directionTitle = if (wasSent) "Trimis" else "Primit"
+    val directionTitle = if (wasSent) ww3Str(R.string.ww3_tx_sent) else ww3Str(R.string.ww3_tx_received)
     val primaryText = wwc3PrimaryText(isDarkMode)
     val secondaryText = wwc3SecondaryText(isDarkMode)
     val accent = if (isDarkMode) ww3Emerald else ww3EmeraldDark
@@ -859,7 +870,7 @@ fun Wwc3TransactionCard(
                 color = primaryText
             )
             Text(
-                text = "$formattedDate · ${shortWwc3Address(rawAddress)}",
+                text = "$formattedDate · ${shortWwc3AddressUi(rawAddress)}",
                 fontFamily = IBMPlexSans,
                 fontSize = 12.sp,
                 color = secondaryText,
@@ -879,7 +890,7 @@ fun Wwc3TransactionCard(
                 color = if (wasSent) primaryText else accent
             )
             Text(
-                text = if (isConfirmed) "Finalizat" else "În așteptare",
+                text = if (isConfirmed) ww3Str(R.string.ww3_tx_completed) else ww3Str(R.string.ww3_tx_pending),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.Medium,
                 fontSize = 11.sp,
@@ -910,7 +921,7 @@ fun Wwc3HeaderBar(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Înapoi",
+                    contentDescription = ww3Str(R.string.ww3_back),
                     tint = primaryText
                 )
             }
@@ -988,7 +999,7 @@ fun Wwc3HistoryScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Wwc3HeaderBar(
-            title = "TRANSACTION HISTORY",
+            title = ww3Str(R.string.ww3_history_title),
             isDarkMode = isDarkMode,
             onBack = onBack,
             trailing = {
@@ -1014,7 +1025,7 @@ fun Wwc3HistoryScreen(
                 onValueChange = { query = it },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
-                placeholder = { Text("Caută adresă, sumă sau TXID", fontSize = 13.sp, color = secondaryText) },
+                placeholder = { Text(ww3Str(R.string.ww3_history_search_hint), fontSize = 13.sp, color = secondaryText) },
                 leadingIcon = {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = secondaryText)
                 },
@@ -1043,15 +1054,15 @@ fun Wwc3HistoryScreen(
                     },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.DateRange, contentDescription = "Filtru", tint = accent)
+                Icon(Icons.Rounded.DateRange, contentDescription = ww3Str(R.string.ww3_filter_label), tint = accent)
             }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
-                HistoryDirectionFilter.ALL to "Toate",
-                HistoryDirectionFilter.RECEIVED to "Primit",
-                HistoryDirectionFilter.SENT to "Trimis"
+                HistoryDirectionFilter.ALL to ww3Str(R.string.ww3_filter_all),
+                HistoryDirectionFilter.RECEIVED to ww3Str(R.string.ww3_filter_received),
+                HistoryDirectionFilter.SENT to ww3Str(R.string.ww3_filter_sent)
             ).forEach { (option, title) ->
                 FilterChip(
                     selected = filter == option,
@@ -1075,7 +1086,7 @@ fun Wwc3HistoryScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Nu există tranzacții care corespund filtrului.",
+                    text = ww3Str(R.string.ww3_history_empty_filter),
                     fontFamily = IBMPlexSans,
                     fontSize = 14.sp,
                     color = secondaryText
@@ -1124,7 +1135,7 @@ fun Wwc3HistoryScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Vezi tranzacția în Explorer WWC3", fontWeight = FontWeight.Bold)
+                    Text(ww3Str(R.string.ww3_view_tx_explorer), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1155,7 +1166,7 @@ fun Wwc3MarketScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Wwc3HeaderBar(
-            title = "PIAȚĂ",
+            title = ww3Str(R.string.ww3_market_title_prefix),
             highlightedWord = "WW3",
             isDarkMode = isDarkMode,
             onBack = onBack
@@ -1177,15 +1188,25 @@ fun Wwc3MarketScreen(
                 fontSize = 18.sp,
                 color = primaryText
             )
-            Wwc3MarketMetricRow("Bloc curent (Explorer)", if (latestHeight > 0) "#$latestHeight" else "Conectare...", primaryText, secondaryText)
-            Wwc3MarketMetricRow("Algoritm", "HMQ1725 (PoW + PoS)", primaryText, secondaryText)
-            Wwc3MarketMetricRow("Port P2P / Adrese", "9952 / Prefixe W...", primaryText, secondaryText)
             Wwc3MarketMetricRow(
-                "Preț estimat (${mainState.selectedCurrency.code})",
+                ww3Str(R.string.ww3_market_current_block),
+                if (latestHeight > 0) "#$latestHeight" else ww3Str(R.string.ww3_market_connecting),
+                primaryText,
+                secondaryText
+            )
+            Wwc3MarketMetricRow(ww3Str(R.string.ww3_market_algo), "HMQ1725 (PoW + PoS)", primaryText, secondaryText)
+            Wwc3MarketMetricRow(
+                ww3Str(R.string.ww3_market_ports),
+                ww3Str(R.string.ww3_market_ports_val),
+                primaryText,
+                secondaryText
+            )
+            Wwc3MarketMetricRow(
+                ww3Str(R.string.ww3_market_est_price, mainState.selectedCurrency.code),
                 if (mainState.selectedCurrency.rate > 0f) {
                     "${mainState.selectedCurrency.symbol}%.6f".format(mainState.selectedCurrency.rate)
                 } else {
-                    "Listat pe Qutrade / Cratex"
+                    ww3Str(R.string.ww3_market_listed_exchanges)
                 },
                 accent,
                 secondaryText
@@ -1193,23 +1214,23 @@ fun Wwc3MarketScreen(
         }
 
         Wwc3ActionBannerCard(
-            title = "Cumpără / Tranzacționează pe Qutrade",
-            subtitle = "Deschide perechile WW3 pe Qutrade Exchange",
+            title = ww3Str(R.string.ww3_market_qutrade_title),
+            subtitle = ww3Str(R.string.ww3_market_qutrade_sub),
             accent = accent,
             isDarkMode = isDarkMode,
             onClick = { openExternalUrl(context, WWC3_QUTRADE_URL) }
         )
 
         Wwc3ActionBannerCard(
-            title = "Cratex Exchange",
-            subtitle = "Piață externă Waya Wolf Coin V3",
+            title = ww3Str(R.string.ww3_market_cratex_title),
+            subtitle = ww3Str(R.string.ww3_market_cratex_sub),
             accent = ww3Purple,
             isDarkMode = isDarkMode,
             onClick = { openExternalUrl(context, WWC3_CRATEX_URL) }
         )
 
         Wwc3ActionBannerCard(
-            title = "WWC3 Block Explorer Live",
+            title = ww3Str(R.string.ww3_market_explorer_title),
             subtitle = "$WWC3_EXPLORER_URL",
             accent = accent,
             isDarkMode = isDarkMode,
@@ -1224,7 +1245,7 @@ fun Wwc3MarketScreen(
             Icon(Icons.Rounded.ContentCopy, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Copiază adresa mea: ${shortWwc3Address(receiveAddress)}",
+                text = ww3Str(R.string.ww3_market_copy_addr, shortWwc3AddressUi(receiveAddress)),
                 color = primaryText
             )
         }
@@ -1309,7 +1330,7 @@ fun Wwc3SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Wwc3HeaderBar(
-            title = "ACCOUNT SETTINGS",
+            title = ww3Str(R.string.ww3_settings_title),
             isDarkMode = settingsState.darkMode,
             onBack = onBack
         )
@@ -1333,14 +1354,14 @@ fun Wwc3SettingsScreen(
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Portofel WW3 SPV",
+                    text = ww3Str(R.string.ww3_settings_wallet_name),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 17.sp,
                     color = primaryText
                 )
                 Text(
-                    text = "@wwc3 · ${shortWwc3Address(receiveAddress)}",
+                    text = "@wwc3 · ${shortWwc3AddressUi(receiveAddress)}",
                     fontFamily = IBMPlexSans,
                     fontSize = 13.sp,
                     color = secondaryText,
@@ -1351,17 +1372,21 @@ fun Wwc3SettingsScreen(
             IconButton(onClick = {
                 if (receiveAddress.isNotBlank()) {
                     BRClipboardManager.putClipboard(context, receiveAddress)
-                    Toast.makeText(context, R.string.Receive_copied, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        Wwc3LocaleHelper.getString(context, R.string.Receive_copied),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }) {
-                Icon(Icons.Rounded.ContentCopy, contentDescription = "Copiază adresa", tint = accent)
+                Icon(Icons.Rounded.ContentCopy, contentDescription = ww3Str(R.string.ww3_settings_copy_addr), tint = accent)
             }
         }
 
         // 1. Securitate (PIN, Amprentă)
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Security,
-            title = "Securitate (PIN, Amprentă)",
+            title = ww3Str(R.string.ww3_settings_security),
             isDarkMode = settingsState.darkMode,
             onClick = { expandSecurity = !expandSecurity }
         )
@@ -1387,7 +1412,7 @@ fun Wwc3SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Deblocare & trimitere cu amprentă",
+                            text = ww3Str(R.string.ww3_settings_biometric_title),
                             fontFamily = IBMPlexSans,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
@@ -1395,9 +1420,9 @@ fun Wwc3SettingsScreen(
                         )
                         Text(
                             text = if (biometricHardwareAvailable) {
-                                "Activă pe dispozitiv"
+                                ww3Str(R.string.ww3_settings_biometric_ready)
                             } else {
-                                "Nicio amprentă configurată pe telefon"
+                                ww3Str(R.string.ww3_settings_biometric_missing)
                             },
                             fontFamily = IBMPlexSans,
                             fontSize = 11.sp,
@@ -1423,13 +1448,13 @@ fun Wwc3SettingsScreen(
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
                     ) {
-                        Text("Schimbă PIN (6)", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text(ww3Str(R.string.ww3_settings_change_pin), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     }
                     OutlinedButton(
                         onClick = { onEvent(SettingsEvent.OnToggleLock) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Blochează", color = primaryText, fontSize = 13.sp)
+                        Text(ww3Str(R.string.ww3_settings_lock), color = primaryText, fontSize = 13.sp)
                     }
                 }
             }
@@ -1438,7 +1463,7 @@ fun Wwc3SettingsScreen(
         // 2. Salvare frază de recuperare
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Key,
-            title = "Salvare frază de recuperare",
+            title = ww3Str(R.string.ww3_settings_backup_seed),
             isDarkMode = settingsState.darkMode,
             onClick = { onEvent(SettingsEvent.OnSecuritySeedPhraseClick) }
         )
@@ -1446,7 +1471,7 @@ fun Wwc3SettingsScreen(
         // 3. Networks & Nodes
         val nodeSummary = if (settingsState.userPrefersTrustedNode) {
             TrustedNode.withPort(
-                settingsState.trustedNodeAddress ?: "Nedefinit",
+                settingsState.trustedNodeAddress ?: ww3Str(R.string.ww3_settings_trusted_undefined),
                 settingsState.trustedNodePort?.toIntOrNull() ?: TrustedNode.STANDARD_PORT
             )
         } else {
@@ -1454,7 +1479,7 @@ fun Wwc3SettingsScreen(
         }
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Hub,
-            title = "Networks & Nodes",
+            title = ww3Str(R.string.ww3_settings_networks),
             trailingText = nodeSummary,
             isDarkMode = settingsState.darkMode,
             onClick = { expandNetworks = !expandNetworks }
@@ -1475,14 +1500,14 @@ fun Wwc3SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Folosește nod dedicat (Trusted Peer)",
+                            text = ww3Str(R.string.ww3_settings_trusted_peer),
                             fontFamily = IBMPlexSans,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
                             color = primaryText
                         )
                         Text(
-                            text = "Bloc curent: #${balanceState.currentBlockHeight}",
+                            text = ww3Str(R.string.ww3_settings_current_block, balanceState.currentBlockHeight),
                             fontFamily = IBMPlexSans,
                             fontSize = 12.sp,
                             color = secondaryText
@@ -1509,7 +1534,7 @@ fun Wwc3SettingsScreen(
                     ) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Rescan SPV", fontSize = 12.sp, color = primaryText)
+                        Text(ww3Str(R.string.ww3_settings_rescan_spv), fontSize = 12.sp, color = primaryText)
                     }
                 }
 
@@ -1519,13 +1544,13 @@ fun Wwc3SettingsScreen(
                 ) {
                     Icon(Icons.Rounded.Terminal, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color(0xFF38BDF8))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Terminal SPV Live (Sincronizare & Conexiuni)", fontSize = 12.sp, color = primaryText)
+                    Text(ww3Str(R.string.ww3_settings_open_terminal), fontSize = 12.sp, color = primaryText)
                 }
 
                 HorizontalDivider(color = ww3Border(settingsState.darkMode))
 
                 Text(
-                    text = "Taxă Rețea implicită",
+                    text = ww3Str(R.string.ww3_settings_default_fee),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
@@ -1533,9 +1558,9 @@ fun Wwc3SettingsScreen(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
-                        FeeManager.ECONOMY to "Mică",
-                        FeeManager.REGULAR to "Medie",
-                        FeeManager.LUXURY to "Rapidă"
+                        FeeManager.ECONOMY to ww3Str(R.string.ww3_fee_low),
+                        FeeManager.REGULAR to ww3Str(R.string.ww3_fee_medium),
+                        FeeManager.LUXURY to ww3Str(R.string.ww3_fee_high)
                     ).forEach { (feeType, feeName) ->
                         FilterChip(
                             selected = settingsState.selectedFeeType == feeType,
@@ -1562,23 +1587,23 @@ fun Wwc3SettingsScreen(
         // 4. Terminal SPV Live
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Terminal,
-            title = "Terminal SPV (Sync & Conexiuni)",
-            trailingText = "Bloc #${balanceState.currentBlockHeight}",
+            title = ww3Str(R.string.ww3_settings_terminal_row),
+            trailingText = ww3Str(R.string.ww3_home_block_num, balanceState.currentBlockHeight),
             isDarkMode = settingsState.darkMode,
             onClick = onOpenTerminalClick
         )
 
         // 5. GitHub Auto-Updates
         val updateTrailing = when (val st = updateState) {
-            is GitHubUpdateState.ReadyToInstall -> "Gata: ${st.release.versionName}"
-            is GitHubUpdateState.UpdateAvailable -> "Nou: ${st.release.versionName}"
+            is GitHubUpdateState.ReadyToInstall -> ww3Str(R.string.ww3_update_ready_badge, st.release.versionName)
+            is GitHubUpdateState.UpdateAvailable -> ww3Str(R.string.ww3_update_new_badge, st.release.versionName)
             is GitHubUpdateState.Downloading -> "${st.progressPercent}%"
-            is GitHubUpdateState.Checking -> "Verifică..."
+            is GitHubUpdateState.Checking -> ww3Str(R.string.ww3_update_checking_short)
             else -> BuildConfig.VERSION_NAME
         }
         Wwc3SettingRowCard(
             icon = Icons.Rounded.SystemUpdate,
-            title = "Actualizări GitHub (Auto-Update)",
+            title = ww3Str(R.string.ww3_settings_updates_row),
             trailingText = updateTrailing,
             isDarkMode = settingsState.darkMode,
             onClick = { expandUpdates = !expandUpdates }
@@ -1593,14 +1618,14 @@ fun Wwc3SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Versiune curentă: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    text = ww3Str(R.string.ww3_update_current_ver, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
                     color = primaryText
                 )
                 Text(
-                    text = "Sursă: ${GitHubUpdateManager.REPO_OWNER}/${GitHubUpdateManager.REPO_NAME}",
+                    text = ww3Str(R.string.ww3_update_source, GitHubUpdateManager.REPO_OWNER, GitHubUpdateManager.REPO_NAME),
                     fontFamily = IBMPlexSans,
                     fontSize = 11.sp,
                     color = secondaryText
@@ -1611,7 +1636,7 @@ fun Wwc3SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Verificare automată la pornire",
+                        text = ww3Str(R.string.ww3_update_auto_check),
                         fontFamily = IBMPlexSans,
                         fontSize = 12.sp,
                         color = primaryText,
@@ -1632,7 +1657,7 @@ fun Wwc3SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Descărcare automată APK nou",
+                        text = ww3Str(R.string.ww3_update_auto_download),
                         fontFamily = IBMPlexSans,
                         fontSize = 12.sp,
                         color = primaryText,
@@ -1656,7 +1681,7 @@ fun Wwc3SettingsScreen(
                             trackColor = ww3Border(settingsState.darkMode)
                         )
                         Text(
-                            text = "Se descarcă ${st.release.versionName}: ${st.progressPercent}%",
+                            text = ww3Str(R.string.ww3_update_downloading, st.release.versionName, st.progressPercent),
                             fontFamily = IBMPlexSans,
                             fontSize = 11.sp,
                             color = accent
@@ -1668,7 +1693,7 @@ fun Wwc3SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
                         ) {
-                            Text("Instalează ${st.release.versionName}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(ww3Str(R.string.ww3_update_install_btn, st.release.versionName), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
                     is GitHubUpdateState.UpdateAvailable -> {
@@ -1679,12 +1704,12 @@ fun Wwc3SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
                         ) {
-                            Text("Descarcă ${st.release.versionName}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(ww3Str(R.string.ww3_update_download_btn, st.release.versionName), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
                     is GitHubUpdateState.UpToDate -> {
                         Text(
-                            text = "Ai deja cea mai nouă versiune (${st.currentVersionName}).",
+                            text = ww3Str(R.string.ww3_update_uptodate, st.currentVersionName),
                             fontFamily = IBMPlexSans,
                             fontSize = 12.sp,
                             color = accent
@@ -1701,7 +1726,7 @@ fun Wwc3SettingsScreen(
                     GitHubUpdateState.Checking -> {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp), color = accent, strokeWidth = 2.dp)
-                            Text("Se verifică GitHub Releases...", fontFamily = IBMPlexSans, fontSize = 12.sp, color = secondaryText)
+                            Text(ww3Str(R.string.ww3_update_checking_releases), fontFamily = IBMPlexSans, fontSize = 12.sp, color = secondaryText)
                         }
                     }
                     GitHubUpdateState.Idle -> Unit
@@ -1714,7 +1739,7 @@ fun Wwc3SettingsScreen(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Verifică actualizări acum", fontSize = 12.sp, color = primaryText)
+                    Text(ww3Str(R.string.ww3_update_check_now), fontSize = 12.sp, color = primaryText)
                 }
             }
         }
@@ -1722,13 +1747,13 @@ fun Wwc3SettingsScreen(
         // 6. Language (+ Currency selector)
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Language,
-            title = "Language",
+            title = ww3Str(R.string.ww3_settings_language_row),
             trailingText = "${settingsState.selectedLanguage.title} · ${settingsState.selectedCurrency.code}",
             isDarkMode = settingsState.darkMode,
             onClick = { showLanguageSheet = true }
         )
 
-        // 5. Theme (Întunecat/Luminos)
+        // 7. Theme (Dark/Light)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1742,7 +1767,7 @@ fun Wwc3SettingsScreen(
             Icon(Icons.Rounded.Contrast, contentDescription = null, tint = secondaryText, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = "Theme (Întunecat/Luminos)",
+                text = ww3Str(R.string.ww3_settings_theme_row),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
@@ -1756,10 +1781,10 @@ fun Wwc3SettingsScreen(
             )
         }
 
-        // 6. Help & Support
+        // 8. Help & Support
         Wwc3SettingRowCard(
             icon = Icons.AutoMirrored.Rounded.HelpOutline,
-            title = "Help & Support",
+            title = ww3Str(R.string.ww3_settings_help_row),
             isDarkMode = settingsState.darkMode,
             onClick = { expandHelp = !expandHelp }
         )
@@ -1841,14 +1866,14 @@ fun Wwc3SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Limbă / Language",
+                        text = ww3Str(R.string.ww3_language_sheet_title),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = primaryText
                     )
                     Text(
-                        text = "Monedă: ${settingsState.selectedCurrency.code} →",
+                        text = ww3Str(R.string.ww3_currency_link, settingsState.selectedCurrency.code),
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
@@ -1896,7 +1921,7 @@ fun Wwc3SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Monedă de afișare (Fiat)",
+                    text = ww3Str(R.string.ww3_currency_sheet_title),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,

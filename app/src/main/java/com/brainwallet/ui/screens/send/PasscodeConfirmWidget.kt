@@ -24,6 +24,7 @@ import com.brainwallet.constants.BWConstants.BW_PIN_LENGTH
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.security.BiometricAuthHelper
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import com.brainwallet.ui.composable.EditSendButton
 import com.brainwallet.ui.composable.passcode.PasscodeIndicator
 import org.koin.compose.viewmodel.koinViewModel
@@ -95,8 +96,8 @@ fun PasscodeConfirmWidget(
                                 PasscodeKeypadEvent.OnBiometric -> {
                                     BiometricAuthHelper.authenticate(
                                         context = context,
-                                        title = "Confirmă trimiterea WW3",
-                                        subtitle = "Scanează amprenta pentru a semna tranzacția",
+                                        title = Wwc3LocaleHelper.getString(context, R.string.ww3_send_bio_title),
+                                        subtitle = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_bio_sub),
                                         onSuccess = { viewModel.onEvent(SendEvent.OnBiometricAuthenticated) }
                                     )
                                 }

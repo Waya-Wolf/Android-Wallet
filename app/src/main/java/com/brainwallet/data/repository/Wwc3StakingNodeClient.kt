@@ -2,6 +2,8 @@ package com.brainwallet.data.repository
 
 import android.content.Context
 import androidx.core.content.edit
+import com.brainwallet.R
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Credentials
@@ -95,13 +97,22 @@ object Wwc3StakingNodeClient {
         }.getOrNull()
     }
 
-    suspend fun queryExternalNode(config: ExternalStakingNodeConfig): ExternalStakingNodeStatus =
+    suspend fun queryExternalNode(
+        config: ExternalStakingNodeConfig,
+        context: Context? = null
+    ): ExternalStakingNodeStatus =
         withContext(Dispatchers.IO) {
+            fun lstr(resId: Int, fallback: String, vararg args: Any): String =
+                if (context != null) Wwc3LocaleHelper.getString(context, resId, *args) else fallback
+
             val rawUrl = config.url.trim()
             if (rawUrl.isBlank()) {
                 return@withContext ExternalStakingNodeStatus(
                     connected = false,
-                    statusMessage = "Introdu URL-ul nodului RPC (ex. http://IP:9951) sau al serverului API."
+                    statusMessage = lstr(
+                        R.string.ww3_node_err_url,
+                        "Enter RPC node URL (e.g. http://IP:9951) or API server."
+                    )
                 )
             }
 
@@ -131,22 +142,25 @@ object Wwc3StakingNodeClient {
                                 pooledTx = result.optInt("pooledtx", 0),
                                 statusMessage = result.optString("errors").ifBlank {
                                     if (result.optBoolean("staking", false)) {
-                                        "Nod RPC activ · Staking pornit"
+                                        lstr(R.string.ww3_node_rpc_active, "RPC node active · Staking started")
                                     } else {
-                                        "Nod RPC conectat · În așteptare maturitate/deblocare"
+                                        lstr(R.string.ww3_node_rpc_wait, "RPC node connected · Waiting maturity/unlock")
                                     }
                                 }
                             )
                         } else if (errObj != null && errObj != JSONObject.NULL) {
                             return@runCatching ExternalStakingNodeStatus(
                                 connected = false,
-                                statusMessage = "Eroare RPC: $errObj"
+                                statusMessage = lstr(R.string.ww3_node_rpc_err, "RPC Error: $errObj", errObj.toString())
                             )
                         }
                     } else if (resp.code == 401) {
                         return@runCatching ExternalStakingNodeStatus(
                             connected = false,
-                            statusMessage = "Autentificare RPC respinsă (401): verifică user/parolă."
+                            statusMessage = lstr(
+                                R.string.ww3_node_rpc_401,
+                                "RPC authentication rejected (401): check user/password."
+                            )
                         )
                     }
                     null
@@ -167,7 +181,11 @@ object Wwc3StakingNodeClient {
                     if (!resp.isSuccessful) {
                         return@runCatching ExternalStakingNodeStatus(
                             connected = false,
-                            statusMessage = "Server indisponibil (HTTP ${resp.code})"
+                            statusMessage = lstr(
+                                R.string.ww3_node_rest_unavail,
+                                "Server unavailable (HTTP ${resp.code})",
+                                resp.code
+                            )
                         )
                     }
                     val json = JSONObject(resp.body?.string().orEmpty())
@@ -180,13 +198,19 @@ object Wwc3StakingNodeClient {
                         netStakeWeight = json.optLong("netstakeweight", json.optLong("netWeight", 0L)),
                         expectedTimeSeconds = json.optLong("expectedtime", 0L),
                         pooledTx = json.optInt("stakers", json.optInt("pooledtx", 0)),
-                        statusMessage = json.optString("message").ifBlank { "Conectat la serverul extern de staking" }
+                        statusMessage = json.optString("message").ifBlank {
+                            lstr(R.string.ww3_node_rest_ok, "Connected to external staking server")
+                        }
                     )
                 }
             }.getOrElse { err ->
                 ExternalStakingNodeStatus(
                     connected = false,
-                    statusMessage = "Conexiune eșuată: ${err.localizedMessage ?: "verifică adresa"}"
+                    statusMessage = lstr(
+                        R.string.ww3_node_conn_fail,
+                        "Connection failed: ${err.localizedMessage ?: "check URL"}",
+                        err.localizedMessage ?: ""
+                    )
                 )
             }
         }

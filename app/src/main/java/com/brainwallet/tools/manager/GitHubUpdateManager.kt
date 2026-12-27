@@ -10,6 +10,8 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import com.brainwallet.BuildConfig
+import com.brainwallet.R
+import com.brainwallet.tools.util.Wwc3LocaleHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -150,7 +152,9 @@ object GitHubUpdateManager {
 
         if (manifestInfo == null && releaseInfo == null) {
             if (force) {
-                _state.value = GitHubUpdateState.Error("Nu s-au putut verifica actualizările pe GitHub.")
+                _state.value = GitHubUpdateState.Error(
+                    Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_check)
+                )
             } else {
                 _state.value = GitHubUpdateState.Idle
             }
@@ -207,9 +211,9 @@ object GitHubUpdateManager {
 
             httpClient.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) {
-                    error("HTTP ${response.code} la descărcarea APK")
+                    error(Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_http, response.code))
                 }
-                val body = response.body ?: error("Răspuns gol la descărcarea APK")
+                val body = response.body ?: error(Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_empty))
                 val totalBytes = body.contentLength().takeIf { it > 0L } ?: release.apkSizeBytes
                 var downloaded = 0L
                 val digest = MessageDigest.getInstance("SHA-256")
@@ -242,14 +246,14 @@ object GitHubUpdateManager {
                     val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
                     if (!actualSha.equals(release.sha256.trim(), ignoreCase = true)) {
                         partFile.delete()
-                        error("Verificarea SHA-256 a pachetului APK a eșuat.")
+                        error(Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_sha))
                     }
                 }
             }
 
             if (!verifyArchivePackage(appContext, partFile, release)) {
                 partFile.delete()
-                error("Fișierul APK descărcat nu aparține pachetului ${appContext.packageName}.")
+                error(Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_pkg, appContext.packageName))
             }
 
             if (targetApk.exists()) targetApk.delete()
@@ -263,7 +267,7 @@ object GitHubUpdateManager {
             Timber.e(err, "GitHub APK download failed")
             partFile.delete()
             _state.value = GitHubUpdateState.Error(
-                err.localizedMessage ?: "Eroare la descărcarea actualizării"
+                err.localizedMessage ?: Wwc3LocaleHelper.getString(appContext, R.string.ww3_update_err_dl)
             )
         }
     }
@@ -273,7 +277,7 @@ object GitHubUpdateManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
             Toast.makeText(
                 context,
-                "Permite instalarea din sursa WW3 Wallet pentru a aplica actualizarea.",
+                Wwc3LocaleHelper.getString(context, R.string.ww3_update_perm_install),
                 Toast.LENGTH_LONG
             ).show()
             runCatching {
@@ -300,7 +304,15 @@ object GitHubUpdateManager {
             true
         }.onFailure { err ->
             Timber.e(err, "launchApkInstaller failed")
-            Toast.makeText(context, "Nu s-a putut deschide instalatorul: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                context,
+                Wwc3LocaleHelper.getString(
+                    context,
+                    R.string.ww3_update_err_installer,
+                    err.localizedMessage.orEmpty()
+                ),
+                Toast.LENGTH_LONG
+            ).show()
         }.getOrDefault(false)
     }
 

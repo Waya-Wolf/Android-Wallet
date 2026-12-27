@@ -64,6 +64,7 @@ import com.brainwallet.ui.composable.bottomsheet.FiatSelectorBottomSheet
 import com.brainwallet.ui.composable.bottomsheet.LanguageSelectorBottomSheet
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.bentoCornerRadius
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.gamehubbento.FallinScene
 import com.brainwallet.ui.theme.LilitaOne
 import com.brainwallet.ui.theme.DesignTheme
@@ -195,14 +196,14 @@ fun WelcomeScreen(
                     color = DesignTheme.colors.affirm
                 )
                 Text(
-                    text = "Portofel mobil decentralizat pe rețeaua WWC3 (HMQ1725 · Port 9952)",
+                    text = ww3Str(R.string.ww3_welcome_subtitle),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = DesignTheme.colors.content,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "• Verificare SPV directă fără server central\n• Fraza de recuperare (12 cuvinte) rămâne pe telefon\n• Adrese native WW3 (W...), QR & nod personalizabil",
+                    text = ww3Str(R.string.ww3_welcome_bullets),
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                     color = if (state.darkMode) com.brainwallet.ui.theme.ww3TextMuted else Color(0xFF475569)

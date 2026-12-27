@@ -58,6 +58,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.brainwallet.R
+import com.brainwallet.tools.util.Wwc3LocaleHelper
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.constants.bentoBorderWidth
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.getFormattedText
@@ -185,7 +187,7 @@ private fun ReceiveDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "PRIMEȘTE WW3",
+                    text = ww3Str(R.string.ww3_receive_title),
                     style = DesignTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = primaryText
@@ -197,7 +199,7 @@ private fun ReceiveDialog(
                 ) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = stringResource(R.string.AccessibilityLabels_close),
+                        contentDescription = ww3Str(R.string.AccessibilityLabels_close),
                         tint = secondaryText
                     )
                 }
@@ -240,11 +242,11 @@ private fun ReceiveDialog(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = "ADRESA TA WAYA WOLF COIN V3",
+                    text = ww3Str(R.string.ww3_receive_addr_label),
                     style = DesignTheme.typography.labelSmall.copy(color = secondaryText)
                 )
                 Text(
-                    text = state.address.ifBlank { "Se încarcă..." },
+                    text = state.address.ifBlank { ww3Str(R.string.loading) },
                     style = DesignTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold,
                         color = primaryText
@@ -261,7 +263,11 @@ private fun ReceiveDialog(
                 androidx.compose.material3.Button(
                     onClick = {
                         onEvent(ReceiveDialogEvent.OnCopyClick(context))
-                        Toast.makeText(context, R.string.Receive_copied, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            context,
+                            Wwc3LocaleHelper.getString(context, R.string.Receive_copied),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     },
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
@@ -270,7 +276,7 @@ private fun ReceiveDialog(
                         contentColor = Color(0xFF0A140F)
                     )
                 ) {
-                    Text("Copiază adresa", fontWeight = FontWeight.Bold)
+                    Text(ww3Str(R.string.ww3_receive_copy), fontWeight = FontWeight.Bold)
                 }
 
                 androidx.compose.material3.OutlinedButton(
@@ -280,13 +286,18 @@ private fun ReceiveDialog(
                                 type = "text/plain"
                                 putExtra(android.content.Intent.EXTRA_TEXT, state.address)
                             }
-                            context.startActivity(android.content.Intent.createChooser(sendIntent, "Distribuie adresa WW3"))
+                            context.startActivity(
+                                android.content.Intent.createChooser(
+                                    sendIntent,
+                                    Wwc3LocaleHelper.getString(context, R.string.ww3_receive_share_chooser)
+                                )
+                            )
                         }
                     },
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
                 ) {
-                    Text("Distribuie", color = primaryText, fontWeight = FontWeight.SemiBold)
+                    Text(ww3Str(R.string.ww3_receive_share), color = primaryText, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

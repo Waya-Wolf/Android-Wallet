@@ -44,9 +44,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.tools.manager.FeeManager
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.screens.main.MainViewModel
 import com.brainwallet.ui.screens.settings.SettingsEvent
 import com.brainwallet.ui.screens.settings.SettingsViewModel
@@ -105,9 +107,9 @@ fun PreSend(
     val networkFeeCoins = state.networkFees
         .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 6, BWConstants.ROUNDING_MODE)
     val currentFeeLabel = when (settingsState.selectedFeeType) {
-        FeeManager.ECONOMY -> "Taxă Rețea · Mică"
-        FeeManager.REGULAR -> "Taxă Rețea · Medie"
-        else -> "Taxă Rețea · Rapidă"
+        FeeManager.ECONOMY -> ww3Str(R.string.ww3_send_fee_cur_low)
+        FeeManager.REGULAR -> ww3Str(R.string.ww3_send_fee_cur_reg)
+        else -> ww3Str(R.string.ww3_send_fee_cur_high)
     }
 
     val addressBorder = when {
@@ -136,7 +138,7 @@ fun PreSend(
         // 1. RECIPIENT ADDRESS (OR SCAN QR)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "RECIPIENT ADDRESS (OR SCAN QR)",
+                text = ww3Str(R.string.ww3_send_recipient_hdr),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11.sp,
@@ -148,13 +150,13 @@ fun PreSend(
                 onValueChange = { onEvent(SendEvent.OnRecipientAddressChanged(it.trim())) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text("W... (adresă WW3)", color = secondaryText, fontSize = 13.sp) },
+                placeholder = { Text(ww3Str(R.string.ww3_send_addr_hint), color = secondaryText, fontSize = 13.sp) },
                 trailingIcon = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { onEvent(SendEvent.OnTapPasteLTCAddress) }) {
                             Icon(
                                 imageVector = Icons.Default.ContentPaste,
-                                contentDescription = "Lipește adresa",
+                                contentDescription = ww3Str(R.string.ww3_send_paste_cd),
                                 tint = secondaryText,
                                 modifier = Modifier.size(19.dp)
                             )
@@ -162,7 +164,7 @@ fun PreSend(
                         IconButton(onClick = { onEvent(SendEvent.OnTapShowCameraForQRLTCAddress) }) {
                             Icon(
                                 imageVector = Icons.Default.QrCode,
-                                contentDescription = "Scanează QR",
+                                contentDescription = ww3Str(R.string.ww3_send_scan_cd),
                                 tint = accent,
                                 modifier = Modifier.size(21.dp)
                             )
@@ -190,7 +192,7 @@ fun PreSend(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "WW3 AMOUNT",
+                    text = ww3Str(R.string.ww3_send_amount_hdr),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp,
@@ -234,7 +236,7 @@ fun PreSend(
         // 3. ESTIMATED AMOUNT IN USD
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "ESTIMATED AMOUNT IN ${state.selectedCurrency.code}",
+                text = ww3Str(R.string.ww3_send_est_fiat_hdr, state.selectedCurrency.code),
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11.sp,
@@ -276,7 +278,7 @@ fun PreSend(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "NETWORK FEE",
+                    text = ww3Str(R.string.ww3_send_fee_hdr),
                     fontFamily = IBMPlexSans,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp,
@@ -323,9 +325,9 @@ fun PreSend(
                     onDismissRequest = { feeDropdownExpanded = false }
                 ) {
                     listOf(
-                        Triple(FeeManager.ECONOMY, "Mică (Economy)", 10000L),
-                        Triple(FeeManager.REGULAR, "Medie (Regular)", 100000L),
-                        Triple(FeeManager.LUXURY, "Rapidă (High)", 200000L)
+                        Triple(FeeManager.ECONOMY, ww3Str(R.string.ww3_send_fee_opt_low), 10000L),
+                        Triple(FeeManager.REGULAR, ww3Str(R.string.ww3_send_fee_opt_reg), 100000L),
+                        Triple(FeeManager.LUXURY, ww3Str(R.string.ww3_send_fee_opt_high), 200000L)
                     ).forEach { (feeType, title, feePerKb) ->
                         DropdownMenuItem(
                             text = { Text(title, fontFamily = IBMPlexSans) },
@@ -347,7 +349,7 @@ fun PreSend(
             onValueChange = { onEvent(SendEvent.OnUserMemorandumChanged(it)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            placeholder = { Text("Notă / Memo (opțional)", color = secondaryText, fontSize = 13.sp) },
+            placeholder = { Text(ww3Str(R.string.ww3_send_memo_hint), color = secondaryText, fontSize = 13.sp) },
             shape = RoundedCornerShape(12.dp),
             colors = fieldColors
         )

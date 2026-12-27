@@ -27,6 +27,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
+import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.navigation.OnNavigate
 import com.brainwallet.navigation.UiEffect
 import com.brainwallet.ui.composable.SendContinueButton
@@ -125,7 +126,7 @@ private fun SendScreen(
         ) {
             if (pagerState.targetPage == 0) {
                 Wwc3HeaderBar(
-                    title = "SEND",
+                    title = ww3Str(R.string.ww3_send_header),
                     highlightedWord = "WW3",
                     isDarkMode = state.darkMode,
                     onBack = onDimissSendModal
@@ -136,13 +137,9 @@ private fun SendScreen(
                         .weight(0.12f)
                         .padding(14.dp),
                     text = if (pagerState.targetPage == 1) {
-                        stringResource(
-                            R.string.confirm_send_label
-                        )
+                        ww3Str(R.string.confirm_send_label)
                     } else {
-                        stringResource(
-                            R.string.enter_pin
-                        )
+                        ww3Str(R.string.enter_pin)
                     },
                     style = TextStyle(
                         fontFamily = IBMPlexSans,

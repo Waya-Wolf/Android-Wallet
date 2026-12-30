@@ -28,43 +28,9 @@ Built with Kotlin and Jetpack Compose on top of a native C/C++ SPV core (`BRPeer
 - **P2P Seeds (`:9952`)**: `161.97.124.118`, `95.146.94.117`, `194.103.107.14` (plus configurable Trusted Node IP/hostname in Settings)
 - **Explorer API**: `http://5.189.147.158:3030`
 
-## Building & Signing for Google Play Store
-
-### Requirements
+## Build Requirements
 
 - JDK 21, Android SDK 36 (`minSdk 29`, `targetSdk 36`), NDK `25.1.8937393`, CMake `3.22.1`.
-
-### 1. Create Your Release Upload Keystore (Keep Private)
-
-Never commit `.jks`, `.keystore`, or `keystore.properties` files to git (already listed in [`.gitignore`](.gitignore)).
-
-```bash
-keytool -genkeypair -v -keystore upload-keystore.jks -keyalg RSA -keysize 4096 -validity 10000 -alias ww3-upload
-```
-
-Copy [`keystore.properties.example`](keystore.properties.example) to `keystore.properties` in the project root and fill in your credentials:
-
-```properties
-storeFile=upload-keystore.jks
-storePassword=CHANGE_ME_STORE_PASSWORD
-keyAlias=ww3-upload
-keyPassword=CHANGE_ME_KEY_PASSWORD
-```
-
-### 2. Build Signed Play Store `.aab`
-
-```bash
-./gradlew :app:bundleBrainwalletPlayRelease -x detekt -x lintVitalBrainwalletPlayRelease
-```
-
-Output bundle: `app/build/outputs/bundle/brainwalletPlayRelease/WW3-Wallet-4.14.0(202506365)-brainwallet-play-release.aab` (upload this `.aab` to Google Play Console with Play App Signing enabled).
-
-### 3. Build Direct GitHub Sideload `.apk` & Debug APK
-
-```bash
-./gradlew :app:assembleBrainwalletGithubRelease -x detekt -x lintVitalBrainwalletGithubRelease
-./gradlew :app:assembleBrainwalletGithubDebug -x detekt
-```
 
 ## License
 

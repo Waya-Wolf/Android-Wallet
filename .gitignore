@@ -29,9 +29,12 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
-# Keystore files
+# Keystore & Play signing files
 *.jks
 *.keystore
+*.p12
+keystore.properties
+*.aab
 
 # Google Services (e.g. APIs or Firebase)
 app/google-services.json

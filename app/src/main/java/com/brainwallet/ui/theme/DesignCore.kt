@@ -23,11 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.brainwallet.data.model.Language
-import com.brainwallet.gameinterface.GameSlot
-import com.brainwallet.gameinterface.LocalGameSlot
 import com.brainwallet.tools.util.LocalLocalizedResources
 import com.brainwallet.tools.util.Wwc3LocaleHelper
-import org.koin.compose.getKoin
 
 val LocalLanguageISOCode = staticCompositionLocalOf {
     "en"
@@ -80,8 +77,7 @@ fun DesignTheme(
         LocalLanguageISOCode provides targetLanguage.code,
         LocalIsDarkModeFlag provides isDarkMode,
         LocalConfiguration provides localizedConfiguration,
-        LocalLocalizedResources provides localizedResources,
-        LocalGameSlot provides getKoin().getOrNull<GameSlot>()
+        LocalLocalizedResources provides localizedResources
     ) {
         MaterialTheme(
             typography = BWTypography,

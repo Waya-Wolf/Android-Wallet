@@ -2,9 +2,11 @@ package com.brainwallet.wallet
 
 import android.content.Context
 import android.security.keystore.UserNotAuthenticatedException
+import com.brainwallet.BrainwalletApp
 import com.brainwallet.tools.manager.sync.SyncThreadManager
 import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.util.TrustedNode
+import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import io.mockk.every
 import io.mockk.mockk
@@ -59,6 +61,10 @@ class BRPeerManagerTest {
 
     @Before
     fun setUp() {
+        mockkObject(BrainwalletApp.Companion)
+        every { BrainwalletApp.breadContext } returns mockk(relaxed = true)
+        mockkStatic(FirebaseApp::class)
+        every { FirebaseApp.getApps(any()) } returns listOf(mockk(relaxed = true))
         mockkStatic(FirebaseCrashlytics::class)
         every { FirebaseCrashlytics.getInstance() } returns mockCrashlytics
         mockkStatic(BRKeyStore::class)
@@ -66,6 +72,8 @@ class BRPeerManagerTest {
 
     @After
     fun tearDown() {
+        unmockkObject(BrainwalletApp.Companion)
+        unmockkStatic(FirebaseApp::class)
         unmockkStatic(FirebaseCrashlytics::class)
         unmockkStatic(BRKeyStore::class)
     }

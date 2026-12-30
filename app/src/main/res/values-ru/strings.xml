@@ -30,7 +30,7 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">Общая стоимость:</string>
     <!-- Messaging unavailable alert title -->
-    <string name="ErrorMessages.loopingLockScreen.android">Brainwallet не может быть аутентифицирован из-за ошибки в вашей версии Android. [Пожалуйста, нажмите здесь для получения дополнительной информации.]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">WW3 Wallet не может быть аутентифицирован из-за ошибки в вашей версии Android. [Пожалуйста, нажмите здесь для получения дополнительной информации.]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">Отпечаток пальца не идентифицирован. Повторите попытку.</string>
     <!-- Checking private key balance progress view text -->
@@ -187,7 +187,7 @@
     <string name="back">Назад</string>
     <string name="your_seed_words">Ваши начальные слова</string>
     <string name="your_seed_words_desc">«Только для тебя.\n Это то, что позволяет тебе отправлять».</string>
-    <string name="blockchain_litecoin">Блокчейн: Лайткоин</string>
+    <string name="blockchain_litecoin">Блокчейн: WWC3</string>
     <string name="i_saved_it_on_paper">Я сохранил его на бумаге или металле</string>
     <string name="you_saved_it_right">Ты сохранил это, да?</string>
     <string name="you_saved_it_right_desc">Докажите это!\nПеретащите слова в правильном порядке.</string>
@@ -197,7 +197,7 @@
     <string name="ready_setup_details_2">Установите код доступа к приложению, откройте менеджер паролей или возьмите ручку, чтобы записать его и новую начальную фразу.</string>
     <string name="ready_setup_details_3">Мы этого не знаем и у нас нет копии!</string>
     <string name="setup_app_passcode">Установить пароль приложения</string>
-    <string name="setup_app_details_1">Выберите пароль, чтобы разблокировать свой Brainwallet</string>
+    <string name="setup_app_details_1">Выберите пароль, чтобы разблокировать свой WW3 Wallet</string>
     <string name="setup_app_details_2">Это не код блокировки телефона!</string>
     <string name="setup_app_details_3">Сделайте это по-другому. Сделайте это круто.</string>
     <string name="you_saved_your_keys">Вы сохранили свои ключи.</string>
@@ -215,8 +215,8 @@
     <string name="toggle_dark_mode">переключить темный режим</string>
     <string name="tap_drag_a_word">Нажмите на слово и перетащите его на место</string>
     <string name="top_up_title">Пополнить?</string>
-    <string name="top_up_detail_1">Получите Litecoin за 5 минут</string>
-    <string name="top_up_button_1">Получите немного Litecoin!</string>
+    <string name="top_up_detail_1">Получите WWC3 за 5 минут</string>
+    <string name="top_up_button_1">Получите немного WWC3!</string>
     <string name="top_up_button_2">Может быть, позже.</string>
     <string name="settings_title_security">Безопасность</string>
     <string name="settings_title_language">Язык</string>
@@ -240,14 +240,14 @@
     <string name="network_fee_options_medium">Середина</string>
     <string name="network_fee_options_low">Низкий</string>
     <string name="settings_title_sync_metadata">Синхронизировать метаданные:</string>
-    <string name="buy_ltc">Купить LTC</string>
-    <string name="powered_by_moonpay">При поддержке Moonpay</string>
+    <string name="buy_ltc">Купить WW3</string>
+    <string name="powered_by_moonpay">При поддержке Qutrade</string>
     <string name="loading">Загрузка...</string>
     <string name="buy_litecoin_fiat_amount_validation_min">Сумма ниже минимального лимита (%1$f)</string>
     <string name="buy_litecoin_fiat_amount_validation_max">Сумма превышает максимальный лимит (%1$f)</string>
-    <string name="buy_litecoin_title">Купить Лайткоин</string>
-    <string name="buy_litecoin_desc">Депонируйте на свой адрес LTC:</string>
-    <string name="buy_litecoin_button_moonpay">Купить с помощью Moonpay</string>
+    <string name="buy_litecoin_title">Купить WWC3</string>
+    <string name="buy_litecoin_desc">Депонируйте на свой адрес WW3:</string>
+    <string name="buy_litecoin_button_moonpay">Купить с помощью Qutrade</string>
     <string name="new_address">Новый адрес</string>
     <string name="bottom_nav_item_buy_receive_title">Купить/получить</string>
     <string name="custom">Пользовательский</string>
@@ -256,7 +256,7 @@
     <string name="game_hub_title">Игровой центр</string>
     <string name="game_hub_tagline">Ты достаточно хорош, чтобы быть первым?</string>
     <string name="send_tab_description">Иконка бумажного самолётика для обозначения действия «Отправить»</string>
-    <string name="buy_receive_tab_description">Две стрелки, обозначающие покупку и получение Litecoin</string>
+    <string name="buy_receive_tab_description">Две стрелки, обозначающие покупку и получение WWC3</string>
     <string name="game_hub_tab_description">игровой контроллер</string>
     <string name="history_tab_description">круговая стрелка, вращающаяся против часовой стрелки</string>
     <string name="history_title">История</string>
@@ -274,7 +274,7 @@
     <string name="no_transaction_detail_row">Пока ничего. Пополните сейчас!</string>
     <string name="no_transaction_title_row">ИСТОРИЯ ТРАНЗАКЦИЙ</string>
     <string name="recipient_label">Получатель:</string>
-    <string name="send_litecoin_label">Отправить Litecoin</string>
+    <string name="send_litecoin_label">Отправить WWC3</string>
     <string name="confirm_send_label">Подтвердите детали отправки:</string>
     <string name="edit_send_details">Изменить</string>
     <string name="network_fees_label">Комиссия сети</string>
@@ -282,7 +282,7 @@
     <string name="amount_in_fiat_label">Сумма в фиатной валюте</string>
     <string name="balance_label">Баланс:</string>
     <string name="exchange_rate_label">Курс обмена:</string>
-    <string name="send_error_message">Введите корректный адрес LTC и сумму для продолжения</string>
+    <string name="send_error_message">Введите корректный адрес WW3 и сумму для продолжения</string>
     <string name="enter_pin">Введите PIN</string>
     <string name="tutorials_label">Обучающие материалы</string>
     <string name="rice_partner_03_tagline">Пополните счет за 5 минут с нашим партнером</string>
@@ -292,13 +292,13 @@
     <string name="all_label">Все</string>
     <string name="received_label">Получено</string>
     <string name="sent_label">Отправлено</string>
-    <string name="ltc_price_label">Цена LTC</string>
-    <string name="send_tutorial_title">Как отправить Litecoin</string>
-    <string name="brainwallet_walkthrough_title">Обзор Brainwallet</string>
-    <string name="brainwallet_walkthrough_description">Попробуйте все возможности Brainwallet: отправку и получение криптовалюты, управление ключами.</string>
-    <string name="send_tutorial_description">Следуйте простым шагам для отправки LTC на кошелек другого пользователя. Он получит это за секунды!</string>
+    <string name="ltc_price_label">Цена WW3</string>
+    <string name="send_tutorial_title">Как отправить WWC3</string>
+    <string name="brainwallet_walkthrough_title">Обзор WW3 Wallet</string>
+    <string name="brainwallet_walkthrough_description">Попробуйте все возможности WW3 Wallet: отправку и получение криптовалюты, управление ключами.</string>
+    <string name="send_tutorial_description">Следуйте простым шагам для отправки WW3 на кошелек другого пользователя. Он получит это за секунды!</string>
     <string name="walkthrough_title_1">1. Проверьте баланс</string>
-    <string name="walkthrough_description_1">Вы не сможете отправить, если баланс равен нулю или идет синхронизация. При необходимости пополните через MoonPay за 5 минут.</string>
+    <string name="walkthrough_description_1">Вы не сможете отправить, если баланс равен нулю или идет синхронизация. При необходимости пополните через Qutrade за 5 минут.</string>
     <string name="tap_moonpay_callout_title">Нажмите и пополните!</string>
     <string name="walkthrough_title_2">2. Настройки и тёмный режим</string>
     <string name="walkthrough_description_2">Настройте параметры, нажав на Настройки в верхнем правом углу. Выберите тёмный режим, нажав в верхнем левом углу.</string>
@@ -306,22 +306,22 @@
     <string name="walkthrough_description_3">Транзакции отображаются здесь. Проведите вверх и вниз для просмотра. Нажмите фильтр для переключения между Всеми, Полученными или Отправленными.</string>
     <string name="walkthrough_title_3a">Узнайте подробнее!</string>
     <string name="walkthrough_description_3a">Нажмите на История для более подробного просмотра. Проведите вверх или вниз для прокрутки всей информации.</string>
-    <string name="walkthrough_title_4">Проверьте цену LTC</string>
-    <string name="walkthrough_description_4">Brainwallet регулярно обновляет цену Litecoin (LTC). Выберите вашу местную валюту, проведя пальцем. Используйте флаг как ориентир!</string>
+    <string name="walkthrough_title_4">Проверьте цену WW3</string>
+    <string name="walkthrough_description_4">WW3 Wallet регулярно обновляет цену Waya Wolf Coin V3 (WW3). Выберите вашу местную валюту, проведя пальцем. Используйте флаг как ориентир!</string>
     <string name="send_tutorial_title_1a">2. Нажмите вкладку Отправить</string>
-    <string name="send_tutorial_description_1a">Баланс больше нуля? Переключайтесь между валютой и LTC, чтобы рассчитать сумму отправки. Настройте комиссию сети в параметрах</string>
+    <string name="send_tutorial_description_1a">Баланс больше нуля? Переключайтесь между валютой и WW3, чтобы рассчитать сумму отправки. Настройте комиссию сети в параметрах</string>
     <string name="send_tutorial_title_3a">3. Установите значения</string>
-    <string name="send_tutorial_description_3a">У вас есть LTC? Конвертируйте между фиатом и LTC, чтобы узнать, сколько вы можете отправить. Или рассчитывайте в LTC. Перейдите в настройки для выбора предпочитаемой комиссии сети</string>
+    <string name="send_tutorial_description_3a">У вас есть WW3? Конвертируйте между фиатом и WW3, чтобы узнать, сколько вы можете отправить. Или рассчитывайте в WW3. Перейдите в настройки для выбора предпочитаемой комиссии сети</string>
     <string name="send_tutorial_title_3b">Проверьте перед отправкой!</string>
-    <string name="send_tutorial_description_3b">Отсканируйте или вставьте адрес получателя. Проверьте дважды! Конвертируйте между фиатом и LTC, чтобы узнать сумму отправки. Добавьте заметку в качестве напоминания. Нажмите Продолжить.</string>
+    <string name="send_tutorial_description_3b">Отсканируйте или вставьте адрес получателя. Проверьте дважды! Конвертируйте между фиатом и WW3, чтобы узнать сумму отправки. Добавьте заметку в качестве напоминания. Нажмите Продолжить.</string>
     <string name="Send.cameraUnavailabeMessage.android">Разрешите доступ к камере в Настройках</string>
-    <string name="shop_tagline">Покупайте подарочные карты за LTC!</string>
-    <string name="security_brainwallet_phrase_title">Фраза Brainwallet</string>
+    <string name="shop_tagline">Покупайте подарочные карты за WW3!</string>
+    <string name="security_brainwallet_phrase_title">Фраза WW3 Wallet</string>
     <string name="pick_emojis_title">Выберите 3 эмодзи</string>
     <string name="pick_emojis_button_title">Выберите 3 уникальных эмодзи</string>
     <string name="pick_emojis_description">Нажмите на поле. Показывайте или скрывайте слова, чтобы выбрать эмодзи. Нажмите на эмодзи. Каждый эмодзи должен быть разным.</string>
     <string name="how_to_choose_emojis_title">Выберите 3 эмодзи для игры</string>
-    <string name="how_to_choose_emojis_description">Здесь вы создаёте свой настоящий Brainwallet. Запомните фразу-семя через игру.</string>
+    <string name="how_to_choose_emojis_description">Здесь вы создаёте свой настоящий WW3 Wallet. Запомните фразу-семя через игру.</string>
     <string name="how_to_choose_emojis_bullet_one_title">Выберите первые 3 эмодзи</string>
     <string name="how_to_choose_emojis_bullet_one_description">В вашей фразе 12 слов-семян. Используйте первые 3 слова для выбора.</string>
     <string name="how_to_choose_emojis_bullet_two_title">Эмодзи со смыслом</string>
@@ -329,22 +329,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">Фраза-семя в памяти</string>
     <string name="how_to_choose_emojis_bullet_three_description">Видите эмодзи — вспомните слово-семя. Запомните эмодзи...получайте ОЧКИ!</string>
     <string name="lets_play_label">Эмодзи готовы. Играем!</string>
-    <string name="your_emojis_title">Ваши эмодзи Brainwallet</string>
+    <string name="your_emojis_title">Ваши эмодзи WW3 Wallet</string>
     <string name="your_emojis_description">Вы выбрали эти эмодзи для игры, чтобы помочь себе запомнить фразу-семя</string>
     <string name="your_emojis_reset">Очистить эмодзи</string>
     <string name="Send.unlockDeepLink">Разблокируйте... откроется окно отправки с этим адресом.</string>
-    <string name="trusted_ltc_node">Доверенный LTC узел:</string>
+    <string name="trusted_ltc_node">Доверенный WW3 узел:</string>
     <string name="set_node_ip_address">Установить IP адрес</string>
-    <string name="trusted_node_entry_title">Установить доверенный узел Litecoin / SPV peer</string>
-    <string name="trusted_node_entry_description">Введите IPv4 адрес и порт узла Litecoin, с которым должен синхронизироваться ваш Brainwallet.</string>
+    <string name="trusted_node_entry_title">Установить доверенный узел WWC3 / SPV peer</string>
+    <string name="trusted_node_entry_description">Введите IPv4 адрес и порт узла WWC3, с которым должен синхронизироваться ваш WW3 Wallet.</string>
     <string name="trusted_node_entry_ip_label">IP адрес</string>
     <string name="trusted_node_entry_port_label">Порт</string>
     <string name="trusted_node_entry_error">Введите корректный IPv4 адрес, например 192.168.1.10 или 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">Сохранить доверенный узел</string>
     <string name="peer_sync_mode">Режим синхронизации с peer</string>
-    <string name="peer_sync_description">Выберите синхронизацию с SPV peers в основной сети Litecoin или с доверенным узлом для синхронизации с блокчейном</string>
+    <string name="peer_sync_description">Выберите синхронизацию с SPV peers в основной сети WWC3 или с доверенным узлом для синхронизации с блокчейном</string>
     <string name="peer_toggle_label">Переключить режим</string>
-    <string name="mainnet_peer_label">Основная сеть Litecoin</string>
+    <string name="mainnet_peer_label">Основная сеть WWC3</string>
 
     <string name="ww3_nav_home">Главная</string>
     <string name="ww3_nav_wallet">Кошелёк</string>

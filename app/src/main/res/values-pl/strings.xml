@@ -4,7 +4,7 @@
     <!-- Error alert title -->
     <string name="Alert.error">Błąd</string>
     <!-- KeyStore error, keys are invalidated -->
-    <string name="Alert.keystore.invalidated.android">Twoje zaszyfrowane dane Brainwallet zostały niedawno unieważnione, ponieważ ekran blokady Androida został wyłączony.</string>
+    <string name="Alert.keystore.invalidated.android">Twoje zaszyfrowane dane WW3 Wallet zostały niedawno unieważnione, ponieważ ekran blokady Androida został wyłączony.</string>
     <!-- Keystore error title -->
     <string name="Alert.keystore.title.android">Błąd magazynu kluczy systemu Android</string>
     <!-- Alert Header label (the PIN was set) -->
@@ -30,13 +30,13 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">Całkowity koszt:</string>
     <!-- Message that gets shown when we've detected the user has encountered the looping lock-screen bug. (preserve [ ] characters) -->
-    <string name="ErrorMessages.loopingLockScreen.android">Nie można uwierzytelnić Brainwallet z powodu błędu w wersji systemu Android. [Kliknij tutaj, aby uzyskać więcej informacji].</string>
+    <string name="ErrorMessages.loopingLockScreen.android">Nie można uwierzytelnić WW3 Wallet z powodu błędu w wersji systemu Android. [Kliknij tutaj, aby uzyskać więcej informacji].</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">Odcisk palca nie został rozpoznany. Spróbuj ponownie.</string>
     <!-- Checking private key balance progress view text -->
     <string name="Import.checking">Sprawdzanie salda klucza prywatnego...</string>
     <!-- Sweep private key confirmation message -->
-    <string name="Import.confirm">Wysłać  %1$sz tego klucza prywatnego do swojego portfela? Sieć Litecoin otrzyma opłatę w wysokości %2$s.</string>
+    <string name="Import.confirm">Wysłać  %1$sz tego klucza prywatnego do swojego portfela? Sieć WWC3 otrzyma opłatę w wysokości %2$s.</string>
     <!-- empty private key error message -->
     <string name="Import.Error.empty">Ten klucz prywatny jest pusty.</string>
     <!-- Not a valid private key error message -->
@@ -60,9 +60,9 @@
     <!-- Request expired payment protocol error message -->
     <string name="PaymentProtocol.Errors.requestExpired">żądanie wygasło</string>
     <!-- Amount too small error message -->
-    <string name="PaymentProtocol.Errors.smallPayment">Płatności w litecoinach nie mogą być niższe niż %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallPayment">Płatności w WWC3 nie mogą być niższe niż %1$s.</string>
     <!-- Output too small error message. -->
-    <string name="PaymentProtocol.Errors.smallTransaction">Wyniki transakcji Litecoin nie mogą być niższe niż %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallTransaction">Wyniki transakcji WWC3 nie mogą być niższe niż %1$s.</string>
     <!-- Untrusted certificate payment protocol error message -->
     <string name="PaymentProtocol.Errors.untrustedCertificate">niezaufany certyfikat</string>
     <!-- Transaction rejected prompt body -->
@@ -70,7 +70,7 @@
     <!-- Transaction rejected prompt title -->
     <string name="Prompts.RecommendRescan.title">Transakcja odrzucona</string>
     <!-- Upgrade PIN prompt body. -->
-    <string name="Prompts.UpgradePin.body">Brainwallet przeszedł na 6-cyfrowy kod PIN. Stuknij tutaj, aby dokonać aktualizacji.</string>
+    <string name="Prompts.UpgradePin.body">WW3 Wallet przeszedł na 6-cyfrowy kod PIN. Stuknij tutaj, aby dokonać aktualizacji.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN aktualizacji</string>
     <!-- Address copied message. -->
@@ -90,7 +90,7 @@
     <!-- Alert message title -->
     <string name="ReScan.alertTitle">Synchronizacja z Blockchain?</string>
     <!-- Syncing explanation -->
-    <string name="ReScan.body2">Jeśli transakcja jest wyświetlana jako zakończona w sieci Litecoin, ale nie w portfelu Brainwallet.</string>
+    <string name="ReScan.body2">Jeśli transakcja jest wyświetlana jako zakończona w sieci WWC3, ale nie w portfelu WW3 Wallet.</string>
     <!-- Syncing explanation -->
     <string name="ReScan.body3">Wielokrotnie pojawia się błąd informujący, że transakcja została odrzucona.</string>
     <!-- Start Sync button label -->
@@ -102,7 +102,7 @@
     <!-- Paper Key button title -->
     <string name="SecurityCenter.paperKeyTitle">Klucz do papieru</string>
     <!-- Permission required to access camera -->
-    <string name="Send.cameraUnavailabeTitle.android">Brainwallet nie ma dostępu do kamery</string>
+    <string name="Send.cameraUnavailabeTitle.android">WW3 Wallet nie ma dostępu do kamery</string>
     <!-- Invalid address alert title -->
     <string name="Send.invalidAddressTitle">Nieprawidłowy adres</string>
     <!-- Is rescanning error message -->
@@ -114,7 +114,7 @@
     <!-- Sync blockchain label -->
     <string name="Settings.sync">Synchronizacja łańcucha bloków</string>
     <!-- Paper key explanation text. -->
-    <string name="StartPaperPhrase.body">Klucz papierowy to jedyny sposób na przywrócenie Brainwallet w przypadku zgubienia, kradzieży, uszkodzenia lub aktualizacji telefonu. Pokażemy Ci listę słów, które należy zapisać na kartce papieru i przechowywać w bezpiecznym miejscu.</string>
+    <string name="StartPaperPhrase.body">Klucz papierowy to jedyny sposób na przywrócenie WW3 Wallet w przypadku zgubienia, kradzieży, uszkodzenia lub aktualizacji telefonu. Pokażemy Ci listę słów, które należy zapisać na kartce papieru i przechowywać w bezpiecznym miejscu.</string>
     <!-- button label -->
     <string name="StartPaperPhrase.buttonTitle">Klucz do zapisywania dokumentów</string>
     <!-- Syncing view header text -->
@@ -146,7 +146,7 @@
     <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
     <string name="TransactionDetails.to">do %1$s</string>
     <!-- Transaction ID header -->
-    <string name="TransactionDetails.txHashHeader">Identyfikator transakcji Litecoin</string>
+    <string name="TransactionDetails.txHashHeader">Identyfikator transakcji WWC3</string>
     <!-- (this transaction was) Received at this address: -->
     <string name="TransactionDirection.address">Odebrane pod tym adresem</string>
     <!-- (this transaction was) Sent to this address: -->
@@ -164,7 +164,7 @@
     <!-- Device authentication title -->
     <string name="UnlockScreen.touchIdTitle.android">Wymagane uwierzytelnienie</string>
     <!-- PIN creation info. -->
-    <string name="UpdatePin.createInstruction">Twój kod PIN zostanie użyty do odblokowania Brainwallet i wysłania pieniędzy.</string>
+    <string name="UpdatePin.createInstruction">Twój kod PIN zostanie użyty do odblokowania WW3 Wallet i wysłania pieniędzy.</string>
     <!-- Enter current PIN instruction -->
     <string name="UpdatePin.enterCurrent">Wprowadź aktualny kod PIN.</string>
     <!-- Copy wallet addresses alert button label -->
@@ -190,7 +190,7 @@
     <string name="back">Powrót</string>
     <string name="your_seed_words">Twoje słowa zalążkowe</string>
     <string name="your_seed_words_desc">"Tylko dla ciebie. \To jest <b>klucz prywatny</b> która umożliwia wysyłanie".</string>
-    <string name="blockchain_litecoin">Blockchain: Litecoin</string>
+    <string name="blockchain_litecoin">Blockchain: WWC3</string>
     <string name="i_saved_it_on_paper">Zapisałem go na papierze lub metalu</string>
     <string name="you_saved_it_right">Uratowałeś go, prawda?</string>
     <string name="you_saved_it_right_desc">Udowodnij to! \nPrzeciągnij słowa w odpowiedniej kolejności.</string>
@@ -200,19 +200,19 @@
     <string name="ready_setup_details_2">Ställ in appens lösenord, öppna lösenordshanteraren eller ta en penna för att anteckna det och din nya fröfras.</string>
     <string name="ready_setup_details_3">Vi vet det inte och har inte heller någon kopia!</string>
     <string name="setup_app_passcode">Konfiguracja kodu aplikacji</string>
-    <string name="setup_app_details_1">Wybierz hasło, aby odblokować Brainwallet</string>
+    <string name="setup_app_details_1">Wybierz hasło, aby odblokować WW3 Wallet</string>
     <string name="setup_app_details_2">Nie kod blokady telefonu!</string>
     <string name="setup_app_details_3">Spraw, by było inaczej. Niech będzie fajnie.</string>
     <string name="you_saved_your_keys">Zachowałeś swoje klucze.</string>
     <string name="you_saved_your_keys_desc">Przejdź na następny poziom.</string>
     <string name="tap_drag_a_word">Stuknij słowo i przeciągnij je na miejsce</string>
     <string name="top_up_title">Doładować?</string>
-    <string name="top_up_detail_1">Zdobądź Litecoin w 5 minut</string>
-    <string name="top_up_button_1">Zdobądź trochę Litecoina!</string>
+    <string name="top_up_detail_1">Zdobądź WWC3 w 5 minut</string>
+    <string name="top_up_button_1">Zdobądź trochę WWC3!</string>
     <string name="top_up_button_2">Może później.</string>
     <string name="restore_your_power">Przywróć swoją moc</string>
     <string name="restore_your_power_desc">Możesz wrócić z miejsca, w którym zacząłeś</string>
-    <string name="restore_my_brainwallet">Przywróć mój Brainwallet</string>
+    <string name="restore_my_brainwallet">Przywróć mój WW3 Wallet</string>
     <string name="clear">Wyczyść</string>
     <string name="dont_guess_desc">Nie zgaduj. Zajęłoby ci to 5 444 517 950 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 prób.</string>
     <string name="confirm">Potwierdzenie</string>
@@ -239,8 +239,8 @@
     <string name="security_share_data_title">Udostępnianie danych analitycznych</string>
     <string name="security_PIN_button">Aktualizacja kodu PIN</string>
     <string name="security_phrase_button">Pokaż</string>
-    <string name="buy_ltc">Kup LTC</string>
-    <string name="powered_by_moonpay">Powered by Moonpay</string>
+    <string name="buy_ltc">Kup WW3</string>
+    <string name="powered_by_moonpay">Powered by Qutrade</string>
     <string name="loading">Ładowanie...</string>
     <string name="network_fee_options_desc">Opłata sieciowa (za kb): Wyższa wartość oznacza szybsze zakończenie transakcji</string>
     <string name="network_fee_options_top">Top</string>
@@ -248,9 +248,9 @@
     <string name="network_fee_options_low">Niski</string>
     <string name="buy_litecoin_fiat_amount_validation_min">Kwota poniżej minimalnego limitu (%f)</string>
     <string name="buy_litecoin_fiat_amount_validation_max">Kwota przekracza maksymalny limit (%f)</string>
-    <string name="buy_litecoin_title">Kup Litecoin</string>
-    <string name="buy_litecoin_desc">Wpłaty należy dokonywać na adres LTC:</string>
-    <string name="buy_litecoin_button_moonpay">Kupuj z Moonpay</string>
+    <string name="buy_litecoin_title">Kup WWC3</string>
+    <string name="buy_litecoin_desc">Wpłaty należy dokonywać na adres WW3:</string>
+    <string name="buy_litecoin_button_moonpay">Kupuj z Qutrade</string>
     <string name="new_address">Nowy adres</string>
     <string name="bottom_nav_item_buy_receive_title">Kup / Odbierz</string>
     <string name="custom">Niestandardowe</string>
@@ -259,7 +259,7 @@
     <string name="game_hub_title">Centrum Gier</string>
     <string name="game_hub_tagline">Czy jesteś wystarczająco dobry, żeby być numerem 1?</string>
     <string name="send_tab_description">Ikona papierowego samolotu reprezentująca akcję Wyślij</string>
-    <string name="buy_receive_tab_description">Dwie strzałki reprezentujące kupowanie i otrzymywanie Litecoin</string>
+    <string name="buy_receive_tab_description">Dwie strzałki reprezentujące kupowanie i otrzymywanie WWC3</string>
     <string name="game_hub_tab_description">kontroler do gier</string>
     <string name="history_tab_description">okrągła strzałka obracająca się w kierunku przeciwnym do ruchu wskazówek zegara</string>
     <string name="history_title">Historia</string>
@@ -277,7 +277,7 @@
     <string name="no_transaction_detail_row">Nic jeszcze. Doładuj teraz!</string>
     <string name="no_transaction_title_row">HISTORIA TRANSAKCJI</string>
     <string name="recipient_label">Odbiorca:</string>
-    <string name="send_litecoin_label">Wyślij Litecoin</string>
+    <string name="send_litecoin_label">Wyślij WWC3</string>
     <string name="confirm_send_label">Potwierdź szczegóły przesyłki:</string>
     <string name="edit_send_details">Edytuj</string>
     <string name="network_fees_label">Opłaty sieciowe</string>
@@ -285,7 +285,7 @@
     <string name="amount_in_fiat_label">Kwota w walucie fiducjarnej</string>
     <string name="balance_label">Saldo:</string>
     <string name="exchange_rate_label">Kurs wymiany:</string>
-    <string name="send_error_message">Wpisz prawidłowy adres LTC i kwotę, aby kontynuować</string>
+    <string name="send_error_message">Wpisz prawidłowy adres WW3 i kwotę, aby kontynuować</string>
     <string name="enter_pin">Wprowadź PIN</string>
     <string name="tutorials_label">Poradniki</string>
     <string name="rice_partner_03_tagline">Doładuj w 5 minut z naszym partnerem</string>
@@ -295,13 +295,13 @@
     <string name="all_label">Wszystkie</string>
     <string name="received_label">Otrzymane</string>
     <string name="sent_label">Wysłane</string>
-    <string name="ltc_price_label">Cena LTC</string>
-    <string name="send_tutorial_title">Jak wysłać Litecoin</string>
-    <string name="brainwallet_walkthrough_title">Przewodnik po Brainwallet</string>
-    <string name="brainwallet_walkthrough_description">Spróbuj wszystkich funkcji Brainwallet, od wysyłania i otrzymywania kryptowalut po zarządzanie swoimi kluczami.</string>
-    <string name="send_tutorial_description">Postępuj zgodnie z łatwymi krokami, aby wysłać LTC do portfela innej osoby. Otrzyma to w sekundy!</string>
+    <string name="ltc_price_label">Cena WW3</string>
+    <string name="send_tutorial_title">Jak wysłać WWC3</string>
+    <string name="brainwallet_walkthrough_title">Przewodnik po WW3 Wallet</string>
+    <string name="brainwallet_walkthrough_description">Spróbuj wszystkich funkcji WW3 Wallet, od wysyłania i otrzymywania kryptowalut po zarządzanie swoimi kluczami.</string>
+    <string name="send_tutorial_description">Postępuj zgodnie z łatwymi krokami, aby wysłać WW3 do portfela innej osoby. Otrzyma to w sekundy!</string>
     <string name="walkthrough_title_1">1. Sprawdź swoje saldo</string>
-    <string name="walkthrough_description_1">Nie możesz wysłać, jeśli wynosi zero lub trwa synchronizacja. W razie potrzeby doładuj się za 5 minut za pośrednictwem MoonPay.</string>
+    <string name="walkthrough_description_1">Nie możesz wysłać, jeśli wynosi zero lub trwa synchronizacja. W razie potrzeby doładuj się za 5 minut za pośrednictwem Qutrade.</string>
     <string name="tap_moonpay_callout_title">Kliknij tutaj i doładuj!</string>
     <string name="walkthrough_title_2">2. Ustawienia i tryb ciemny</string>
     <string name="walkthrough_description_2">Dostosuj ustawienia, dotykając przycisku Ustawienia w prawym górnym rogu. Ustaw preferowanie trybu ciemnego, dotykając w lewym górnym rogu.</string>
@@ -309,22 +309,22 @@
     <string name="walkthrough_description_3">Gdy otrzymasz transakcje, pojawią się tutaj. Przesuń w górę i w dół, aby sprawdzić. Kliknij filtr, aby przełączać się między Wszystkie, Otrzymane lub Wysłane.</string>
     <string name="walkthrough_title_3a">Zagłęb się!</string>
     <string name="walkthrough_description_3a">Dotknij Historii, aby wyświetlić więcej szczegółów i rozwinąć widok. Przesuń w górę lub w dół, aby przewinąć wszystkie informacje.</string>
-    <string name="walkthrough_title_4">Sprawdź cenę LTC</string>
-    <string name="walkthrough_description_4">Brainwallet regularnie aktualizuje cenę Litecoin (LTC). Wybierz swoją walutę lokalną, aby uzyskać kurs, przesuwając. Użyj swojej flagi jako przewodnika!</string>
+    <string name="walkthrough_title_4">Sprawdź cenę WW3</string>
+    <string name="walkthrough_description_4">WW3 Wallet regularnie aktualizuje cenę Waya Wolf Coin V3 (WW3). Wybierz swoją walutę lokalną, aby uzyskać kurs, przesuwając. Użyj swojej flagi jako przewodnika!</string>
     <string name="send_tutorial_title_1a">2. Dotknij zakładkę Wyślij</string>
-    <string name="send_tutorial_description_1a">Saldo większe od zera? Przełącz się na walutę lub LTC, aby sprawdzić, ile wysłać. Dostosuj opłatę sieciową w ustawieniach</string>
+    <string name="send_tutorial_description_1a">Saldo większe od zera? Przełącz się na walutę lub WW3, aby sprawdzić, ile wysłać. Dostosuj opłatę sieciową w ustawieniach</string>
     <string name="send_tutorial_title_3a">3. Ustaw wartości</string>
-    <string name="send_tutorial_description_3a">Masz LTC? Zmień swoją lokalną walutę fiat, aby sprawdzić, ile możesz wysłać. Lub oblicz w LTC. Przejdź do ustawień, aby dostosować preferowaną opłatę sieciową</string>
+    <string name="send_tutorial_description_3a">Masz WW3? Zmień swoją lokalną walutę fiat, aby sprawdzić, ile możesz wysłać. Lub oblicz w WW3. Przejdź do ustawień, aby dostosować preferowaną opłatę sieciową</string>
     <string name="send_tutorial_title_3b">Sprawdź przed wysłaniem!</string>
     <string name="send_tutorial_description_3b">Zeskanuj lub wklej adres docelowy. Sprawdź dokładnie! Zmień swoją lokalną walutę fiat, aby sprawdzić, ile możesz wysłać. Dodaj notatkę jako przydatne przypomnienie. Dotknij Kontynuuj.</string>
     <string name="Send.cameraUnavailabeMessage.android">Zezwól na dostęp do aparatu w Ustawieniach</string>
-    <string name="shop_tagline">Kup karty podarunkowe za LTC!</string>
-    <string name="security_brainwallet_phrase_title">Fraza Brainwallet</string>
+    <string name="shop_tagline">Kup karty podarunkowe za WW3!</string>
+    <string name="security_brainwallet_phrase_title">Fraza WW3 Wallet</string>
     <string name="pick_emojis_title">Wybierz 3 emoji</string>
     <string name="pick_emojis_button_title">Wybierz 3 unikalne emoji</string>
     <string name="pick_emojis_description">Dotknij pole. Pokazuj lub ukrywaj słowa, aby wybrać swoje emoji. Dotknij emoji. Każde emoji musi być różne.</string>
     <string name="how_to_choose_emojis_title">Wybierz swoje 3 emoji do gry</string>
-    <string name="how_to_choose_emojis_description">Tu budujesz swoją prawdziwą Brainwallet. Zapamiętuj frazę seed grając w grę.</string>
+    <string name="how_to_choose_emojis_description">Tu budujesz swoją prawdziwą WW3 Wallet. Zapamiętuj frazę seed grając w grę.</string>
     <string name="how_to_choose_emojis_bullet_one_title">Wybierz swoje pierwsze 3 emoji</string>
     <string name="how_to_choose_emojis_bullet_one_description">W twojej frazie jest 12 słów seed. Użyj pierwszych 3 słów, aby wybrać.</string>
     <string name="how_to_choose_emojis_bullet_two_title">Emoji, które mają znaczenie</string>
@@ -332,22 +332,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">Seed w twojej pamięci</string>
     <string name="how_to_choose_emojis_bullet_three_description">Zobaczysz emoji, zapamiętasz słowo seed. Zapamiętaj emoji...zdobądź PUNKTY!</string>
     <string name="lets_play_label">Emoji ustawione. Gramy!</string>
-    <string name="your_emojis_title">Twoje emoji Brainwallet</string>
+    <string name="your_emojis_title">Twoje emoji WW3 Wallet</string>
     <string name="your_emojis_description">Wybrałeś te emoji do gry i pomagają Ci zapamiętać frazę seed</string>
     <string name="your_emojis_reset">Wyczyść emoji</string>
     <string name="Send.unlockDeepLink">Odblokuj... okno wysyłania otworzy się z tym adresem.</string>
-    <string name="trusted_ltc_node">Zaufany węzeł LTC:</string>
+    <string name="trusted_ltc_node">Zaufany węzeł WW3:</string>
     <string name="set_node_ip_address">Ustaw adres IP</string>
-    <string name="trusted_node_entry_title">Ustaw zaufany węzeł Litecoin / peer SPV</string>
-    <string name="trusted_node_entry_description">Wprowadź adres IPv4 i port węzła Litecoin, z którym powinien się synchronizować Twój Brainwallet.</string>
+    <string name="trusted_node_entry_title">Ustaw zaufany węzeł WWC3 / peer SPV</string>
+    <string name="trusted_node_entry_description">Wprowadź adres IPv4 i port węzła WWC3, z którym powinien się synchronizować Twój WW3 Wallet.</string>
     <string name="trusted_node_entry_ip_label">Adres IP</string>
     <string name="trusted_node_entry_port_label">Port</string>
     <string name="trusted_node_entry_error">Wprowadź prawidłowy adres IPv4, np. 192.168.1.10 lub 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">Zapisz zaufany węzeł</string>
     <string name="peer_sync_mode">Tryb synchronizacji peer</string>
-    <string name="peer_sync_description">Ustaw synchronizację z peerami SPV w sieci mainnet Litecoin lub zaufanym perem w celu synchronizacji z łańcuchem bloków</string>
+    <string name="peer_sync_description">Ustaw synchronizację z peerami SPV w sieci mainnet WWC3 lub zaufanym perem w celu synchronizacji z łańcuchem bloków</string>
     <string name="peer_toggle_label">Przełącz tryb</string>
-    <string name="mainnet_peer_label">Sieć mainnet Litecoin</string>
+    <string name="mainnet_peer_label">Sieć mainnet WWC3</string>
 
     <string name="ww3_nav_home">Start</string>
     <string name="ww3_nav_wallet">Portfel</string>

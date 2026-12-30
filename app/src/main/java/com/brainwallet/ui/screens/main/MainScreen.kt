@@ -1,30 +1,20 @@
 package com.brainwallet.ui.screens.home
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.DrawerValue
@@ -46,7 +36,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -54,53 +43,31 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.brainwallet.BuildConfig
 import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
-import com.brainwallet.constants.BWConstants.EXPAND_DURATION
-import com.brainwallet.constants.BWConstants.FADE_IN_DURATION
-import com.brainwallet.constants.BWConstants.FADE_OUT_DURATION
-import com.brainwallet.constants.balanceGameBentoHt
-import com.brainwallet.constants.bentoSpacer
-import com.brainwallet.constants.gameHubHt
 import com.brainwallet.constants.topNavButtonSize
 import com.brainwallet.constants.topNavStartEndPadding
-import com.brainwallet.constants.transactionRowHt
 import com.brainwallet.data.model.AppSetting
-import com.brainwallet.gameinterface.LocalGameSlot
 import com.brainwallet.navigation.OnNavigate
 import com.brainwallet.navigation.Route
-import com.brainwallet.navigation.UiEffect
 import com.brainwallet.tools.animation.BRAnimator
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.GitHubUpdateManager
 import com.brainwallet.tools.manager.GitHubUpdateState
 import com.brainwallet.tools.util.Wwc3LocaleHelper
-import com.brainwallet.tools.util.withTheme
 import com.brainwallet.tools.util.ww3Str
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoEvent
-import com.brainwallet.ui.bentosections.balancebento.BalanceBentoScreen
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoViewModel
 import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialog
-import com.brainwallet.ui.bentosections.gamehubbento.GameHubBentoScreen
-import com.brainwallet.ui.bentosections.ltcpickerbento.LTCPickerBentoScreen
-import com.brainwallet.ui.bentosections.shopbento.ShopBentoEvent
-import com.brainwallet.ui.bentosections.shopbento.ShopBentoScreen
-import com.brainwallet.ui.bentosections.shopbento.ShopBentoViewModel
-import com.brainwallet.ui.bentosections.transactionbento.TransactionsBentoScreen
 import com.brainwallet.ui.bentosections.transactionbento.subscreens.TransactionDetail
-import com.brainwallet.ui.bentosections.tutorials.TutorialsBentoScreen
 import com.brainwallet.ui.bentosections.tutorials.send.TutorialSendPagerScreen
 import com.brainwallet.ui.bentosections.tutorials.walkthrough.TutorialWalkthroughPagerScreen
 import com.brainwallet.ui.composable.BentoBottomNavBar
-import com.brainwallet.gameinterface.GameSplash
 import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.tools.manager.BRClipboardManager
-import com.brainwallet.ui.screens.gamehub.GameHubViewModel
 import com.brainwallet.ui.screens.main.MainScreenEvent
 import com.brainwallet.ui.screens.main.MainViewModel
-import com.brainwallet.ui.screens.main.SettingsButton
-import com.brainwallet.ui.screens.main.ThemeButton
-import com.brainwallet.ui.screens.main.WebModalScreen
 import com.brainwallet.ui.screens.emojis.EmojiPagerScreen
 import com.brainwallet.ui.screens.send.SendScreen
 import com.brainwallet.ui.screens.settings.SettingsEvent
@@ -138,15 +105,8 @@ import timber.log.Timber
 fun MainScreen(
     onNavigate: OnNavigate,
     modifier: Modifier = Modifier,
-    // Address from a scanned litecoin: QR code, carried here via Route.Main once the PIN is
-    // verified and the wallet is fully synced (see BrainwalletActivity.onUnlock). Opens the
-    // Send modal on load - the same modalContentRoute/isSheetOpen state BentoBottomNavBar's
-    // onItemClick sets when the user taps the Send tab themselves - rather than navigating
-    // to Route.Send as a disconnected top-level destination outside this screen entirely.
     pendingSendAddress: String? = null,
     viewModel: MainViewModel = koinViewModel(),
-    shopBentoViewModel: ShopBentoViewModel = koinViewModel(),
-    gameHubViewModel: GameHubViewModel = koinViewModel(),
     balanceViewModel: BalanceBentoViewModel = koinViewModel(),
     settingsViewModel: SettingsViewModel = koinViewModel()
 ) {
@@ -159,7 +119,6 @@ fun MainScreen(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var isSheetOpen by remember { mutableStateOf(false) }
     var modalContentRoute by remember { mutableStateOf<Route?>(null) }
-    val shopBentoState by shopBentoViewModel.state.collectAsStateWithLifecycle()
     val appSetting by viewModel.appSetting.collectAsStateWithLifecycle()
     val isDarkMode = appSetting.isDarkMode
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -168,17 +127,6 @@ fun MainScreen(
     val updateState by GitHubUpdateManager.state.collectAsStateWithLifecycle()
     val dismissedUpdateCode by GitHubUpdateManager.dismissedVersionCode.collectAsStateWithLifecycle()
     val address = BRSharedPrefs.getReceiveAddress(context)
-
-    // / Splash setup vars
-    var splashAlpha by remember { mutableStateOf(0f) }
-    val animatedSplashAlpha by animateFloatAsState(
-        targetValue = splashAlpha,
-        animationSpec = tween(durationMillis = 400),
-        label = "splashAlpha"
-    )
-
-    var gameVisible by remember { mutableStateOf(false) }
-    var isFirstComposition by remember { mutableStateOf(true) }
 
     val blurRadiusWhen by animateFloatAsState(
         targetValue = when {
@@ -205,7 +153,9 @@ fun MainScreen(
     }
 
     LaunchedEffect(Unit) {
-        GitHubUpdateManager.checkForUpdatesIfDue(context)
+        if (BuildConfig.ENABLE_GITHUB_UPDATER) {
+            GitHubUpdateManager.checkForUpdatesIfDue(context)
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -222,32 +172,6 @@ fun MainScreen(
             val route = Route.Send(pendingSendAddress)
             modalContentRoute = route
             isSheetOpen = true
-        }
-    }
-
-    // / Splash setup animation
-    // / sequence the open/close whenever isGameHubOpen flips
-    LaunchedEffect(state.isGameHubOpen) {
-        if (isFirstComposition) {
-            isFirstComposition = false
-            gameVisible = state.isGameHubOpen
-            return@LaunchedEffect
-        }
-        if (state.isGameHubOpen) {
-            splashAlpha = 0.6f
-            delay(50)
-            gameVisible = true
-            delay(600)
-            splashAlpha = 0f
-        } else {
-            splashAlpha = 0.6f
-            delay(550)
-            gameVisible = false
-            delay(50)
-            splashAlpha = 0f
-            Timber.d(
-                "timber splashAlpha=$splashAlpha"
-            )
         }
     }
 
@@ -393,31 +317,8 @@ fun MainScreen(
                 }
             }
 
-            val openGameSlot = LocalGameSlot.current
-            openGameSlot?.Render(
-                modifier = Modifier.fillMaxSize(),
-                visible = gameVisible,
-                launchParams = viewModel.produceLaunchParams(),
-                onExit = { _, _ ->
-                    modalContentRoute = null
-                }
-            )
-
-            // splash overlay — fades in/out OVER the surface,
-            // masking the snap & first frame
-            if (animatedSplashAlpha > 0f) {
-                GameSplash(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { alpha = animatedSplashAlpha }
-                )
-            }
-        }
-
         if (isSheetOpen) {
             ModalBottomSheet(
-                modifier = Modifier
-                    .imePadding(),
                 onDismissRequest = { isSheetOpen = false },
                 sheetState = sheetState,
                 dragHandle = { BottomSheetDefaults.DragHandle() },
@@ -438,8 +339,6 @@ fun MainScreen(
                         .fillMaxHeight(
                             if (modalContentRoute == Route.TutorialSend ||
                                 modalContentRoute == Route.TutorialWalkthrough ||
-                                modalContentRoute == Route.BitrefillWeb ||
-                                modalContentRoute == Route.LinktreeWeb ||
                                 modalContentRoute == Route.EmojiPickerPager
                             ) {
                                 1f
@@ -494,35 +393,17 @@ fun MainScreen(
                             onDismissTutorialWalkthroughModal = { isSheetOpen = false }
                         )
 
-                        Route.LinktreeWeb -> WebModalScreen(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            onNavigate = onNavigate,
-                            url = BWConstants.LINKTREE_URL
-                        )
-                        is Route.BitrefillWeb -> WebModalScreen(
-                            modifier = Modifier.fillMaxSize(),
-                            onNavigate = onNavigate,
-                            url = (modalContentRoute as Route.BitrefillWeb).url.withTheme(
-                                if (isDarkMode) "dark" else "light"
-                            ),
-                            invoiceCreated = { _, _ ->
-                                shopBentoViewModel.onEvent(ShopBentoEvent.InvoiceCreated)
-                            }
-                        )
                         is Route.EmojiPickerPager -> EmojiPagerScreen(
                             modifier = Modifier.fillMaxSize(),
                             onNavigate = onNavigate,
                             onDismissPickEmojis = {
                                 isSheetOpen = false
-                                viewModel.onEvent(MainScreenEvent.OnToggleGameHub)
                             },
                             onDismiss = {
                                 isSheetOpen = false
                             }
                         )
-                        else
-                        -> {}
+                        else -> {}
                     }
                 }
             }
@@ -562,7 +443,8 @@ fun MainScreen(
             is GitHubUpdateState.UpdateAvailable -> st.release
             else -> null
         }
-        if (pendingUpdateRelease != null &&
+        if (BuildConfig.ENABLE_GITHUB_UPDATER &&
+            pendingUpdateRelease != null &&
             dismissedUpdateCode != pendingUpdateRelease.versionCode &&
             !GitHubUpdateManager.isUpdateDismissed(context, pendingUpdateRelease.versionCode)
         ) {
@@ -627,6 +509,7 @@ fun MainScreen(
                     }
                 }
             )
+        }
         }
     }
 }

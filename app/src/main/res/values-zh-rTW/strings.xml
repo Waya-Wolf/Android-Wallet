@@ -30,7 +30,7 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">總計：</string>
     <!-- Messaging unavailable alert title -->
-    <string name="ErrorMessages.loopingLockScreen.android">由於您的 Android 版本存在錯誤，Brainwallet 無法通過身份驗證。 [請點擊這裡了解更多信息。]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">由於您的 Android 版本存在錯誤，WW3 Wallet 無法通過身份驗證。 [請點擊這裡了解更多信息。]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">指紋無法識別。請再試一次。</string>
     <!-- Checking private key balance progress view text -->
@@ -187,7 +187,7 @@
     <string name="back">後退</string>
     <string name="your_seed_words">你的種子詞</string>
     <string name="your_seed_words_desc">“只為你。\n它是讓你發送的。”</string>
-    <string name="blockchain_litecoin">區塊鏈：萊特幣</string>
+    <string name="blockchain_litecoin">區塊鏈：WWC3</string>
     <string name="i_saved_it_on_paper">我把它保存在紙或金屬上</string>
     <string name="you_saved_it_right">你救了它，對嗎？</string>
     <string name="you_saved_it_right_desc">證明一下！</string>
@@ -197,14 +197,14 @@
     <string name="ready_setup_details_2">設定應用程式密碼，打開密碼管理器或拿一支筆記錄它和你的新種子短語。</string>
     <string name="ready_setup_details_3">我們不知道，也沒有副本！</string>
     <string name="setup_app_passcode">設定應用程式密碼</string>
-    <string name="setup_app_details_1">選擇密碼來解鎖您的 Brainwallet</string>
+    <string name="setup_app_details_1">選擇密碼來解鎖您的 WW3 Wallet</string>
     <string name="setup_app_details_2">不是手機鎖碼！</string>
     <string name="setup_app_details_3">讓它與眾不同。讓它變酷。</string>
     <string name="you_saved_your_keys">你保存了你的鑰匙。</string>
     <string name="you_saved_your_keys_desc">粉碎下一個等級。</string>
     <string name="restore_your_power">恢復你的力量</string>
     <string name="restore_your_power_desc">你可以從開始的地方返回</string>
-    <string name="restore_my_brainwallet">恢復我的腦錢包</string>
+    <string name="restore_my_brainwallet">恢復我的WW3 Wallet</string>
     <string name="clear">清除</string>
     <string name="dont_guess_desc">不要猜測。</string>
     <string name="confirm">確認</string>
@@ -215,8 +215,8 @@
     <string name="toggle_dark_mode">切換暗模式</string>
     <string name="tap_drag_a_word">點擊單詞並拖拽到位</string>
     <string name="top_up_title">儲值?</string>
-    <string name="top_up_detail_1">5 分鐘內獲得萊特幣</string>
-    <string name="top_up_button_1">取得一些萊特幣！</string>
+    <string name="top_up_detail_1">5 分鐘內獲得WWC3</string>
+    <string name="top_up_button_1">取得一些WWC3！</string>
     <string name="top_up_button_2">也許以後吧。</string>
     <string name="settings_title_security">安全</string>
     <string name="settings_title_language">语言</string>
@@ -240,14 +240,14 @@
     <string name="network_fee_options_medium">中等的</string>
     <string name="network_fee_options_low">低的</string>
     <string name="settings_title_sync_metadata">同步元資料：</string>
-    <string name="buy_ltc">購買萊特幣</string>
-    <string name="powered_by_moonpay">由 月付 提供支持</string>
+    <string name="buy_ltc">購買WWC3</string>
+    <string name="powered_by_moonpay">由 Qutrade 提供支持</string>
     <string name="loading">載入中...</string>
     <string name="buy_litecoin_fiat_amount_validation_min">金額低於最低限額 (%1$f)</string>
     <string name="buy_litecoin_fiat_amount_validation_max">金額超過最大限制 (%1$f)</string>
-    <string name="buy_litecoin_title">購買萊特幣</string>
-    <string name="buy_litecoin_desc">請存入您的 LTC 地址：</string>
-    <string name="buy_litecoin_button_moonpay">使用 Moonpay 購買</string>
+    <string name="buy_litecoin_title">購買WWC3</string>
+    <string name="buy_litecoin_desc">請存入您的 WW3 地址：</string>
+    <string name="buy_litecoin_button_moonpay">使用 Qutrade 購買</string>
     <string name="new_address">新地址</string>
     <string name="bottom_nav_item_buy_receive_title">購買/接收</string>
     <string name="custom">自訂</string>
@@ -256,7 +256,7 @@
     <string name="game_hub_title">遊戲中心</string>
     <string name="game_hub_tagline">你夠厲害成為第一名嗎？</string>
     <string name="send_tab_description">代表傳送動作的紙飛機圖示</string>
-    <string name="buy_receive_tab_description">代表購買和接收萊特幣的兩個箭頭</string>
+    <string name="buy_receive_tab_description">代表購買和接收WWC3的兩個箭頭</string>
     <string name="game_hub_tab_description">遊戲控制器</string>
     <string name="history_tab_description">逆時針旋轉的圓形箭頭</string>
     <string name="history_title">紀錄</string>
@@ -274,7 +274,7 @@
     <string name="no_transaction_detail_row">尚無紀錄。立即儲值！</string>
     <string name="no_transaction_title_row">交易紀錄</string>
     <string name="recipient_label">收款人：</string>
-    <string name="send_litecoin_label">發送 Litecoin</string>
+    <string name="send_litecoin_label">發送 WWC3</string>
     <string name="confirm_send_label">確認發送詳情：</string>
     <string name="edit_send_details">編輯</string>
     <string name="network_fees_label">網路手續費</string>
@@ -282,7 +282,7 @@
     <string name="amount_in_fiat_label">法定貨幣金額</string>
     <string name="balance_label">餘額：</string>
     <string name="exchange_rate_label">匯率：</string>
-    <string name="send_error_message">請輸入有效的 LTC 位址和金額以繼續</string>
+    <string name="send_error_message">請輸入有效的 WW3 位址和金額以繼續</string>
     <string name="enter_pin">輸入 PIN</string>
     <string name="tutorials_label">教學</string>
     <string name="rice_partner_03_tagline">透過我們的合作夥伴在 5 分鐘內充值</string>
@@ -292,13 +292,13 @@
     <string name="all_label">全部</string>
     <string name="received_label">已接收</string>
     <string name="sent_label">已傳送</string>
-    <string name="ltc_price_label">LTC 價格</string>
-    <string name="send_tutorial_title">如何發送Litecoin</string>
-    <string name="brainwallet_walkthrough_title">Brainwallet 功能導覽</string>
-    <string name="brainwallet_walkthrough_description">探索Brainwallet的所有功能，從發送和接收加密貨幣到管理您的密鑰。</string>
+    <string name="ltc_price_label">WW3 價格</string>
+    <string name="send_tutorial_title">如何發送WWC3</string>
+    <string name="brainwallet_walkthrough_title">WW3 Wallet 功能導覽</string>
+    <string name="brainwallet_walkthrough_description">探索WW3 Wallet的所有功能，從發送和接收加密貨幣到管理您的密鑰。</string>
     <string name="send_tutorial_description">按照簡單步驟將LTC發送到他人的錢包。幾秒鐘內即可完成！</string>
     <string name="walkthrough_title_1">1. 檢查您的餘額</string>
-    <string name="walkthrough_description_1">餘額為零或正在同步時無法發送。如果需要，可透過MoonPay在5分鐘內充值。</string>
+    <string name="walkthrough_description_1">餘額為零或正在同步時無法發送。如果需要，可透過Qutrade在5分鐘內充值。</string>
     <string name="tap_moonpay_callout_title">點擊這裡進行充值！</string>
     <string name="walkthrough_title_2">2. 設定與深色模式</string>
     <string name="walkthrough_description_2">點擊右上角的設定進行調整。點擊左上角的 圖示可設定深色模式偏好。</string>
@@ -307,7 +307,7 @@
     <string name="walkthrough_title_3a">深入瞭解！</string>
     <string name="walkthrough_description_3a">點擊歷史記錄以顯示更多詳細資訊並展開檢視。向上或向下滑動以瀏覽所有資訊。</string>
     <string name="walkthrough_title_4">查看LTC價格</string>
-    <string name="walkthrough_description_4">Brainwallet會定期更新Litecoin (LTC)的價格。滑動選擇您的本地貨幣以取得匯率。使用旗幟作為參考！</string>
+    <string name="walkthrough_description_4">WW3 Wallet會定期更新Waya Wolf Coin V3 (WW3)的價格。滑動選擇您的本地貨幣以取得匯率。使用旗幟作為參考！</string>
     <string name="send_tutorial_title_1a">2. 點擊發送標籤</string>
     <string name="send_tutorial_description_1a">餘額大於零？切換至本地貨幣或LTC以確定發送金額。在設定中調整網絡費用。</string>
     <string name="send_tutorial_title_3a">3. 設定金額</string>
@@ -315,13 +315,13 @@
     <string name="send_tutorial_title_3b">發送前驗證！</string>
     <string name="send_tutorial_description_3b">掃描或貼上目標地址。仔細核實！將本地法幣轉換為LTC以確定可發送金額。新增備忘錄作為方便的提醒。點擊繼續。</string>
     <string name="Send.cameraUnavailabeMessage.android">在設定中允許相機存取</string>
-    <string name="shop_tagline">用 LTC 購買禮品卡！</string>
-    <string name="security_brainwallet_phrase_title">Brainwallet 助記詞</string>
+    <string name="shop_tagline">用 WW3 購買禮品卡！</string>
+    <string name="security_brainwallet_phrase_title">WW3 Wallet 助記詞</string>
     <string name="pick_emojis_title">選擇 3 個表情符號</string>
     <string name="pick_emojis_button_title">選擇 3 個不同的表情符號</string>
     <string name="pick_emojis_description">點擊方框。顯示或隱藏單詞以選擇您的表情符號。點擊表情符號。每個表情符號必須不同。</string>
     <string name="how_to_choose_emojis_title">為遊戲選擇您的 3 個表情符號</string>
-    <string name="how_to_choose_emojis_description">這是您建立真正 Brainwallet 的地方。通過遊戲記住您的助記詞。</string>
+    <string name="how_to_choose_emojis_description">這是您建立真正 WW3 Wallet 的地方。通過遊戲記住您的助記詞。</string>
     <string name="how_to_choose_emojis_bullet_one_title">選擇您的前 3 個表情符號</string>
     <string name="how_to_choose_emojis_bullet_one_description">您的助記詞中有 12 個單詞。使用前 3 個單詞進行選擇。</string>
     <string name="how_to_choose_emojis_bullet_two_title">有意義的表情符號</string>
@@ -329,22 +329,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">助記詞進入您的記憶</string>
     <string name="how_to_choose_emojis_bullet_three_description">看到表情符號，您就會記住助記詞。記住您的表情符號...獲得積分！</string>
     <string name="lets_play_label">表情符號已設定。讓我們開始遊戲吧！</string>
-    <string name="your_emojis_title">您的 Brainwallet 表情符號</string>
+    <string name="your_emojis_title">您的 WW3 Wallet 表情符號</string>
     <string name="your_emojis_description">您為遊戲選擇的這些表情符號可幫助您記住您的助記詞</string>
     <string name="your_emojis_reset">清除表情符號</string>
     <string name="Send.unlockDeepLink">解鎖...傳送視窗將顯示此地址。</string>
-    <string name="trusted_ltc_node">信任的 LTC 節點：</string>
+    <string name="trusted_ltc_node">信任的 WW3 節點：</string>
     <string name="set_node_ip_address">設定 IP 位址</string>
-    <string name="trusted_node_entry_title">設定信任的 Litecoin 節點 / SPV 對等節點</string>
-    <string name="trusted_node_entry_description">輸入您的 Brainwallet 應該同步的 Litecoin 節點的 IPv4 位址和連接埠。</string>
+    <string name="trusted_node_entry_title">設定信任的 WWC3 節點 / SPV 對等節點</string>
+    <string name="trusted_node_entry_description">輸入您的 WW3 Wallet 應該同步的 WWC3 節點的 IPv4 位址和連接埠。</string>
     <string name="trusted_node_entry_ip_label">IP 位址</string>
     <string name="trusted_node_entry_port_label">連接埠</string>
     <string name="trusted_node_entry_error">請輸入有效的 IPv4 位址，例如 192.168.1.10 或 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">儲存信任的節點</string>
     <string name="peer_sync_mode">對等節點同步模式</string>
-    <string name="peer_sync_description">從 Litecoin 主網中的 SPV 對等節點或信任的對等節點設定以與區塊鏈同步</string>
+    <string name="peer_sync_description">從 WWC3 主網中的 SPV 對等節點或信任的對等節點設定以與區塊鏈同步</string>
     <string name="peer_toggle_label">切換模式</string>
-    <string name="mainnet_peer_label">Litecoin 主網</string>
+    <string name="mainnet_peer_label">WWC3 主網</string>
 
     <string name="ww3_nav_home">首頁</string>
     <string name="ww3_nav_wallet">錢包</string>

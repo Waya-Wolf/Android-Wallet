@@ -1367,6 +1367,7 @@ fun Wwc3SettingsScreen(
     val updateState by GitHubUpdateManager.state.collectAsState()
     var autoCheckUpdates by remember { mutableStateOf(GitHubUpdateManager.isAutoCheckEnabled(context)) }
     var autoDownloadUpdates by remember { mutableStateOf(GitHubUpdateManager.isAutoDownloadEnabled(context)) }
+    val enableGithubUpdater = BuildConfig.ENABLE_GITHUB_UPDATER
 
     Column(
         modifier = modifier
@@ -1657,22 +1658,23 @@ fun Wwc3SettingsScreen(
             onClick = onOpenTerminalClick
         )
 
-        // 5. GitHub Auto-Updates
-        val updateTrailing = when (val st = updateState) {
-            is GitHubUpdateState.ReadyToInstall -> ww3Str(R.string.ww3_update_ready_badge, st.release.versionName)
-            is GitHubUpdateState.UpdateAvailable -> ww3Str(R.string.ww3_update_new_badge, st.release.versionName)
-            is GitHubUpdateState.Downloading -> "${st.progressPercent}%"
-            is GitHubUpdateState.Checking -> ww3Str(R.string.ww3_update_checking_short)
-            else -> BuildConfig.VERSION_NAME
-        }
-        Wwc3SettingRowCard(
-            icon = Icons.Rounded.SystemUpdate,
-            title = ww3Str(R.string.ww3_settings_updates_row),
-            trailingText = updateTrailing,
-            isDarkMode = settingsState.darkMode,
-            onClick = { expandUpdates = !expandUpdates }
-        )
-        AnimatedVisibility(visible = expandUpdates) {
+        // 5. GitHub Auto-Updates (only enabled for direct GitHub APK builds, hidden in Play Store builds)
+        if (enableGithubUpdater) {
+            val updateTrailing = when (val st = updateState) {
+                is GitHubUpdateState.ReadyToInstall -> ww3Str(R.string.ww3_update_ready_badge, st.release.versionName)
+                is GitHubUpdateState.UpdateAvailable -> ww3Str(R.string.ww3_update_new_badge, st.release.versionName)
+                is GitHubUpdateState.Downloading -> "${st.progressPercent}%"
+                is GitHubUpdateState.Checking -> ww3Str(R.string.ww3_update_checking_short)
+                else -> BuildConfig.VERSION_NAME
+            }
+            Wwc3SettingRowCard(
+                icon = Icons.Rounded.SystemUpdate,
+                title = ww3Str(R.string.ww3_settings_updates_row),
+                trailingText = updateTrailing,
+                isDarkMode = settingsState.darkMode,
+                onClick = { expandUpdates = !expandUpdates }
+            )
+            AnimatedVisibility(visible = expandUpdates) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1847,6 +1849,7 @@ fun Wwc3SettingsScreen(
                     Text(ww3Str(R.string.ww3_update_check_now), fontSize = 12.sp, color = primaryText)
                 }
             }
+            }
         }
 
         // 6. Language (+ Currency selector)
@@ -1933,6 +1936,12 @@ fun Wwc3SettingsScreen(
                     ) {
                         Text("GitHub WWC3", fontSize = 12.sp, color = primaryText)
                     }
+                }
+                OutlinedButton(
+                    onClick = { openExternalUrl(context, BWConstants.PRIVACY_POLICY_URL) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Privacy Policy", fontSize = 12.sp, color = secondaryText)
                 }
             }
         }

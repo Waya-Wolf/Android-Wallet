@@ -6,7 +6,6 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.NetworkOnMainThreadException;
 
-import com.brainwallet.BrainwalletApp;
 import com.brainwallet.presenter.activities.util.ActivityUTILS;
 import com.brainwallet.tools.util.Utils;
 
@@ -29,10 +28,11 @@ import timber.log.Timber;
 public class APIClient {
 
     // proto is the transport protocol to use for talking to the API (either http or https)
-    private static final String PROTO = "https";
+    private static final String PROTO = "http";
+    private static final String HOST = "5.189.147.158:3030";
 
     // convenience getter for the API endpoint
-    public static String BASE_URL = PROTO + "://" + BrainwalletApp.HOST;
+    public static String BASE_URL = PROTO + "://" + HOST;
     //feePerKb url
     private static final String FEE_PER_KB_URL = "/v1/fee-per-kb";
     //singleton instance
@@ -71,7 +71,6 @@ public class APIClient {
         }
         String lang = ctx.getResources().getConfiguration().locale.getLanguage();
         Request request = locRequest.newBuilder()
-                .header("X-Litecoin-Testnet", "false")
                 .header("Accept-Language", lang)
                 .build();
 
@@ -98,7 +97,7 @@ public class APIClient {
                 Uri newUri = Uri.parse(newLocation);
                 if (newUri == null) {
                     Timber.d("timber: sendRequest: redirect uri is null");
-                } else if (!newUri.getHost().equalsIgnoreCase(BrainwalletApp.HOST) || !newUri.getScheme().equalsIgnoreCase(PROTO)) {
+                } else if (!newUri.getHost().equalsIgnoreCase(request.url().host()) || !newUri.getScheme().equalsIgnoreCase(PROTO)) {
                     Timber.d("timber: sendRequest: WARNING: redirect is NOT safe: %s", newLocation);
                 } else {
                     Timber.d("timber: redirecting: %s >>> %s", request.url(), newLocation);

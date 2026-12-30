@@ -4,7 +4,7 @@
     <!-- Error alert title -->
     <string name="Alert.error">Hata</string>
     <!-- KeyStore error, keys are invalidated -->
-    <string name="Alert.keystore.invalidated.android">Brainwallet şifreli verileriniz, Android kilit ekranınız devre dışı bırakıldığı için yakın zamanda geçersiz kılındı.</string>
+    <string name="Alert.keystore.invalidated.android">WW3 Wallet şifreli verileriniz, Android kilit ekranınız devre dışı bırakıldığı için yakın zamanda geçersiz kılındı.</string>
     <!-- Keystore error title -->
     <string name="Alert.keystore.title.android">Android KeyStore Hatası</string>
     <!-- Alert Header label (the PIN was set) -->
@@ -30,13 +30,13 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">Toplam tutar:</string>
     <!-- Message that gets shown when we've detected the user has encountered the looping lock-screen bug. (preserve [ ] characters) -->
-    <string name="ErrorMessages.loopingLockScreen.android">Android sürümünüzdeki bir hata nedeniyle Brainwallet kimliği doğrulanamıyor. [Daha fazla bilgi için lütfen buraya dokunun.]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">Android sürümünüzdeki bir hata nedeniyle WW3 Wallet kimliği doğrulanamıyor. [Daha fazla bilgi için lütfen buraya dokunun.]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">Parmak izi tanınmadı. Lütfen tekrar deneyin.</string>
     <!-- Checking private key balance progress view text -->
     <string name="Import.checking">Özel anahtar bakiyesi kontrol ediliyor...</string>
     <!-- Sweep private key confirmation message -->
-    <string name="Import.confirm">Send %1$s bu özel anahtardan cüzdanınıza mı? Litecoin ağı bir ücret alacak %2$s.</string>
+    <string name="Import.confirm">Send %1$s bu özel anahtardan cüzdanınıza mı? WWC3 ağı bir ücret alacak %2$s.</string>
     <!-- empty private key error message -->
     <string name="Import.Error.empty">Bu özel anahtar boş.</string>
     <!-- Not a valid private key error message -->
@@ -60,9 +60,9 @@
     <!-- Request expired payment protocol error message -->
     <string name="PaymentProtocol.Errors.requestExpired">talebin süresi doldu</string>
     <!-- Amount too small error message -->
-    <string name="PaymentProtocol.Errors.smallPayment">Litecoin ödemeleri şu değerden az olamaz: %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallPayment">WWC3 ödemeleri şu değerden az olamaz: %1$s.</string>
     <!-- Output too small error message. -->
-    <string name="PaymentProtocol.Errors.smallTransaction">Litecoin işlem çıktıları şu değerden az olamaz: %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallTransaction">WWC3 işlem çıktıları şu değerden az olamaz: %1$s.</string>
     <!-- Untrusted certificate payment protocol error message -->
     <string name="PaymentProtocol.Errors.untrustedCertificate">güvenilmeyen sertifika</string>
     <!-- Transaction rejected prompt body -->
@@ -70,7 +70,7 @@
     <!-- Transaction rejected prompt title -->
     <string name="Prompts.RecommendRescan.title">İşlem Reddedildi</string>
     <!-- Upgrade PIN prompt body. -->
-    <string name="Prompts.UpgradePin.body">Brainwallet, 6 basamaklı bir PIN kullanarak yükseltildi. Yükseltmek için buraya dokunun.</string>
+    <string name="Prompts.UpgradePin.body">WW3 Wallet, 6 basamaklı bir PIN kullanarak yükseltildi. Yükseltmek için buraya dokunun.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN\'i yükselt</string>
     <!-- Address copied message. -->
@@ -90,7 +90,7 @@
     <!-- Alert message title -->
     <string name="ReScan.alertTitle">Blockchain ile senkronize edilsin mi?</string>
     <!-- Syncing explanation -->
-    <string name="ReScan.body2">Bir işlem Litecoin ağında tamamlandı olarak gösteriliyor, ancak Brainwallet\'ınızda gösterilmiyorsa.</string>
+    <string name="ReScan.body2">Bir işlem WWC3 ağında tamamlandı olarak gösteriliyor, ancak WW3 Wallet\'ınızda gösterilmiyorsa.</string>
     <!-- Syncing explanation -->
     <string name="ReScan.body3">Sürekli olarak işleminizin reddedildiğini belirten bir hata alıyorsunuz.</string>
     <!-- Start Sync button label -->
@@ -102,7 +102,7 @@
     <!-- Paper Key button title -->
     <string name="SecurityCenter.paperKeyTitle">Kağıt Anahtarı</string>
     <!-- Permission required to access camera -->
-    <string name="Send.cameraUnavailabeTitle.android">Brainwallet\'in kameraya erişmesine izin verilmiyor</string>
+    <string name="Send.cameraUnavailabeTitle.android">WW3 Wallet\'in kameraya erişmesine izin verilmiyor</string>
     <!-- Invalid address alert title -->
     <string name="Send.invalidAddressTitle">Geçersiz adres</string>
     <!-- Is rescanning error message -->
@@ -114,7 +114,7 @@
     <!-- Sync blockchain label -->
     <string name="Settings.sync">Blok Zincirini Senkronize Et</string>
     <!-- Paper key explanation text. -->
-    <string name="StartPaperPhrase.body">Telefonunuzun kaybolması, çalınması, kırılması veya yükseltilmesi durumunda Brainwallet\'inizi geri yüklemenin tek yolu kağıt anahtarınızdır. \n\ nBir kağıda yazıp güvende tutmanız için size bir kelime listesi göstereceğiz.</string>
+    <string name="StartPaperPhrase.body">Telefonunuzun kaybolması, çalınması, kırılması veya yükseltilmesi durumunda WW3 Wallet\'inizi geri yüklemenin tek yolu kağıt anahtarınızdır. \n\ nBir kağıda yazıp güvende tutmanız için size bir kelime listesi göstereceğiz.</string>
     <!-- button label -->
     <string name="StartPaperPhrase.buttonTitle">Kağıt Anahtarını Yazın</string>
     <!-- Syncing view header text -->
@@ -146,7 +146,7 @@
     <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
     <string name="TransactionDetails.to">-e %1$s</string>
     <!-- Transaction ID header -->
-    <string name="TransactionDetails.txHashHeader">Litecoin İşlem Kimliği</string>
+    <string name="TransactionDetails.txHashHeader">WWC3 İşlem Kimliği</string>
     <!-- (this transaction was) Received at this address: -->
     <string name="TransactionDirection.address">Bu Adrese Alındı</string>
     <!-- (this transaction was) Sent to this address: -->
@@ -164,7 +164,7 @@
     <!-- Device authentication title -->
     <string name="UnlockScreen.touchIdTitle.android">Kimlik doğrulama gerekli</string>
     <!-- PIN creation info. -->
-    <string name="UpdatePin.createInstruction">PIN kodunuz Brainwallet\'inizin kilidini açmak ve para göndermek için kullanılacaktır.</string>
+    <string name="UpdatePin.createInstruction">PIN kodunuz WW3 Wallet\'inizin kilidini açmak ve para göndermek için kullanılacaktır.</string>
     <!-- Enter current PIN instruction -->
     <string name="UpdatePin.enterCurrent">Mevcut PIN kodunuzu girin.</string>
     <!-- Copy wallet addresses alert button label -->
@@ -188,7 +188,7 @@
     <string name="back">Geri</string>
     <string name="your_seed_words">Tohum sözleriniz</string>
     <string name="your_seed_words_desc">"Sadece senin için. \n Göndermeni sağlayan şey budur."</string>
-    <string name="blockchain_litecoin">Blockchain: Litecoin</string>
+    <string name="blockchain_litecoin">Blockchain: WWC3</string>
     <string name="i_saved_it_on_paper">Kağıda veya metale kaydettim</string>
     <string name="you_saved_it_right">Onu kurtardın, değil mi?</string>
     <string name="you_saved_it_right_desc">Kanıtlayın!\nKelimeleri doğru sıraya göre sürükleyin.</string>
@@ -205,7 +205,7 @@
     <string name="you_saved_your_keys_desc">Bir sonraki seviyeyi ezin.</string>
     <string name="restore_your_power">Gücünüzü geri kazanın</string>
     <string name="restore_your_power_desc">Başladığınız yerden geri dönebilirsiniz</string>
-    <string name="restore_my_brainwallet">Brainwallet\'ımı geri yükle</string>
+    <string name="restore_my_brainwallet">WW3 Wallet\'ımı geri yükle</string>
     <string name="clear">Temizlemek</string>
     <string name="dont_guess_desc">Tahmin etmeyin.\n\nBunun için \n5,444,517,950,000,000,000,000,000,000,000,000,000,000,000,000,000 deneme gerekir</string>
     <string name="confirm">Onaylamak</string>
@@ -216,8 +216,8 @@
     <string name="toggle_dark_mode">karanlık moda geçiş</string>
     <string name="tap_drag_a_word">Bir kelimeye dokunun ve yerine sürükleyin</string>
     <string name="top_up_title">Tamamlansın mı?\n</string>
-    <string name="top_up_detail_1">5 dakikada Litecoin\'i edinin</string>
-    <string name="top_up_button_1">Biraz Litecoin alın!</string>
+    <string name="top_up_detail_1">5 dakikada WWC3\'i edinin</string>
+    <string name="top_up_button_1">Biraz WWC3 alın!</string>
     <string name="top_up_button_2">Belki daha sonra.</string>
     <string name="settings_title_security">Güvenlik</string>
     <string name="settings_title_language">Dil</string>
@@ -241,14 +241,14 @@
     <string name="network_fee_options_medium">Orta</string>
     <string name="network_fee_options_low">Düşük</string>
     <string name="settings_title_sync_metadata">Meta verileri senkronize et:</string>
-    <string name="buy_ltc">LTC satın al</string>
-    <string name="powered_by_moonpay">Moonpay tarafından desteklenmektedir</string>
+    <string name="buy_ltc">WW3 satın al</string>
+    <string name="powered_by_moonpay">Qutrade tarafından desteklenmektedir</string>
     <string name="loading">Yükleniyor...</string>
     <string name="buy_litecoin_fiat_amount_validation_min">Tutar minimum sınırın altında (%1$f)</string>
     <string name="buy_litecoin_fiat_amount_validation_max">Tutar maksimum sınırı aşıyor (%1$f)</string>
-    <string name="buy_litecoin_title">Litecoin satın al</string>
-    <string name="buy_litecoin_desc">LTC Adresinize yatırın:</string>
-    <string name="buy_litecoin_button_moonpay">Moonpay ile satın alın</string>
+    <string name="buy_litecoin_title">WWC3 satın al</string>
+    <string name="buy_litecoin_desc">WW3 Adresinize yatırın:</string>
+    <string name="buy_litecoin_button_moonpay">Qutrade ile satın alın</string>
     <string name="new_address">Yeni Adres</string>
     <string name="bottom_nav_item_buy_receive_title">Satın Al / Al</string>
     <string name="custom">Özel</string>
@@ -257,7 +257,7 @@
     <string name="game_hub_title">Oyun Merkezi</string>
     <string name="game_hub_tagline">Birinci olmak için yeterince iyi misin?</string>
     <string name="send_tab_description">Gönder eylemini temsil eden kağıt uçak simgesi</string>
-    <string name="buy_receive_tab_description">Litecoin alımını ve alınmasını temsil eden iki ok</string>
+    <string name="buy_receive_tab_description">WWC3 alımını ve alınmasını temsil eden iki ok</string>
     <string name="game_hub_tab_description">oyun kumandası</string>
     <string name="history_tab_description">saat yönünün tersine dönen dairesel ok</string>
     <string name="history_title">Geçmiş</string>
@@ -275,7 +275,7 @@
     <string name="no_transaction_detail_row">Henüz yok. Hemen yükle!</string>
     <string name="no_transaction_title_row">İŞLEM GEÇMİŞİ</string>
     <string name="recipient_label">Alıcı:</string>
-    <string name="send_litecoin_label">Litecoin gönder</string>
+    <string name="send_litecoin_label">WWC3 gönder</string>
     <string name="confirm_send_label">Gönderme detaylarını onayla:</string>
     <string name="edit_send_details">Düzenle</string>
     <string name="network_fees_label">Ağ ücretleri</string>
@@ -283,7 +283,7 @@
     <string name="amount_in_fiat_label">Fiat cinsinden tutar</string>
     <string name="balance_label">Bakiye:</string>
     <string name="exchange_rate_label">Döviz kuru:</string>
-    <string name="send_error_message">Devam etmek için geçerli bir LTC adresi ve tutar girin</string>
+    <string name="send_error_message">Devam etmek için geçerli bir WW3 adresi ve tutar girin</string>
     <string name="enter_pin">PIN girin</string>
     <string name="tutorials_label">Eğitimler</string>
     <string name="rice_partner_03_tagline">Ortağımız ile 5 dakikada bakiye yükleyin</string>
@@ -293,13 +293,13 @@
     <string name="all_label">Tümü</string>
     <string name="received_label">Alınan</string>
     <string name="sent_label">Gönderilen</string>
-    <string name="ltc_price_label">LTC Fiyatı</string>
-    <string name="send_tutorial_title">Litecoin Nasıl Gönderilir</string>
-    <string name="brainwallet_walkthrough_title">Brainwallet Rehberi</string>
-    <string name="brainwallet_walkthrough_description">Brainwallet\'ın tüm özelliklerini deneyin: kripto gönderme ve alma işlemlerinden anahtar yönetimine kadar.</string>
-    <string name="send_tutorial_description">LTC\'yi başka birinin cüzdanına göndermek için basit adımları izleyin. Saniyeler içinde ulaşır!</string>
+    <string name="ltc_price_label">WW3 Fiyatı</string>
+    <string name="send_tutorial_title">WWC3 Nasıl Gönderilir</string>
+    <string name="brainwallet_walkthrough_title">WW3 Wallet Rehberi</string>
+    <string name="brainwallet_walkthrough_description">WW3 Wallet\'ın tüm özelliklerini deneyin: kripto gönderme ve alma işlemlerinden anahtar yönetimine kadar.</string>
+    <string name="send_tutorial_description">WW3\'yi başka birinin cüzdanına göndermek için basit adımları izleyin. Saniyeler içinde ulaşır!</string>
     <string name="walkthrough_title_1">1. Bakiyenizi Kontrol Edin</string>
-    <string name="walkthrough_description_1">Bakiye sıfırsa veya senkronize oluyorsa gönderemezsiniz. Gerekirse MoonPay ile 5 dakikada yükleyin.</string>
+    <string name="walkthrough_description_1">Bakiye sıfırsa veya senkronize oluyorsa gönderemezsiniz. Gerekirse Qutrade ile 5 dakikada yükleyin.</string>
     <string name="tap_moonpay_callout_title">Buraya Dokunun &amp; Yükleyin!</string>
     <string name="walkthrough_title_2">2. Ayarlar &amp; Koyu Mod</string>
     <string name="walkthrough_description_2">Sağ üst köşedeki Ayarlar\'a dokunarak ayrıntılı ayarlamalar yapın. Sol üst köşedeki simgesine dokunarak Koyu Mod tercihini ayarlayın.</string>
@@ -307,22 +307,22 @@
     <string name="walkthrough_description_3">İşlem aldığınızda burada görüntülenir. Kontrol etmek için yukarı ve aşağı kaydırın. Filtre seçeneğini kullanarak Tüm, Al veya Gönder\'i değiştirin.</string>
     <string name="walkthrough_title_3a">Daha Derine İn!</string>
     <string name="walkthrough_description_3a">Daha ayrıntılı bilgi görmek ve görünümü genişletmek için Geçmiş\'e dokunun. Tüm bilgileri görmek için yukarı veya aşağı kaydırın.</string>
-    <string name="walkthrough_title_4">LTC Fiyatını Kontrol Edin</string>
-    <string name="walkthrough_description_4">Brainwallet, Litecoin (LTC) fiyatını düzenli olarak günceller. Kaydırarak yerel para biriminizi seçin ve oranı öğrenin. Rehberiniz olarak bayrağınızı kullanın!</string>
+    <string name="walkthrough_title_4">WW3 Fiyatını Kontrol Edin</string>
+    <string name="walkthrough_description_4">WW3 Wallet, Waya Wolf Coin V3 (WW3) fiyatını düzenli olarak günceller. Kaydırarak yerel para biriminizi seçin ve oranı öğrenin. Rehberiniz olarak bayrağınızı kullanın!</string>
     <string name="send_tutorial_title_1a">2. Gönder Sekmesine Dokunun</string>
-    <string name="send_tutorial_description_1a">Bakiye sıfırdan fazla mı? Ne kadar göndereceğinizi öğrenmek için para birimini veya LTC\'ye değiştirin. Ayarlardan ağ ücretini ayarlayın.</string>
+    <string name="send_tutorial_description_1a">Bakiye sıfırdan fazla mı? Ne kadar göndereceğinizi öğrenmek için para birimini veya WW3\'ye değiştirin. Ayarlardan ağ ücretini ayarlayın.</string>
     <string name="send_tutorial_title_3a">3. Değerleri Ayarlayın</string>
-    <string name="send_tutorial_description_3a">Biraz LTC\'niz var mı? Ne kadar gönderebileceğinizi öğrenmek için yerel para biriminizi değiştirin. Veya LTC cinsinden hesaplayın. Tercih ettiğiniz ağ ücretini ayarlamak için Ayarlar\'a gidin.</string>
+    <string name="send_tutorial_description_3a">Biraz WW3\'niz var mı? Ne kadar gönderebileceğinizi öğrenmek için yerel para biriminizi değiştirin. Veya WW3 cinsinden hesaplayın. Tercih ettiğiniz ağ ücretini ayarlamak için Ayarlar\'a gidin.</string>
     <string name="send_tutorial_title_3b">Göndermeden Önce Doğrulayın!</string>
     <string name="send_tutorial_description_3b">Hedef adresini tarayın veya yapıştırın. İki kez kontrol edin! Ne kadar gönderebileceğinizi öğrenmek için yerel para biriminizi değiştirin. Hatırlatıcı olması için not ekleyin. Devam Et\'e dokunun.</string>
     <string name="Send.cameraUnavailabeMessage.android">Ayarlar\'da kamera erişimine izin verin</string>
-    <string name="shop_tagline">LTC ile Hediye Kartı Satın Al!</string>
-    <string name="security_brainwallet_phrase_title">Brainwallet ifadesi</string>
+    <string name="shop_tagline">WW3 ile Hediye Kartı Satın Al!</string>
+    <string name="security_brainwallet_phrase_title">WW3 Wallet ifadesi</string>
     <string name="pick_emojis_title">3 Emoji Seçin</string>
     <string name="pick_emojis_button_title">3 Benzersiz Emoji Seçin</string>
     <string name="pick_emojis_description">Bir kutuya dokunun. Emojilerinizi seçmek için sözcükleri gösterin veya gizleyin. Bir emojiye dokunun. Her emoji farklı olmalıdır.</string>
     <string name="how_to_choose_emojis_title">Oyun için 3 emojinizi seçin</string>
-    <string name="how_to_choose_emojis_description">Burada gerçek brainwallet\'inizi oluşturursunuz. Oyunlar aracılığıyla seed ifadenizi ezberleyin.</string>
+    <string name="how_to_choose_emojis_description">Burada gerçek WW3 Wallet\'inizi oluşturursunuz. Oyunlar aracılığıyla seed ifadenizi ezberleyin.</string>
     <string name="how_to_choose_emojis_bullet_one_title">İlk 3 emojinizi seçin</string>
     <string name="how_to_choose_emojis_bullet_one_description">İfadenizde 12 seed kelimesi vardır. Seçmek için ilk 3 kelimeyi kullanın.</string>
     <string name="how_to_choose_emojis_bullet_two_title">Anlamı olan emojiler</string>
@@ -330,22 +330,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">Seed hafızanıza</string>
     <string name="how_to_choose_emojis_bullet_three_description">Emojiye bakın, seed kelimesini hatırlayacaksınız. Emojinizi ezberleyin...PUAN kazanın!</string>
     <string name="lets_play_label">Emojiler ayarlandı. Oynayalım!</string>
-    <string name="your_emojis_title">Brainwallet Emojileriniz</string>
+    <string name="your_emojis_title">WW3 Wallet Emojileriniz</string>
     <string name="your_emojis_description">Oyun için bu emojileri seçtiniz ve seed ifadenizi hatırlamanıza yardımcı oluyorlar</string>
     <string name="your_emojis_reset">Emojileri temizle</string>
     <string name="Send.unlockDeepLink">Kilidi aç... bu adresle gönderme ekranı açılacak.</string>
-    <string name="trusted_ltc_node">Güvenilir LTC Düğümü:</string>
+    <string name="trusted_ltc_node">Güvenilir WW3 Düğümü:</string>
     <string name="set_node_ip_address">IP Adresini Ayarla</string>
-    <string name="trusted_node_entry_title">Güvenilir Litecoin düğümü / SPV Peer ayarla</string>
-    <string name="trusted_node_entry_description">Brainwallet\'ınızın senkronize olması gereken Litecoin düğümünün IPv4 adresi ve portunu girin.</string>
+    <string name="trusted_node_entry_title">Güvenilir WWC3 düğümü / SPV Peer ayarla</string>
+    <string name="trusted_node_entry_description">WW3 Wallet\'ınızın senkronize olması gereken WWC3 düğümünün IPv4 adresi ve portunu girin.</string>
     <string name="trusted_node_entry_ip_label">IP adresi</string>
     <string name="trusted_node_entry_port_label">Port</string>
     <string name="trusted_node_entry_error">Geçerli bir IPv4 adresi girin, örn. 192.168.1.10 veya 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">Güvenilir düğümü kaydet</string>
     <string name="peer_sync_mode">Peer senkronizasyon modu</string>
-    <string name="peer_sync_description">Litecoin mainnet\'teki SPV peer\'larından veya blokzincirle senkronize olmak için güvenilir bir peer\'dan ayarla</string>
+    <string name="peer_sync_description">WWC3 mainnet\'teki SPV peer\'larından veya blokzincirle senkronize olmak için güvenilir bir peer\'dan ayarla</string>
     <string name="peer_toggle_label">Modu değiştir</string>
-    <string name="mainnet_peer_label">Litecoin mainnet</string>
+    <string name="mainnet_peer_label">WWC3 mainnet</string>
 
     <string name="ww3_nav_home">Ana Sayfa</string>
     <string name="ww3_nav_wallet">Cüzdan</string>

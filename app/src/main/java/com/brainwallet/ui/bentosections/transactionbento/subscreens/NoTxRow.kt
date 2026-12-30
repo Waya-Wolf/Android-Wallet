@@ -115,12 +115,8 @@ fun NoTxRow(
                         )
                 ) {
                     Image(
-                        painter = if (isDarkMode) {
-                            painterResource(R.drawable.powered_by_moonpay_wht)
-                        } else {
-                            painterResource(R.drawable.powered_by_moonpay_blk)
-                        },
-                        contentDescription = "moonpay_logo",
+                        painter = painterResource(R.drawable.ww3_logo),
+                        contentDescription = "ww3_logo",
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(1.dp),

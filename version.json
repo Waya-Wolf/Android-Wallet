@@ -1,10 +1,10 @@
 {
-  "versionCode": 202506364,
-  "versionName": "v4.14.0-beta4",
-  "tag": "WW3-Wallet-beta4",
-  "apkUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/download/WW3-Wallet-beta4/WW3-Wallet-beta4.apk",
-  "apkSizeBytes": 75326457,
-  "sha256": "288e29c8c220a55e8eaf5a48e5f1eb8bd14ae194375dd0c62bcd8eedd901c487",
-  "releaseUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/tag/WW3-Wallet-beta4",
-  "notes": "WW3 Wallet beta4 (v4.14.0-beta4): fixes Stake/self-transfer & received transaction display (eliminates ERROR-ADDRESS and Generating address... in wallet cards, details, and QR payloads), validates active SPV peer connection before Stake split broadcast, and migrates repository & GitHub auto-updater to Waya-Wolf/Android-Wallet."
+  "versionCode": 202506365,
+  "versionName": "4.14.0",
+  "tag": "WW3-Wallet-v4.14.0",
+  "apkUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/download/WW3-Wallet-v4.14.0/WW3-Wallet-v4.14.0.apk",
+  "apkSizeBytes": 63452632,
+  "sha256": "4369010847cadcb48323e064463418b3ab4538e5394a0c1092650184c51ba46f",
+  "releaseUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/tag/WW3-Wallet-v4.14.0",
+  "notes": "WW3 Wallet v4.14.0 (Google Play Store & GitHub release): removes all legacy Litecoin/Brainwallet/MoonPay/Bitrefill/LibGDX/AppsFlyer code, assets, native libs, and ad-ID/install-referrer permissions; isolates Google Play AAB (play flavor, zero self-updater or REQUEST_INSTALL_PACKAGES) from direct GitHub APK (github flavor); preserves 16 KB ELF alignment, adds PRIVACY_POLICY.md, keystore.properties.example, and Play Console release documentation."
 }

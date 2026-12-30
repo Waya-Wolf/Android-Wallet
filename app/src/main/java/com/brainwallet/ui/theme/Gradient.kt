@@ -21,41 +21,6 @@ val colorMainScreenBackground5 = Color(0xFF090C10)
 
 val colorMainScreenBackground6 = Color(0xFF8B5CF6)
 
-/**
- * A reusable vertical gradient brush for text and backgrounds.33
- */
-val gameTitleGradient: Brush
-    @Composable
-    get() = Brush.verticalGradient(
-        colors = listOf(
-            colorWhite,
-            colorWhite,
-            colorBlue,
-        )
-    )
-val gameTaglineGradient: Brush
-    @Composable
-    get() = Brush.verticalGradient(
-        colors = listOf(
-            colorWhite,
-            colorWhite,
-            colorWhite,
-            colorBlue,
-        )
-    )
-val gameHubBackgroundGradient: Brush
-
-    @Composable
-    get() = Brush.radialGradient(
-        colors = listOf(
-            Color(0x80000000),
-            Color(0x4D5827E2)
-        ),
-        center = Offset(100 / 2.0f, 200 / 2.0f),
-        radius = 100 / 2.0f,
-        tileMode = TileMode.Clamp
-    )
-
 val balanceBackgroundGradientOld: Brush
 
     @Composable

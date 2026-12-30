@@ -71,8 +71,8 @@ class UnLockViewModelTest {
                 assert(initialState.formattedVersion == "v4.7.1") {
                     "Expected formatted version to be 'v4.7.1' but was '${initialState.formattedVersion}'"
                 }
-                assert(initialState.passcode == List(4) { -1 }) {
-                    "Expected passcode to be empty list of -1 values but was '${initialState.passcode}'"
+                assert(initialState.passcode == List(6) { -1 }) {
+                    "Expected passcode to be empty list of 6 -1 values but was '${initialState.passcode}'"
                 }
                 assert(initialState.iso == "USD") {
                     "Expected default ISO to be 'USD' but was '${initialState.iso}'"
@@ -116,8 +116,8 @@ class UnLockViewModelTest {
                 viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = 3, isValidPin = { false }))
                 val thirdDigitState = awaitItem()
 
-                assert(thirdDigitState.passcode == listOf(1, 2, 3, -1)) {
-                    "Expected passcode to be [1, 2, 3, -1] but was '${thirdDigitState.passcode}'"
+                assert(thirdDigitState.passcode == listOf(1, 2, 3, -1, -1, -1)) {
+                    "Expected passcode to be [1, 2, 3, -1, -1, -1] but was '${thirdDigitState.passcode}'"
                 }
             }
         }
@@ -131,7 +131,7 @@ class UnLockViewModelTest {
                 viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = -5, isValidPin = { false }))
 
                 expectNoEvents()
-                assert(initialState.passcode == List(4) { -1 }) {
+                assert(initialState.passcode == List(6) { -1 }) {
                     "Expected passcode to remain unchanged but was modified"
                 }
             }
@@ -142,7 +142,7 @@ class UnLockViewModelTest {
         viewModel.state.test {
             awaitItem()
 
-            repeat(4) { index ->
+            repeat(5) { index ->
                 viewModel.onEvent(
                     UnLockEvent.OnPinDigitChange(
                         digit = index + 1,
@@ -151,10 +151,12 @@ class UnLockViewModelTest {
                 )
                 awaitItem()
             }
+            viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = 6, isValidPin = { false }))
+            awaitItem()
+            awaitItem() // Reset after LegacyUnLock
 
             viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = 9, isValidPin = { false }))
-
-            expectNoEvents()
+            awaitItem()
         }
     }
 
@@ -172,7 +174,7 @@ class UnLockViewModelTest {
                 viewModel.onEvent(UnLockEvent.OnLoad(isUpdatePin = true))
                 state.awaitItem()
 
-                repeat(3) { index ->
+                repeat(5) { index ->
                     viewModel.onEvent(
                         UnLockEvent.OnPinDigitChange(
                             digit = index + 1,
@@ -184,7 +186,7 @@ class UnLockViewModelTest {
 
                 viewModel.onEvent(
                     UnLockEvent.OnPinDigitChange(
-                        digit = 4,
+                        digit = 6,
                         isValidPin = { true }
                     )
                 )
@@ -209,7 +211,7 @@ class UnLockViewModelTest {
             viewModel.state.test {
                 awaitItem()
 
-                repeat(3) { index ->
+                repeat(5) { index ->
                     viewModel.onEvent(
                         UnLockEvent.OnPinDigitChange(
                             digit = index + 1,
@@ -219,8 +221,9 @@ class UnLockViewModelTest {
                     awaitItem()
                 }
 
-                viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = 4, isValidPin = { false }))
+                viewModel.onEvent(UnLockEvent.OnPinDigitChange(digit = 6, isValidPin = { false }))
                 awaitItem()
+                awaitItem() // Reset to -1 list
             }
 
             testScheduler.advanceUntilIdle()
@@ -228,7 +231,7 @@ class UnLockViewModelTest {
             coVerify {
                 EventBus.emit(
                     match<EventBus.Event.LegacyUnLock> { event ->
-                        event.passcode == listOf(1, 2, 3, 4)
+                        event.passcode == listOf(1, 2, 3, 4, 5, 6)
                     }
                 )
             }
@@ -248,8 +251,8 @@ class UnLockViewModelTest {
                 viewModel.onEvent(UnLockEvent.OnDeletePinDigit)
                 val stateAfterDelete = awaitItem()
 
-                assert(stateAfterDelete.passcode == listOf(7, -1, -1, -1)) {
-                    "Expected passcode to be [7, -1, -1, -1] after deletion but was '${stateAfterDelete.passcode}'"
+                assert(stateAfterDelete.passcode == listOf(7, -1, -1, -1, -1, -1)) {
+                    "Expected passcode to be [7, -1, -1, -1, -1, -1] after deletion but was '${stateAfterDelete.passcode}'"
                 }
             }
         }
@@ -262,7 +265,7 @@ class UnLockViewModelTest {
             viewModel.onEvent(UnLockEvent.OnDeletePinDigit)
 
             expectNoEvents()
-            assert(initialState.passcode == List(4) { -1 }) {
+            assert(initialState.passcode == List(6) { -1 }) {
                 "Expected empty passcode to remain unchanged after delete"
             }
         }
@@ -335,15 +338,15 @@ class UnLockViewModelTest {
         }
 
     @Test
-    fun `given OnQrClicked event when processed then sends ShowMoonPayDialog effect`() = runTest {
+    fun `given OnQrClicked event when processed then sends ShowReceiveDialog effect`() = runTest {
         turbineScope {
             val effect = viewModel.uiEffect.testIn(backgroundScope)
 
             viewModel.onEvent(UnLockEvent.OnQrClicked)
 
             val item = effect.awaitItem()
-            assert(item is UiEffect.ShowMoonPayDialog) {
-                "Expected ShowMoonPayDialog effect but was '${item::class.simpleName}'"
+            assert(item is UiEffect.ShowReceiveDialog) {
+                "Expected ShowReceiveDialog effect but was '${item::class.simpleName}'"
             }
         }
     }

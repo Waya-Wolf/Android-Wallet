@@ -14,13 +14,13 @@ class BWConstantsTests {
     // ─────────────────────────────────────────────────────────────────────────
 
     @Test
-    fun `validate Litecoin lowercase symbol constant`() {
-        assertSame(BWConstants.litecoinLowercase, "ł")
+    fun `validate WW3 lowercase symbol constant`() {
+        assertSame(BWConstants.litecoinLowercase, "ww3")
     }
 
     @Test
-    fun `validate Litecoin uppercase symbol constant`() {
-        assertSame(BWConstants.litecoinUppercase, "Ł")
+    fun `validate WW3 uppercase symbol constant`() {
+        assertSame(BWConstants.litecoinUppercase, "WW3")
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -29,12 +29,10 @@ class BWConstantsTests {
 
     @Test
     fun `validate App external URL constants`() {
-        assertSame(BWConstants.TWITTER_LINK, "https://twitter.com/Brainwallet_App")
-        assertSame(BWConstants.INSTAGRAM_LINK, "https://www.instagram.com/brainwalletapp")
-        assertSame(BWConstants.WEB_LINK, "https://brainwallet.co")
-        assertSame(BWConstants.SUPPORT_WEB_LINK, "https://www.brainwallet.co/support")
-        assertSame(BWConstants.TOS_LINK, "https://www.brainwallet.co/privacypolicy")
-        assertSame(BWConstants.LINKTREE_URL, "https://linktr.ee/brainwallet")
+        assertSame(BWConstants.GITHUB_REPO_URL, "https://github.com/Waya-Wolf/Android-Wallet")
+        assertSame(BWConstants.SUPPORT_WEB_LINK, "https://github.com/Waya-Wolf/Android-Wallet/issues")
+        assertSame(BWConstants.TOS_LINK, "https://github.com/Waya-Wolf/Android-Wallet/blob/main/PRIVACY_POLICY.md")
+        assertSame(BWConstants.PRIVACY_POLICY_URL, BWConstants.TOS_LINK)
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -43,12 +41,12 @@ class BWConstantsTests {
 
     @Test
     fun `validate prod API host`() {
-        assertSame(BWConstants.BW_API_PROD_HOST, "https://api.grunt.ltd")
+        assertSame(BWConstants.BW_API_PROD_HOST, "https://open.er-api.com")
     }
 
     @Test
     fun `validate block explorer base URL`() {
-        assertSame(BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL, "https://blockchair.com/litecoin/transaction/")
+        assertSame(BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL, "http://5.189.147.158:3030/tx/")
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -57,7 +55,7 @@ class BWConstantsTests {
 
     @Test
     fun `validate pin length`() {
-        assertEquals(4, BWConstants.BW_PIN_LENGTH)
+        assertEquals(6, BWConstants.BW_PIN_LENGTH)
     }
 
     @Test
@@ -159,12 +157,12 @@ class BWConstantsTests {
     fun `validate active Firebase analytics event constants`() {
         assertSame(BWConstants._20191105_VSC, "visit_send_controller")
         assertSame(BWConstants._20202116_VRC, "visit_receive_controller")
-        assertSame(BWConstants._20191105_DSL, "did_send_ltc")
-        assertSame(BWConstants._20191105_DTBT, "did_tap_buy_tab")
+        assertSame(BWConstants._20191105_DSL, "did_send_ww3")
+        assertSame(BWConstants._20191105_DTBT, "did_tap_market_tab")
         assertSame(BWConstants._20200111_FNI, "feeperkb_not_initialized")
         assertSame(BWConstants._20200111_TNI, "transaction_not_initialized")
         assertSame(BWConstants._20200111_WNI, "wallet_not_initialized")
-        assertSame(BWConstants._20200112_ERR, "brainwallet_android_error")
+        assertSame(BWConstants._20200112_ERR, "ww3_wallet_android_error")
         assertSame(BWConstants._20200112_DSR, "did_start_resync")
         assertSame(BWConstants._20201118_DTGS, "did_tap_get_support")
         assertSame(BWConstants._20200217_DU, "did_unlock")

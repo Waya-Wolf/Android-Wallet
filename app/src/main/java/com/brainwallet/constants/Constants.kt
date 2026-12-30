@@ -1,8 +1,6 @@
 package com.brainwallet.constants
 
 import androidx.compose.ui.unit.dp
-val balanceGameBentoHt = 125.dp
-val gameHubHt = 120.dp
 val transactionRowHt = 70.dp
 
 val exportTxRowHt = 60.dp

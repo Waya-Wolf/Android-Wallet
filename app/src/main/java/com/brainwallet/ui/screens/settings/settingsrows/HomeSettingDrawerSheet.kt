@@ -139,14 +139,6 @@ fun HomeSettingDrawerSheet(
                 )
             }
             item {
-                GamesDetail(
-                    modifier = Modifier
-                        .testTag("settingGames")
-                        .fillMaxSize()
-                        .wrapContentHeight()
-                )
-            }
-            item {
                 LitecoinBlockchainDetail(
                     modifier = Modifier
                         .testTag("settingBlockchain")
@@ -180,11 +172,11 @@ fun HomeSettingDrawerSheet(
                 SettingRowItem(
                     modifier = Modifier.testTag("settingSocialMedia"),
                     title = stringResource(R.string.settings_title_social_media),
-                    description = "github.com/Waya-Wolf/WWC3",
+                    description = "github.com/Waya-Wolf/Android-Wallet",
                     onClick = {
                         val builder = CustomTabsIntent.Builder()
                         val customTabsIntent = builder.build()
-                        customTabsIntent.launchUrl(context, Uri.parse("https://github.com/Waya-Wolf/WWC3/releases"))
+                        customTabsIntent.launchUrl(context, Uri.parse(BWConstants.GITHUB_REPO_URL))
                     }
                 )
             }

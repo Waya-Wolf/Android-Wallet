@@ -102,7 +102,7 @@ class UnLockViewModel(
                     it.copy(
                         passcode = List(event.pinLength) { -1 },
                         biometricEnabled = event.biometricEnabled,
-                        iso = iso,
+                        iso = if (currency != null) iso else it.iso,
                         formattedCurrency = formattedCurrency ?: it.formattedCurrency,
                         isUpdatePin = event.isUpdatePin
                     )
@@ -133,7 +133,7 @@ class UnLockViewModel(
                 }
             }
 
-            UnLockEvent.OnQrClicked -> sendUiEffect(UiEffect.ShowMoonPayDialog)
+            UnLockEvent.OnQrClicked -> sendUiEffect(UiEffect.ShowReceiveDialog)
         }
     }
 

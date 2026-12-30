@@ -6,7 +6,6 @@ import android.net.Uri
 import com.brainwallet.data.source.PeerManagerSource
 import com.brainwallet.data.source.RemoteApiSource
 import com.brainwallet.data.source.RemoteConfigSource
-import com.brainwallet.data.source.response.GetMoonpaySignUrlResponse
 import com.brainwallet.tools.sqlite.CurrencyDataSource
 import com.brainwallet.tools.util.Utils
 import io.mockk.coEvery
@@ -125,69 +124,5 @@ class LtcRepositoryImplTest {
         val result = repository.fetchUserIpAddress()
 
         assertEquals("", result)
-    }
-
-    // ── fetchMoonpaySignedUrl ────────────────────────────────────────────────
-
-    // fetchMoonpaySignedUrl pipes the backend's signedUrl through android.net.Uri
-    // (via the toUri()/buildUpon() KTX chain), which isn't mockable on the plain
-    // android.jar stub used by JVM unit tests — stub it out so the tests can focus
-    // on the params passed upstream, which is the thing under test here.
-    private fun stubUriConstruction(returnedUrlString: String) {
-        mockkStatic(Uri::class)
-        val mockUri = mockk<Uri>(relaxed = true)
-        val mockBuilder = mockk<Uri.Builder>(relaxed = true)
-        every { Uri.parse(any()) } returns mockUri
-        every { mockUri.buildUpon() } returns mockBuilder
-        every { mockBuilder.build() } returns mockUri
-        every { mockUri.toString() } returns returnedUrlString
-    }
-
-    @Test
-    fun `fetchMoonpaySignedUrl includes a freshly fetched ipAddress in the request params`() = runBlocking {
-        stubUriConstruction("https://buy.moonpay.com/signed")
-        stubResponse(isSuccessful = true, body = "198.51.100.7")
-
-        val paramsSlot = slot<Map<String, String>>()
-        coEvery {
-            remoteApiSource.getMoonpaySignedUrl(capture(paramsSlot))
-        } returns GetMoonpaySignUrlResponse(signedUrl = "https://buy.moonpay.com/signed")
-
-        repository.fetchMoonpaySignedUrl(mapOf("walletAddress" to "LTC_FAKE_ADDRESS"))
-
-        assertEquals("198.51.100.7", paramsSlot.captured["ipAddress"])
-    }
-
-    @Test
-    fun `fetchMoonpaySignedUrl still succeeds with empty ipAddress when ip lookup fails`() = runBlocking {
-        stubUriConstruction("https://buy.moonpay.com/signed")
-        val call = mockk<Call>()
-        every { okHttpClient.newCall(any()) } returns call
-        every { call.execute() } throws IOException("network down")
-
-        val paramsSlot = slot<Map<String, String>>()
-        coEvery {
-            remoteApiSource.getMoonpaySignedUrl(capture(paramsSlot))
-        } returns GetMoonpaySignUrlResponse(signedUrl = "https://buy.moonpay.com/signed")
-
-        val result = repository.fetchMoonpaySignedUrl(mapOf("walletAddress" to "LTC_FAKE_ADDRESS"))
-
-        assertEquals("", paramsSlot.captured["ipAddress"])
-        assertEquals("https://buy.moonpay.com/signed", result)
-    }
-
-    @Test
-    fun `fetchMoonpaySignedUrl does not let a caller-supplied ipAddress override the fresh lookup`() = runBlocking {
-        stubUriConstruction("https://buy.moonpay.com/signed")
-        stubResponse(isSuccessful = true, body = "198.51.100.7")
-
-        val paramsSlot = slot<Map<String, String>>()
-        coEvery {
-            remoteApiSource.getMoonpaySignedUrl(capture(paramsSlot))
-        } returns GetMoonpaySignUrlResponse(signedUrl = "https://buy.moonpay.com/signed")
-
-        repository.fetchMoonpaySignedUrl(mapOf("walletAddress" to "LTC_FAKE_ADDRESS", "ipAddress" to "stale-value"))
-
-        assertEquals("198.51.100.7", paramsSlot.captured["ipAddress"])
     }
 }

@@ -65,10 +65,7 @@ import com.brainwallet.ui.composable.bottomsheet.LanguageSelectorBottomSheet
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.bentoCornerRadius
 import com.brainwallet.tools.util.ww3Str
-import com.brainwallet.ui.bentosections.gamehubbento.FallinScene
-import com.brainwallet.ui.theme.LilitaOne
 import com.brainwallet.ui.theme.DesignTheme
-import com.brainwallet.ui.theme.gameTitleGradient
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
@@ -90,8 +87,6 @@ fun WelcomeScreen(
         viewModel.onEvent(WelcomeEvent.OnLoad(context))
     }
 
-    // todo: the following sizing can be move to BrainwalletTheme
-    // Global layout
     val buttonFontSize = 24
     val thinButtonFontSize = 22
     val toggleButtonSize = 45
@@ -99,20 +94,6 @@ fun WelcomeScreen(
     val rowPadding = 8
     val versionPadding = 8
     val activeRowHeight = 58
-
-    val gameHubBackground = R.drawable.game_hub_bk
-
-    val fullText = "FALLINMOJI"
-    var displayedText by remember { mutableStateOf("") }
-
-    LaunchedEffect(Unit) {
-        fullText.forEachIndexed { index, _ ->
-            delay(120L) // ms per character
-            displayedText = fullText.substring(0, index + 1)
-        }
-        delay(5000L)
-        displayedText = ""
-    }
 
     Box(
         modifier = Modifier

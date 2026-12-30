@@ -75,7 +75,7 @@ fun UnLockScreen(
         viewModel.uiEffect.collect { effect ->
             when (effect) {
                 is UiEffect.Navigate -> onNavigate.invoke(effect)
-                is UiEffect.ShowMoonPayDialog -> fragmentManager?.let {
+                is UiEffect.ShowReceiveDialog -> fragmentManager?.let {
                     ReceiveDialogFragment.show(it)
                 }
                 else -> Unit

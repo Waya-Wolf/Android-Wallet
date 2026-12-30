@@ -111,7 +111,7 @@ class NotificationHandler(
         val notification = notificationBuilderProvider.createNotificationBuilder(context, channelId)
             .setContentTitle(title)
             .setContentText(body)
-            .setSmallIcon(R.drawable.brainwallet_logotype_white)
+            .setSmallIcon(R.drawable.ww3_logo)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
 

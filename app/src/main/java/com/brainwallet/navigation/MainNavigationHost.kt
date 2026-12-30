@@ -9,12 +9,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.brainwallet.constants.BWConstants
 import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialog
-import com.brainwallet.ui.screens.buyreceive.BuyReceiveScreen
-import com.brainwallet.ui.screens.gamehub.GameHubScreen
 import com.brainwallet.ui.screens.home.MainScreen
-import com.brainwallet.ui.screens.main.WebModalScreen
 import com.brainwallet.ui.screens.emojis.EmojiPagerScreen
 import com.brainwallet.ui.screens.emojis.YourEmojisScreen
 import com.brainwallet.ui.screens.ready.ReadyScreen
@@ -138,36 +134,7 @@ fun NavGraphBuilder.mainNavGraph(
         ReceiveDialog(onDismissRequest = {})
     }
 
-    // No composable<Route.Send> here, deliberately - Send is only ever reached as a modal
-    // inside MainScreen (tapping the bottom nav's Send tab, or Route.Main.pendingSendAddress
-    // after a litecoin: deep link's unlock), never as a standalone top-level destination.
-    // A top-level Route.Send would render outside MainScreen's Scaffold/bottom-nav entirely
-    // - see MainScreen's own `when (modalContentRoute) { is Route.Send -> SendScreen(...) }`.
-
-    composable<Route.GameHub> { navBackStackEntry ->
-        val route: Route.GameHub = navBackStackEntry.toRoute()
-        GameHubScreen(onNavigate = onNavigate)
-    }
-    composable<Route.MoonPayBuy> { navBackStackEntry ->
-        val route: Route.MoonPayBuy = navBackStackEntry.toRoute()
-        BuyReceiveScreen(onNavigate = onNavigate)
-    }
-
-    composable<Route.LinktreeWeb> { navBackStackEntry ->
-        val route: Route.LinktreeWeb = navBackStackEntry.toRoute()
-        WebModalScreen(
-            onNavigate = onNavigate,
-            url = BWConstants.LINKTREE_URL
-        )
-    }
-
-    composable<Route.BitrefillWeb> { navBackStackEntry ->
-        val route: Route.BitrefillWeb = navBackStackEntry.toRoute()
-        WebModalScreen(
-            onNavigate = onNavigate,
-            url = route.url
-        )
-    }
+    // Top-level Route.Send is rendered as a modal inside MainScreen.
 
     composable<Route.EmojiPickerPager>(
         enterTransition = {

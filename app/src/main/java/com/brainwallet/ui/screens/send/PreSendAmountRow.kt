@@ -181,14 +181,8 @@ fun PreSendAmountRow(
                                     .fillMaxSize()
                                     .padding(8.dp)
                                     .align(alignment = Alignment.End),
-                                painter = painterResource(
-                                    if (state.darkMode) {
-                                        R.drawable.white_ltc_coin
-                                    } else {
-                                        R.drawable.black_ltc_coin
-                                    }
-                                ),
-                                contentDescription = "litecoin_coin",
+                                painter = painterResource(R.drawable.ww3_logo),
+                                contentDescription = "ww3_coin",
                                 contentScale = ContentScale.Fit
                             )
                         }

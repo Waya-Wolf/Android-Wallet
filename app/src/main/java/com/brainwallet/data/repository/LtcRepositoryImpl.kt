@@ -2,25 +2,17 @@ package com.brainwallet.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.core.net.toUri
-import com.brainwallet.BuildConfig
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.data.model.CurrencyEntity
 import com.brainwallet.data.model.Fee
 import com.brainwallet.data.model.LtcStats
-import com.brainwallet.data.model.MoonpayCurrencyLimit
-import com.brainwallet.data.repository.LtcRepository.Companion.PREF_KEY_BUY_LIMITS_PREFIX
-import com.brainwallet.data.repository.LtcRepository.Companion.PREF_KEY_BUY_LIMITS_PREFIX_CACHED_AT
 import com.brainwallet.data.source.PeerManagerSource
 import com.brainwallet.data.source.RemoteApiSource
 import com.brainwallet.data.source.RemoteConfigSource
-import com.brainwallet.data.source.fetchWithCache
-import com.brainwallet.data.source.response.GetMoonpayBuyQuoteResponse
 import com.brainwallet.di.AppModule.json
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.FeeManager
 import com.brainwallet.tools.sqlite.CurrencyDataSource
-import com.brainwallet.tools.util.Utils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -39,6 +31,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONObject
 import org.koin.core.annotation.Single
 import timber.log.Timber
 
@@ -54,25 +47,14 @@ class LtcRepositoryImpl(
     private val okHttpClient: OkHttpClient,
 ) : LtcRepository {
 
-//    private val _rates = MutableStateFlow<List<CurrencyEntity>>(
-//        currencyDataSource.getAllCurrencies(true) // seed from cache immediately
-//    )
     private val _rates = MutableSharedFlow<List<CurrencyEntity>>(
         replay = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     ).apply {
-        // seed with cached values immediately, same as before
         tryEmit(currencyDataSource.getAllCurrencies(true))
     }
     override val rates: SharedFlow<List<CurrencyEntity>> = _rates.asSharedFlow()
-    private val _ltcStats = MutableStateFlow(
-        LtcStats(
-            0,
-            0,
-            0,
-            0
-        )
-    )
+    private val _ltcStats = MutableStateFlow(LtcStats(0, 0, 0, 0))
 
     private var syncingDelay = 60_000L
     private var nonSyncingDelay = 4_000L
@@ -86,57 +68,68 @@ class LtcRepositoryImpl(
     override val ltcStats: StateFlow<LtcStats> = _ltcStats.asStateFlow()
 
     init {
-
         repositoryScope.launch {
             runCatching { remoteConfigSource.fetchAndActivate() }
-                .onFailure { Timber.e(it, "RemoteConfig fetch failed") }
+                .onFailure { Timber.d(it, "RemoteConfig skipped") }
 
             val rawJson = remoteConfigSource.getString(RemoteConfigSource.KEY_SYNC_POLLER)
             runCatching {
                 val config = json.decodeFromString<SyncPoolerContentWrapper>(rawJson)
                 syncingDelay = config.syncDelayValue
                 nonSyncingDelay = config.nonSyncDelayValue
-            }.onFailure { Timber.e(it, "RemoteConfig parse failed") }
+            }.onFailure { Timber.d(it, "RemoteConfig poller parse skipped") }
 
             while (isActive) {
                 runCatching { fetchRates() }
                     .onFailure { Timber.e(it, "fetchRates failed") }
 
-                val delay = if (peerManagerSource.blockInfo.value.syncProgress <= 0.95f) {
+                val delayMs = if (peerManagerSource.blockInfo.value.syncProgress <= 0.95f) {
                     syncingDelay
                 } else {
                     nonSyncingDelay
                 }
-                Timber.d("timber|| duration in fetching $syncingDelay $nonSyncingDelay")
-                delay(delay)
+                delay(delayMs)
             }
         }
     }
+
     override suspend fun fetchRates(): List<CurrencyEntity> {
         return runCatching {
-            val rates = remoteApiSource.getRates()
             FeeManager.updateFeePerKb(context)
-            val selectedISO = BRSharedPrefs.getIsoSymbol(context)
-            rates.forEachIndexed { index, currencyEntity ->
-                if (currencyEntity.code.equals(selectedISO, ignoreCase = true)) {
-                    BRSharedPrefs.putIso(context, currencyEntity.code)
-                    BRSharedPrefs.putCurrencyListPosition(context, index - 1)
-                }
+            val wwc3PriceUsd = fetchWwc3UsdPrice()
+            val fxRatesVsUsd = fetchUsdFiatRates()
+            val baseList = currencyDataSource.getAllCurrencies(false).ifEmpty {
+                listOf(
+                    CurrencyEntity(code = "USD", name = "US Dollar", rate = 1f, symbol = "$"),
+                    CurrencyEntity(code = "EUR", name = "Euro", rate = 0.92f, symbol = "€"),
+                    CurrencyEntity(code = "RON", name = "Romanian Leu", rate = 4.60f, symbol = "lei"),
+                    CurrencyEntity(code = "GBP", name = "British Pound", rate = 0.79f, symbol = "£"),
+                )
             }
 
-            val wwc3PriceUsd = fetchWwc3UsdPrice()
-            val ltcUsdRate = rates.firstOrNull { it.code.equals("USD", ignoreCase = true) }?.rate ?: 0f
-            val scaledRates = rates.map { entity ->
-                val adjustedRate = if (ltcUsdRate > 0f && wwc3PriceUsd > 0.0) {
-                    ((entity.rate / ltcUsdRate) * wwc3PriceUsd).toFloat()
+            val selectedISO = BRSharedPrefs.getIsoSymbol(context)
+            val scaledRates = baseList.mapIndexed { index, entity ->
+                if (entity.code.equals(selectedISO, ignoreCase = true)) {
+                    BRSharedPrefs.putIso(context, entity.code)
+                    BRSharedPrefs.putCurrencyListPosition(context, index - 1)
+                }
+                val fxFactor = fxRatesVsUsd[entity.code.uppercase()] ?: when (entity.code.uppercase()) {
+                    "USD" -> 1.0
+                    "EUR" -> 0.92
+                    "RON" -> 4.60
+                    "GBP" -> 0.79
+                    else -> 0.0
+                }
+                val adjustedRate = if (wwc3PriceUsd > 0.0 && fxFactor > 0.0) {
+                    (wwc3PriceUsd * fxFactor).toFloat()
                 } else {
                     0f
                 }
                 entity.copy(rate = adjustedRate)
             }
 
-            val liveLtcStats = fetchWwc3SummaryStats()
-            _ltcStats.value = liveLtcStats
+            val liveStats = fetchWwc3SummaryStats()
+            _ltcStats.value = liveStats
             currencyDataSource.putCurrencies(scaledRates)
             scaledRates
         }.getOrElse {
@@ -168,15 +161,36 @@ class LtcRepositoryImpl(
             .also { _ltcStats.value = it }
     }
 
+    private suspend fun fetchUsdFiatRates(): Map<String, Double> = withContext(Dispatchers.IO) {
+        runCatching {
+            val request = Request.Builder()
+                .url(BWConstants.EXCHANGE_RATES_USD_URL)
+                .build()
+            okHttpClient.newCall(request).execute().use { response ->
+                val body = response.body?.string().orEmpty()
+                if (!response.isSuccessful || body.isBlank()) return@runCatching emptyMap()
+                val ratesObj = JSONObject(body).optJSONObject("rates") ?: return@runCatching emptyMap()
+                val map = HashMap<String, Double>()
+                val keys = ratesObj.keys()
+                while (keys.hasNext()) {
+                    val code = keys.next()
+                    val v = ratesObj.optDouble(code, 0.0)
+                    if (v > 0.0) map[code.uppercase()] = v
+                }
+                map
+            }
+        }.getOrDefault(emptyMap())
+    }
+
     private suspend fun fetchWwc3SummaryStats(): LtcStats = withContext(Dispatchers.IO) {
         runCatching {
             val request = Request.Builder()
-                .url("http://5.189.147.158:3030/ext/getsummary")
+                .url("${BWConstants.WWC3_EXPLORER_ROOT_URL}ext/getsummary")
                 .build()
             okHttpClient.newCall(request).execute().use { response ->
                 val body = response.body?.string().orEmpty()
                 if (response.isSuccessful && body.isNotBlank()) {
-                    val jsonObj = org.json.JSONObject(body)
+                    val jsonObj = JSONObject(body)
                     LtcStats(
                         currentBlockHeight = jsonObj.optInt("blockcount", 0),
                         mempoolTransactions = jsonObj.optInt("connections", 0),
@@ -184,65 +198,30 @@ class LtcRepositoryImpl(
                         transactionsOver24H = 0
                     )
                 } else {
-                    _ltcStats.value ?: LtcStats(0, 0, 0, 0)
+                    _ltcStats.value
                 }
             }
         }.onFailure {
             Timber.w(it, "fetchWwc3SummaryStats failed")
         }.getOrElse {
-            _ltcStats.value ?: LtcStats(0, 0, 0, 0)
+            _ltcStats.value
         }
     }
 
     private suspend fun fetchWwc3UsdPrice(): Double = withContext(Dispatchers.IO) {
         runCatching {
             val request = Request.Builder()
-                .url("http://5.189.147.158:3030/ext/getcurrentprice")
+                .url("${BWConstants.WWC3_EXPLORER_ROOT_URL}ext/getcurrentprice")
                 .build()
             okHttpClient.newCall(request).execute().use { response ->
                 val body = response.body?.string().orEmpty()
                 if (response.isSuccessful && body.isNotBlank()) {
-                    org.json.JSONObject(body).optDouble("last_price_usd", 0.0)
+                    JSONObject(body).optDouble("last_price_usd", 0.0)
                 } else {
                     0.0
                 }
             }
         }.getOrDefault(0.0)
-    }
-
-    override suspend fun fetchLimits(baseCurrencyCode: String): MoonpayCurrencyLimit {
-        return sharedPreferences.fetchWithCache(
-            key = "${PREF_KEY_BUY_LIMITS_PREFIX}${baseCurrencyCode.lowercase()}",
-            cachedAtKey = "${PREF_KEY_BUY_LIMITS_PREFIX_CACHED_AT}${baseCurrencyCode.lowercase()}",
-            cacheTimeMs = 5 * 60 * 1000, // 5 minutes
-            fetchData = {
-                remoteApiSource.getMoonpayCurrencyLimit(baseCurrencyCode)
-            }
-        )
-    }
-
-    override suspend fun fetchBuyQuote(params: Map<String, String>): GetMoonpayBuyQuoteResponse =
-        remoteApiSource.getBuyQuote(params)
-
-    override suspend fun fetchMoonpaySignedUrl(params: Map<String, String>): String {
-        val externalTransactionID = Utils.getEncryptedAgentString(context)
-        val finalParams = params + mapOf(
-            "defaultCurrencyCode" to "ltc",
-            "externalTransactionId" to externalTransactionID,
-            "currencyCode" to "ltc",
-            "themeId" to "main-v1.0.0",
-            "ipAddress" to fetchUserIpAddress(),
-        )
-        return remoteApiSource.getMoonpaySignedUrl(finalParams)
-            .signedUrl.toUri()
-            .buildUpon()
-            .apply {
-                if (BuildConfig.DEBUG) {
-                    authority("buy-sandbox.moonpay.com") // replace base url from buy.moonpay.com
-                }
-            }
-            .build()
-            .toString()
     }
 
     override suspend fun fetchUserIpAddress(): String = withContext(Dispatchers.IO) {

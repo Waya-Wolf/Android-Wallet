@@ -3,21 +3,15 @@ package com.brainwallet.ui.bentosections.buyreceive
 import android.content.Context
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.CurrencyEntity
-import com.brainwallet.data.model.MoonpayCurrencyLimit
-import com.brainwallet.data.repository.LtcRepository
 import com.brainwallet.data.repository.SettingRepository
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.qrcode.QRUtils
 import com.brainwallet.tools.sqlite.CurrencyDataSource
-import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialogViewModel
 import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialogEvent
-import com.brainwallet.ui.bentosections.buyreceivebento.receive.getQuickFiatAmountOptions
-import io.mockk.coEvery
-import io.mockk.coVerify
+import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialogViewModel
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
-import io.mockk.slot
 import io.mockk.unmockkAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -40,7 +34,6 @@ class ReceiveDialogViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var settingRepository: SettingRepository
-    private lateinit var ltcRepository: LtcRepository
     private lateinit var context: Context
     private lateinit var viewModel: ReceiveDialogViewModel
 
@@ -59,7 +52,6 @@ class ReceiveDialogViewModelTest {
         every { context.getSystemService(any()) } returns mockk(relaxed = true)
 
         settingRepository = mockk(relaxed = true)
-        ltcRepository = mockk(relaxed = true)
 
         mockkStatic(BRSharedPrefs::class)
         mockkStatic(CurrencyDataSource::class)
@@ -68,18 +60,13 @@ class ReceiveDialogViewModelTest {
         mockCurrencyDataSource = mockk(relaxed = true)
         every { CurrencyDataSource.getInstance(any()) } returns mockCurrencyDataSource
         every { mockCurrencyDataSource.getCurrenciesForBuy() } returns fakeFiatCurrencies
-        every { BRSharedPrefs.getReceiveAddress(any()) } returns "LTC_FAKE_ADDRESS"
+        every { BRSharedPrefs.getReceiveAddress(any()) } returns "WbmU6QWrZhB5J79p6kbPZ9GowaVWHMJ8Uu"
         every { QRUtils.generateQR(any(), any()) } returns null
         every { settingRepository.settings } returns settingsFlow
         every { settingRepository.currentSettings } returns currentSettingsFlow
 
-        coEvery { ltcRepository.fetchLimits(any()) } returns mockk(relaxed = true)
-        coEvery { ltcRepository.fetchBuyQuote(any()) } returns mockk(relaxed = true)
-        coEvery { ltcRepository.fetchMoonpaySignedUrl(any()) } returns "https://buy.moonpay.com/signed"
-
         viewModel = ReceiveDialogViewModel(
             settingRepository = settingRepository,
-            ltcRepository = ltcRepository,
         )
     }
 
@@ -89,25 +76,20 @@ class ReceiveDialogViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // ── initial state ──────────────────────────────────────────────────────
-
     @Test
     fun `initial state has expected defaults`() = runTest {
         advanceUntilIdle()
         val state = viewModel.state.value
         assertEquals("", state.address)
         assertNull(state.qrBitmap)
-        assertNull(state.moonpayBuySignedUrl)
     }
-
-    // ── OnLoad ─────────────────────────────────────────────────────────────
 
     @Test
     fun `OnLoad sets address from BRSharedPrefs`() = runTest {
         viewModel.onEvent(ReceiveDialogEvent.OnLoad(context))
         advanceUntilIdle()
 
-        assertEquals("LTC_FAKE_ADDRESS", viewModel.state.value.address)
+        assertEquals("WbmU6QWrZhB5J79p6kbPZ9GowaVWHMJ8Uu", viewModel.state.value.address)
     }
 
     @Test
@@ -120,7 +102,6 @@ class ReceiveDialogViewModelTest {
 
     @Test
     fun `OnLoad sets qrBitmap from QRUtils`() = runTest {
-        // non-null bitmap path — swap stub to return a real mock
         every { QRUtils.generateQR(any(), any()) } returns mockk(relaxed = true)
 
         viewModel.onEvent(ReceiveDialogEvent.OnLoad(context))
@@ -128,8 +109,6 @@ class ReceiveDialogViewModelTest {
 
         assertNotNull(viewModel.state.value.qrBitmap)
     }
-
-    // ── OnFiatCurrencyChange ───────────────────────────────────────────────
 
     @Test
     fun `OnFiatCurrencyChange updates selectedFiatCurrency`() = runTest {
@@ -140,101 +119,8 @@ class ReceiveDialogViewModelTest {
     }
 
     @Test
-    fun `OnFiatCurrencyChange resets selectedQuickFiatAmountOptionIndex to 1`() = runTest {
-        viewModel.onEvent(ReceiveDialogEvent.OnFiatCurrencyChange(fakeCurrencyEntity))
-        advanceUntilIdle()
-
-        assertEquals(1, viewModel.state.value.selectedQuickFiatAmountOptionIndex)
-    }
-
-    // ── OnFiatAmountChange ─────────────────────────────────────────────────
-
-    @Test
-    fun `OnFiatAmountChange updates fiatAmount in state`() = runTest {
-        // stub limits so validation passes for 50f
-        val mockLimit = mockk<MoonpayCurrencyLimit>(relaxed = true) {
-            every { data.baseCurrency.min } returns 1f
-            every { data.baseCurrency.max } returns 1000f
-        }
-        coEvery { ltcRepository.fetchLimits(any()) } returns mockLimit
-
-        // trigger a currency change first so limits are loaded into state
-        viewModel.onEvent(ReceiveDialogEvent.OnFiatCurrencyChange(fakeCurrencyEntity))
-        advanceUntilIdle()
-
-        viewModel.onEvent(ReceiveDialogEvent.OnFiatAmountChange(50f, needFetch = false))
-        advanceUntilIdle()
-
-        assertEquals(50f, viewModel.state.value.fiatAmount)
-    }
-
-    // ── OnFiatAmountOptionIndexChange ──────────────────────────────────────
-    @Test
-    fun `OnFiatAmountOptionIndexChange updates selectedQuickFiatAmountOptionIndex`() = runTest {
-        viewModel.onEvent(ReceiveDialogEvent.OnFiatCurrencyChange(fakeCurrencyEntity))
-        advanceUntilIdle()
-
-        val options = viewModel.state.value.getQuickFiatAmountOptions()
-        viewModel.onEvent(ReceiveDialogEvent.OnFiatAmountOptionIndexChange(0, options[0]))
-        advanceUntilIdle()
-
-        assertEquals(0, viewModel.state.value.selectedQuickFiatAmountOptionIndex)
-    }
-
-    // ── OnMoonpayButtonClick ───────────────────────────────────────────────
-
-    @Test
-    fun `OnMoonpayButtonClick sets moonpayBuySignedUrl from ltcRepository`() = runTest {
-        viewModel.onEvent(ReceiveDialogEvent.OnLoad(context))
-        advanceUntilIdle()
-
-        viewModel.onEvent(ReceiveDialogEvent.OnMoonpayButtonClick)
-        advanceUntilIdle()
-
-        assertEquals("https://buy.moonpay.com/signed", viewModel.state.value.moonpayBuySignedUrl)
-    }
-
-    @Test
-    fun `OnMoonpayButtonClick includes walletAddress from state`() = runTest {
-        val paramsSlot = slot<Map<String, String>>()
-        coEvery { ltcRepository.fetchMoonpaySignedUrl(capture(paramsSlot)) } returns "https://buy.moonpay.com/signed"
-
-        viewModel.onEvent(ReceiveDialogEvent.OnLoad(context))
-        advanceUntilIdle()
-
-        viewModel.onEvent(ReceiveDialogEvent.OnMoonpayButtonClick)
-        advanceUntilIdle()
-
-        assertEquals("LTC_FAKE_ADDRESS", paramsSlot.captured["walletAddress"])
-    }
-
-    @Test
-    fun `OnMoonpayButtonClick calls fetchMoonpaySignedUrl exactly once`() = runTest {
-        viewModel.onEvent(ReceiveDialogEvent.OnLoad(context))
-        advanceUntilIdle()
-
-        viewModel.onEvent(ReceiveDialogEvent.OnMoonpayButtonClick)
-        advanceUntilIdle()
-
-        coVerify(exactly = 1) { ltcRepository.fetchMoonpaySignedUrl(any()) }
-    }
-
-    // ── OnSignedUrlClear ───────────────────────────────────────────────────
-
-    @Test
-    fun `OnSignedUrlClear sets moonpayBuySignedUrl to null`() = runTest {
-        viewModel.onEvent(ReceiveDialogEvent.OnSignedUrlClear)
-        advanceUntilIdle()
-
-        assertNull(viewModel.state.value.moonpayBuySignedUrl)
-    }
-
-    // ── settings subscription ──────────────────────────────────────────────
-
-    @Test
     fun `settings emission triggers OnFiatCurrencyChange with new currency`() = runTest {
-        val newCurrency = CurrencyEntity(code = "USD", name = "US Dollar", rate = 1.0f, symbol = "USD")
-        coEvery { ltcRepository.fetchLimits("GBP") } returns mockk(relaxed = true)
+        val newCurrency = CurrencyEntity(code = "EUR", name = "Euro", rate = 0.9f, symbol = "€")
         settingsFlow.emit(AppSetting(currency = newCurrency))
         advanceUntilIdle()
 

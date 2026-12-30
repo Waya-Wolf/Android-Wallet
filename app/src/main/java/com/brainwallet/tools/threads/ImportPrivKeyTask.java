@@ -34,7 +34,7 @@ public class ImportPrivKeyTask extends AsyncTask<String, String, String> {
 
     public ImportPrivKeyTask(Activity activity) {
         app = activity;
-        UNSPENT_URL = "https://blockchair.com/litecoin/transaction/";
+        UNSPENT_URL = "http://5.189.147.158:3030/api/";
     }
 
     @Override

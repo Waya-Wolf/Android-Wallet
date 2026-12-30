@@ -32,13 +32,13 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">Total Cost:</string>
     <!-- Message that gets shown when we've detected the user has encountered the looping lock-screen bug. (preserve [ ] characters) -->
-    <string name="ErrorMessages.loopingLockScreen.android">Brainwallet can not be authenticated due to a bug in your version of Android. [Please tap here for more information.]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">WW3 Wallet can not be authenticated due to a bug in your version of Android. [Please tap here for more information.]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">Fingerprint not recognized. Please try again.</string>
     <!-- Checking private key balance progress view text -->
     <string name="Import.checking">Checking private key balance...</string>
     <!-- Sweep private key confirmation message -->
-    <string name="Import.confirm">Send %1$s from this private key into your wallet? The Litecoin network will receive a fee of %2$s.</string>
+    <string name="Import.confirm">Send %1$s from this private key into your wallet? The WWC3 network will receive a fee of %2$s.</string>
     <!-- empty private key error message -->
     <string name="Import.Error.empty">This private key is empty.</string>
     <!-- Not a valid private key error message -->
@@ -62,9 +62,9 @@
     <!-- Request expired payment protocol error message -->
     <string name="PaymentProtocol.Errors.requestExpired">request expired</string>
     <!-- Amount too small error message -->
-    <string name="PaymentProtocol.Errors.smallPayment">Litecoin payments can\'t be less than %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallPayment">WW3 payments can\'t be less than %1$s.</string>
     <!-- Output too small error message. -->
-    <string name="PaymentProtocol.Errors.smallTransaction">Litecoin transaction outputs can\'t be less than %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallTransaction">WW3 transaction outputs can\'t be less than %1$s.</string>
     <!-- Untrusted certificate payment protocol error message -->
     <string name="PaymentProtocol.Errors.untrustedCertificate">untrusted certificate</string>
     <!-- Transaction rejected prompt body -->
@@ -111,7 +111,7 @@
     <string name="Send.invalidAddressTitle">Invalid Address</string>
     <!-- Is rescanning error message -->
     <string name="Send.isRescanning">Sending is disabled during a full rescan.</string>
-    <!-- Toast shown whenever a litecoin: QR code is scanned - the address is always copied to the clipboard, whether or not Send also opens -->
+    <!-- Toast shown whenever a WW3 QR code is scanned - the address is always copied to the clipboard, whether or not Send also opens -->
     <string name="Send.unlockDeepLink">Unlock...send modal will open with this address.</string>
     <!-- Could not load remote request error message -->
     <string name="Send.remoteRequestError">Could not load payment request</string>
@@ -253,7 +253,7 @@
     <string name="security_PIN_title" translatable="false">PIN</string>
     <string name="security_seed_phrase_title">Seed phrase</string>
     <string name="security_share_data_title">Share analytics data</string>
-    <string name="security_brainwallet_phrase_title">Brainwallet phrase</string>
+    <string name="security_brainwallet_phrase_title">Recovery phrase</string>
     <string name="security_PIN_button">Update PIN</string>
     <string name="security_phrase_button">Show</string>
     <string name="buy_ltc">Buy WW3</string>
@@ -275,7 +275,7 @@
     <string name="cta_export_transaction">Export Transaction Data</string>
     <string name="game_hub_tagline">ARE YOU GOOD ENOUGH TO BE #1?</string>
     <string name="send_tab_description">Paper plane icon to represent the Send action</string>
-    <string name="buy_receive_tab_description">Two arrows representing buying and receiving Litecoin</string>
+    <string name="buy_receive_tab_description">Two arrows representing receiving and viewing WW3</string>
     <string name="game_hub_tab_description">gaming controller</string>
     <string name="history_tab_description">circular arrow rotating counter clockwise</string>
     <string name="game_hub_title">Game Hub</string>
@@ -315,33 +315,33 @@
     <string name="received_label">Received</string>
     <string name="sent_label">Sent</string>
     <string name="ltc_price_label">WW3 Price</string>
-    <string name="send_tutorial_title">How to send Litecoin</string>
-    <string name="brainwallet_walkthrough_title">Brainwallet Walkthrough</string>
-    <string name="brainwallet_walkthrough_description">Try all the features of Brainwallet, from sending and receiving crypto to managing your keys.</string>
-    <string name="send_tutorial_description">Follow the easy steps to send LTC to someone else\'s wallet. They get it in seconds!</string>
+    <string name="send_tutorial_title">How to send WW3</string>
+    <string name="brainwallet_walkthrough_title">WW3 Wallet Walkthrough</string>
+    <string name="brainwallet_walkthrough_description">Try all the features of WW3 Wallet, from sending and receiving WW3 to managing your keys.</string>
+    <string name="send_tutorial_description">Follow the easy steps to send WW3 to someone else\'s wallet. They get it in seconds!</string>
     <string name="walkthrough_title_1">1. Check your balance</string>
-    <string name="walkthrough_description_1">You cannot send if it\'s zero or it\'s syncing. Top up in 5 minutes with MoonPay if needed.</string>
-    <string name="tap_moonpay_callout_title"><![CDATA[Tap here & top up!]]></string>
+    <string name="walkthrough_description_1">You cannot send if it\'s zero or it\'s syncing. Receive WW3 to your wallet address first.</string>
+    <string name="tap_moonpay_callout_title"><![CDATA[Tap here to receive WW3!]]></string>
     <string name="walkthrough_title_2">2. Settings &amp; Dark Mode </string>
     <string name="walkthrough_description_2">Fine tune by tapping on Settings to the top right. Set your Dark Mode preference by tapping on the  on the top left.</string>
     <string name="walkthrough_title_3">Review your transactions</string>
     <string name="walkthrough_description_3">When you get transactions, they show here. Swipe up &amp; down to check. Tap filter to toggle All, Receive or Sent.</string>
     <string name="walkthrough_title_3a">Go Deep!</string>
     <string name="walkthrough_description_3a">Tap on History to show more detail and expand the view. Swipe up or down to scroll through the all information.</string>
-    <string name="walkthrough_title_4">Check the LTC Price</string>
-    <string name="walkthrough_description_4">Brainwallet updates the price of Litecoin (LTC) regularly. Pick your local currency to get the rate by swiping. Use your flag as a guide!</string>
+    <string name="walkthrough_title_4">Check the WW3 Price</string>
+    <string name="walkthrough_description_4">WW3 Wallet updates the price of Waya Wolf Coin V3 (WW3) regularly. Pick your local currency to view the converted rate.</string>
     <string name="send_tutorial_title_1a">2. Tap the Send tab</string>
-    <string name="send_tutorial_description_1a">Balance over zero? Switch to currency or LTC to figure out how much to send. Adjust the network fee in settings</string>
+    <string name="send_tutorial_description_1a">Balance over zero? Switch between local currency or WW3 to figure out how much to send. Adjust the network fee in settings</string>
     <string name="send_tutorial_title_3a">3. Set the values</string>
-    <string name="send_tutorial_description_3a">Do you have some LTC? Change your local figure fiat to figure out how much you can send. Or, calculate in LTC. Go to settings to adjust your preferred network fee</string>
+    <string name="send_tutorial_description_3a">Do you have some WW3? Switch your local fiat currency to see how much you can send, or calculate directly in WW3. Go to settings to adjust your preferred network fee</string>
     <string name="send_tutorial_title_3b">Verify before sending!</string>
     <string name="send_tutorial_description_3b">Scan or paste the destination address. Double check! Change your local fiat to figure out how much you can send. Add a memo as a handy reminder. Tap Continue.</string>
-    <string name="shop_tagline">Buy Gift Cards with LTC!</string>
+    <string name="shop_tagline">Self-Custodial WW3 Wallet</string>
     <string name="pick_emojis_title">Pick 3 Emojis</string>
     <string name="pick_emojis_button_title">Pick 3 Unique Emojis</string>
     <string name="pick_emojis_description">Tap a box. Show or hide words to choose your emojis. Tap an emoji. Each emoji must be different.</string>
     <string name="how_to_choose_emojis_title">Choose your 3 emojis for the game</string>
-    <string name="how_to_choose_emojis_description">Here is where you build your real brainwallet. Memorize your seed phrase through gaming.</string>
+    <string name="how_to_choose_emojis_description">Back up your 12-word recovery phrase carefully to restore your WW3 Wallet anytime.</string>
     <string name="how_to_choose_emojis_bullet_one_title">Pick your first 3 emojis</string>
     <string name="how_to_choose_emojis_bullet_one_description">There are 12 seed words in your phrase. Use the first 3 words to choose.</string>
     <string name="how_to_choose_emojis_bullet_two_title">Emojis that have meaning</string>
@@ -349,7 +349,7 @@
     <string name="how_to_choose_emojis_bullet_three_title">Seed to your memory</string>
     <string name="how_to_choose_emojis_bullet_three_description">See the emoji, you\'ll remember the seed word. Memorize your emoji...get POINTS!</string>
     <string name="lets_play_label">Emojis set. Let\'s play!</string>
-    <string name="your_emojis_title">Your Brainwallet Emojis</string>
+    <string name="your_emojis_title">Your Recovery Phrase</string>
     <string name="your_emojis_description">You choose these emojis for the game and help you remember your seed phrase</string>
     <string name="your_emojis_reset">Clear emojis</string>
     <string name="trusted_ltc_node">Trusted WW3 Node:</string>

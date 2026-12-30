@@ -44,21 +44,14 @@ sealed class Route : JavaSerializable {
 
     @Serializable
     data class Main(
-        // Address from a scanned litecoin: QR code, carried through the unlock flow once
-        // the PIN is verified and the wallet is fully synced (see BrainwalletActivity.
-        // onUnlock) - MainScreen opens its Send modal with this address on load, the same
-        // way tapping the bottom nav's Send tab does (BentoBottomNavBar's onItemClick with
-        // Route.Send), rather than navigating to Route.Send as a disconnected top-level
-        // destination outside the normal Main nav/bottom-bar stack.
+        // Address from a scanned wayawolfcoin:/ww3: QR code, carried through unlock
+        // once the PIN is verified and the wallet is synced (see BrainwalletActivity.onUnlock).
         val pendingSendAddress: String? = null
     ) : Route()
 
     @Serializable
     data class UnLock @JvmOverloads constructor(
         val isUpdatePin: Boolean = false,
-        // Address from a scanned litecoin: QR code, carried through the unlock flow so
-        // it can be pasted into Send once the PIN is verified - but only if the wallet
-        // is fully synced by then (see BrainwalletActivity.onUnlock).
         val pendingSendAddress: String? = null
     ) : Route()
 
@@ -78,15 +71,6 @@ sealed class Route : JavaSerializable {
     object TutorialSend : Route()
 
     @Serializable
-    object GameHub : Route()
-
-    @Serializable
-    object MoonPayBuy : Route()
-
-    @Serializable
-    data class BitrefillWeb(val url: String) : Route()
-
-    @Serializable
     object EmojiPickerPager : Route()
 
     @Serializable
@@ -94,7 +78,4 @@ sealed class Route : JavaSerializable {
 
     @Serializable
     object PickEmojis : Route()
-
-    @Serializable
-    object LinktreeWeb : Route()
 }

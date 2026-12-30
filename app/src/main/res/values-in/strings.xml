@@ -4,7 +4,7 @@
     <!-- Error alert title -->
     <string name="Alert.error">Kesalahan</string>
     <!-- KeyStore error, keys are invalidated -->
-    <string name="Alert.keystore.invalidated.android">Data terenkripsi Brainwallet Anda baru-baru ini tidak valid karena layar kunci Android Anda dinonaktifkan.</string>
+    <string name="Alert.keystore.invalidated.android">Data terenkripsi WW3 Wallet Anda baru-baru ini tidak valid karena layar kunci Android Anda dinonaktifkan.</string>
     <!-- Keystore error title -->
     <string name="Alert.keystore.title.android">Kesalahan Android KeyStore</string>
     <!-- Alert Header label (the PIN was set) -->
@@ -30,7 +30,7 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">Total biaya:</string>
     <!-- Messaging unavailable alert title -->
-    <string name="ErrorMessages.loopingLockScreen.android">Brainwallet tidak dapat diautentikasi karena bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">WW3 Wallet tidak dapat diautentikasi karena bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">Perpesanan Tidak Tersedia</string>
     <!-- Checking private key balance progress view text -->
@@ -60,9 +60,9 @@
     <!-- Request expired payment protocol error message -->
     <string name="PaymentProtocol.Errors.requestExpired">permintaan sudah tidak berlaku</string>
     <!-- Amount too small error message -->
-    <string name="PaymentProtocol.Errors.smallPayment">Pembayaran Litecoin tidak boleh kurang dari %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallPayment">Pembayaran WWC3 tidak boleh kurang dari %1$s.</string>
     <!-- Output too small error message. -->
-    <string name="PaymentProtocol.Errors.smallTransaction">Output transaksi Litecoin tidak boleh kurang dari %1$s.</string>
+    <string name="PaymentProtocol.Errors.smallTransaction">Output transaksi WWC3 tidak boleh kurang dari %1$s.</string>
     <!-- Untrusted certificate payment protocol error message -->
     <string name="PaymentProtocol.Errors.untrustedCertificate">sertifikat tidak tepercaya</string>
     <!-- Transaction rejected prompt body -->
@@ -70,7 +70,7 @@
     <!-- Transaction rejected prompt title -->
     <string name="Prompts.RecommendRescan.title">Transaksi Ditolak</string>
     <!-- Upgrade PIN prompt body. -->
-    <string name="Prompts.UpgradePin.body">Brainwallet has upgraded to using a pin 6 angka. Tap here to upgrade. Brainwallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
+    <string name="Prompts.UpgradePin.body">WW3 Wallet has upgraded to using a pin 6 angka. Tap here to upgrade. WW3 Wallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Tingkatkan PIN</string>
     <!-- Address copied message. -->
@@ -90,7 +90,7 @@
     <!-- Alert message title -->
     <string name="ReScan.alertTitle">Sinkronkan dengan Blockchain?</string>
     <!-- Syncing explanation -->
-    <string name="ReScan.body2">Jika transaksi ditampilkan sebagai selesai di jaringan Litecoin tetapi tidak di Brainwallet Anda.</string>
+    <string name="ReScan.body2">Jika transaksi ditampilkan sebagai selesai di jaringan WWC3 tetapi tidak di WW3 Wallet Anda.</string>
     <!-- Syncing explanation -->
     <string name="ReScan.body3">Anda berulang kali mendapatkan kesalahan yang mengatakan transaksi Anda ditolak.</string>
     <!-- Start Sync button label -->
@@ -102,7 +102,7 @@
     <!-- Paper Key button title -->
     <string name="SecurityCenter.paperKeyTitle">Kunci Kertas</string>
     <!-- Permission required to access camera -->
-    <string name="Send.cameraUnavailabeTitle.android">Brainwallet tidak diizinkan untuk mengakses kamera</string>
+    <string name="Send.cameraUnavailabeTitle.android">WW3 Wallet tidak diizinkan untuk mengakses kamera</string>
     <!-- Invalid address alert title -->
     <string name="Send.invalidAddressTitle">Alamat tidak valid</string>
     <!-- Is rescanning error message -->
@@ -114,7 +114,7 @@
     <!-- Sync blockchain label -->
     <string name="Settings.sync">Sinkronkan Blockchain</string>
     <!-- Paper key explanation text. -->
-    <string name="StartPaperPhrase.body">Kunci kertas Anda adalah satu-satunya cara untuk memulihkan Brainwallet jika ponsel Anda hilang, dicuri, rusak, atau ditingkatkan.\n\nKami akan menampilkan daftar kata untuk ditulis di selembar kertas dan tetap aman.</string>
+    <string name="StartPaperPhrase.body">Kunci kertas Anda adalah satu-satunya cara untuk memulihkan WW3 Wallet jika ponsel Anda hilang, dicuri, rusak, atau ditingkatkan.\n\nKami akan menampilkan daftar kata untuk ditulis di selembar kertas dan tetap aman.</string>
     <!-- button label -->
     <string name="StartPaperPhrase.buttonTitle">Tuliskan Kunci Kertas</string>
     <!-- Syncing view header text -->
@@ -146,7 +146,7 @@
     <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
     <string name="TransactionDetails.to">untuk %1$s</string>
     <!-- Transaction ID header -->
-    <string name="TransactionDetails.txHashHeader">ID Transaksi Litecoin</string>
+    <string name="TransactionDetails.txHashHeader">ID Transaksi WWC3</string>
     <!-- (this transaction was) Received at this address: -->
     <string name="TransactionDirection.address">Diterima di Alamat ini</string>
     <!-- (this transaction was) Sent to this address: -->
@@ -163,7 +163,7 @@
     <string name="ViewOnBlockchain">Lihat di blockchain</string>
     <string name="UnlockScreen.touchIdTitle.android">Otentikasi diperlukan</string>
     <!-- PIN creation info. -->
-    <string name="UpdatePin.createInstruction">PIN Anda akan digunakan untuk membuka kunci Brainwallet Anda dan mengirim uang.</string>
+    <string name="UpdatePin.createInstruction">PIN Anda akan digunakan untuk membuka kunci WW3 Wallet Anda dan mengirim uang.</string>
     <!-- Enter current PIN instruction -->
     <string name="UpdatePin.enterCurrent">Masukkan PIN Anda saat ini.</string>
     <!-- Copy wallet addresses alert button label -->
@@ -187,7 +187,7 @@
     <string name="back">Kembali</string>
     <string name="your_seed_words">Kata-kata benih Anda</string>
     <string name="your_seed_words_desc">"Hanya untukmu. \n Itu yang memungkinkanmu mengirim."</string>
-    <string name="blockchain_litecoin">Blockchain: Litecoin</string>
+    <string name="blockchain_litecoin">Blockchain: WWC3</string>
     <string name="i_saved_it_on_paper">Saya menyimpannya di kertas atau logam</string>
     <string name="you_saved_it_right">Anda menyimpannya, kan?</string>
     <string name="you_saved_it_right_desc">Buktikan!\nSeret kata-kata dalam urutan yang benar.</string>
@@ -197,7 +197,7 @@
     <string name="ready_setup_details_2">Atur kode sandi aplikasi, buka pengelola kata sandi Anda atau ambil pena untuk mencatatnya &amp; frasa benih baru Anda.</string>
     <string name="ready_setup_details_3">Kami tidak mengetahuinya dan kami tidak memiliki salinannya!</string>
     <string name="setup_app_passcode">Siapkan kode sandi aplikasi</string>
-    <string name="setup_app_details_1">Pilih kode sandi untuk membuka kunci Brainwallet Anda</string>
+    <string name="setup_app_details_1">Pilih kode sandi untuk membuka kunci WW3 Wallet Anda</string>
     <string name="setup_app_details_2">Bukan kode kunci telepon!</string>
     <string name="setup_app_details_3">Buatlah berbeda. Jadikan itu keren.</string>
     <string name="you_saved_your_keys">Anda menyimpan kunci Anda.</string>
@@ -215,8 +215,8 @@
     <string name="toggle_dark_mode">beralih-mode gelap</string>
     <string name="tap_drag_a_word">Ketuk kata dan seret ke tempatnya</string>
     <string name="top_up_title">Isi ulang?</string>
-    <string name="top_up_detail_1">Dapatkan Litecoin dalam 5 menit</string>
-    <string name="top_up_button_1">Dapatkan beberapa Litecoin!</string>
+    <string name="top_up_detail_1">Dapatkan WWC3 dalam 5 menit</string>
+    <string name="top_up_button_1">Dapatkan beberapa WWC3!</string>
     <string name="top_up_button_2">Mungkin nanti.</string>
     <string name="settings_title_security">Keamanan</string>
     <string name="settings_title_language">Bahasa</string>
@@ -240,14 +240,14 @@
     <string name="network_fee_options_medium">Sedang</string>
     <string name="network_fee_options_low">Rendah</string>
     <string name="settings_title_sync_metadata">Sinkronkan metadata:</string>
-    <string name="buy_ltc">Beli LTC</string>
-    <string name="powered_by_moonpay">Didukung oleh Moonpay</string>
+    <string name="buy_ltc">Beli WW3</string>
+    <string name="powered_by_moonpay">Didukung oleh Qutrade</string>
     <string name="loading">Memuat...</string>
     <string name="buy_litecoin_fiat_amount_validation_min">Jumlahnya di bawah batas minimum (%1$f)</string>
     <string name="buy_litecoin_fiat_amount_validation_max">Jumlah melebihi batas maksimum (%1$f)</string>
-    <string name="buy_litecoin_title">Beli Litecoin</string>
-    <string name="buy_litecoin_desc">Disetorkan ke Alamat LTC Anda:</string>
-    <string name="buy_litecoin_button_moonpay">Beli dengan Moonpay</string>
+    <string name="buy_litecoin_title">Beli WWC3</string>
+    <string name="buy_litecoin_desc">Disetorkan ke Alamat WW3 Anda:</string>
+    <string name="buy_litecoin_button_moonpay">Beli dengan Qutrade</string>
     <string name="new_address">Alamat Baru</string>
     <string name="bottom_nav_item_buy_receive_title">Beli / Terima</string>
     <string name="custom">Kustom</string>
@@ -256,7 +256,7 @@
     <string name="game_hub_title">Pusat Game</string>
     <string name="game_hub_tagline">Apakah kamu cukup hebat untuk menjadi nomor 1?</string>
     <string name="send_tab_description">Ikon pesawat kertas untuk mewakili aksi Kirim</string>
-    <string name="buy_receive_tab_description">Dua panah yang mewakili pembelian dan penerimaan Litecoin</string>
+    <string name="buy_receive_tab_description">Dua panah yang mewakili pembelian dan penerimaan WWC3</string>
     <string name="game_hub_tab_description">kontroler game</string>
     <string name="history_tab_description">panah melingkar berputar berlawanan arah jarum jam</string>
     <string name="history_title">Riwayat</string>
@@ -274,7 +274,7 @@
     <string name="no_transaction_detail_row">Belum ada. Top up sekarang!</string>
     <string name="no_transaction_title_row">RIWAYAT TRANSAKSI</string>
     <string name="recipient_label">Penerima:</string>
-    <string name="send_litecoin_label">Kirim Litecoin</string>
+    <string name="send_litecoin_label">Kirim WWC3</string>
     <string name="confirm_send_label">Konfirmasi detail pengiriman:</string>
     <string name="edit_send_details">Edit</string>
     <string name="network_fees_label">Biaya jaringan</string>
@@ -282,7 +282,7 @@
     <string name="amount_in_fiat_label">Jumlah dalam Fiat</string>
     <string name="balance_label">Saldo:</string>
     <string name="exchange_rate_label">Kurs tukar:</string>
-    <string name="send_error_message">Masukkan alamat LTC dan jumlah yang valid untuk melanjutkan</string>
+    <string name="send_error_message">Masukkan alamat WW3 dan jumlah yang valid untuk melanjutkan</string>
     <string name="enter_pin">Masukkan PIN</string>
     <string name="tutorials_label">Tutorial</string>
     <string name="rice_partner_03_tagline">Top up dalam 5 menit dengan mitra kami</string>
@@ -292,13 +292,13 @@
     <string name="all_label">Semua</string>
     <string name="received_label">Diterima</string>
     <string name="sent_label">Dikirim</string>
-    <string name="ltc_price_label">Harga LTC</string>
-    <string name="send_tutorial_title">Cara mengirim Litecoin</string>
-    <string name="brainwallet_walkthrough_title">Panduan Brainwallet</string>
-    <string name="brainwallet_walkthrough_description">Coba semua fitur Brainwallet, dari mengirim dan menerima crypto hingga mengelola kunci Anda.</string>
-    <string name="send_tutorial_description">Ikuti langkah-langkah mudah untuk mengirim LTC ke dompet orang lain. Mereka akan menerimanya dalam hitungan detik!</string>
+    <string name="ltc_price_label">Harga WW3</string>
+    <string name="send_tutorial_title">Cara mengirim WWC3</string>
+    <string name="brainwallet_walkthrough_title">Panduan WW3 Wallet</string>
+    <string name="brainwallet_walkthrough_description">Coba semua fitur WW3 Wallet, dari mengirim dan menerima crypto hingga mengelola kunci Anda.</string>
+    <string name="send_tutorial_description">Ikuti langkah-langkah mudah untuk mengirim WW3 ke dompet orang lain. Mereka akan menerimanya dalam hitungan detik!</string>
     <string name="walkthrough_title_1">1. Periksa saldo Anda</string>
-    <string name="walkthrough_description_1">Anda tidak dapat mengirim jika saldo nol atau sedang sinkronisasi. Isi ulang dalam 5 menit dengan MoonPay jika diperlukan.</string>
+    <string name="walkthrough_description_1">Anda tidak dapat mengirim jika saldo nol atau sedang sinkronisasi. Isi ulang dalam 5 menit dengan Qutrade jika diperlukan.</string>
     <string name="tap_moonpay_callout_title">Ketuk di sini &amp; isi ulang!</string>
     <string name="walkthrough_title_2">2. Pengaturan &amp; Mode Gelap</string>
     <string name="walkthrough_description_2">Sesuaikan dengan mengetuk Pengaturan di pojok kanan atas. Atur preferensi Mode Gelap dengan mengetuk di pojok kiri atas.</string>
@@ -306,22 +306,22 @@
     <string name="walkthrough_description_3">Ketika Anda mendapatkan transaksi, mereka muncul di sini. Geser ke atas dan ke bawah untuk memeriksa. Ketuk filter untuk beralih antara Semua, Terima, atau Kirim.</string>
     <string name="walkthrough_title_3a">Lihat Lebih Detail!</string>
     <string name="walkthrough_description_3a">Ketuk Riwayat untuk menampilkan detail lebih lanjut dan memperluas tampilan. Geser ke atas atau ke bawah untuk scroll melalui semua informasi.</string>
-    <string name="walkthrough_title_4">Periksa Harga LTC</string>
-    <string name="walkthrough_description_4">Brainwallet memperbarui harga Litecoin (LTC) secara teratur. Pilih mata uang lokal Anda untuk mendapatkan kurs dengan menggeser. Gunakan bendera Anda sebagai panduan!</string>
+    <string name="walkthrough_title_4">Periksa Harga WW3</string>
+    <string name="walkthrough_description_4">WW3 Wallet memperbarui harga Waya Wolf Coin V3 (WW3) secara teratur. Pilih mata uang lokal Anda untuk mendapatkan kurs dengan menggeser. Gunakan bendera Anda sebagai panduan!</string>
     <string name="send_tutorial_title_1a">2. Ketuk tab Kirim</string>
-    <string name="send_tutorial_description_1a">Saldo lebih dari nol? Alihkan ke mata uang atau LTC untuk mengetahui jumlah yang akan dikirim. Sesuaikan biaya jaringan di pengaturan</string>
+    <string name="send_tutorial_description_1a">Saldo lebih dari nol? Alihkan ke mata uang atau WW3 untuk mengetahui jumlah yang akan dikirim. Sesuaikan biaya jaringan di pengaturan</string>
     <string name="send_tutorial_title_3a">3. Atur nilai</string>
-    <string name="send_tutorial_description_3a">Apakah Anda memiliki beberapa LTC? Ubah angka fiat lokal Anda untuk mengetahui berapa banyak yang dapat Anda kirim. Atau, hitung dalam LTC. Buka pengaturan untuk menyesuaikan biaya jaringan pilihan Anda</string>
+    <string name="send_tutorial_description_3a">Apakah Anda memiliki beberapa WW3? Ubah angka fiat lokal Anda untuk mengetahui berapa banyak yang dapat Anda kirim. Atau, hitung dalam WW3. Buka pengaturan untuk menyesuaikan biaya jaringan pilihan Anda</string>
     <string name="send_tutorial_title_3b">Verifikasi sebelum mengirim!</string>
     <string name="send_tutorial_description_3b">Pindai atau tempel alamat tujuan. Periksa dua kali! Ubah fiat lokal Anda untuk mengetahui berapa banyak yang dapat Anda kirim. Tambahkan memo sebagai pengingat praktis. Ketuk Lanjutkan.</string>
     <string name="Send.cameraUnavailabeMessage.android">Izinkan akses kamera di Pengaturan</string>
-    <string name="shop_tagline">Beli Kartu Hadiah dengan LTC!</string>
-    <string name="security_brainwallet_phrase_title">Frasa Brainwallet</string>
+    <string name="shop_tagline">Beli Kartu Hadiah dengan WW3!</string>
+    <string name="security_brainwallet_phrase_title">Frasa WW3 Wallet</string>
     <string name="pick_emojis_title">Pilih 3 Emoji</string>
     <string name="pick_emojis_button_title">Pilih 3 Emoji Unik</string>
     <string name="pick_emojis_description">Ketuk kotak. Tampilkan atau sembunyikan kata untuk memilih emoji Anda. Ketuk emoji. Setiap emoji harus berbeda.</string>
     <string name="how_to_choose_emojis_title">Pilih 3 emoji Anda untuk permainan</string>
-    <string name="how_to_choose_emojis_description">Di sini Anda membangun brainwallet asli Anda. Hafalkan frasa seed Anda melalui permainan.</string>
+    <string name="how_to_choose_emojis_description">Di sini Anda membangun WW3 Wallet asli Anda. Hafalkan frasa seed Anda melalui permainan.</string>
     <string name="how_to_choose_emojis_bullet_one_title">Pilih 3 emoji pertama Anda</string>
     <string name="how_to_choose_emojis_bullet_one_description">Ada 12 kata seed dalam frasa Anda. Gunakan 3 kata pertama untuk memilih.</string>
     <string name="how_to_choose_emojis_bullet_two_title">Emoji yang memiliki makna</string>
@@ -329,22 +329,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">Seed ke memori Anda</string>
     <string name="how_to_choose_emojis_bullet_three_description">Lihat emoji, Anda akan mengingat kata seed. Hafalkan emoji Anda...dapatkan POIN!</string>
     <string name="lets_play_label">Emoji sudah diatur. Mari bermain!</string>
-    <string name="your_emojis_title">Emoji Brainwallet Anda</string>
+    <string name="your_emojis_title">Emoji WW3 Wallet Anda</string>
     <string name="your_emojis_description">Anda memilih emoji ini untuk permainan dan membantu Anda mengingat frasa seed Anda</string>
     <string name="your_emojis_reset">Hapus emoji</string>
     <string name="Send.unlockDeepLink">Buka kunci... jendela kirim akan terbuka dengan alamat ini.</string>
-    <string name="trusted_ltc_node">Node LTC Terpercaya:</string>
+    <string name="trusted_ltc_node">Node WW3 Terpercaya:</string>
     <string name="set_node_ip_address">Atur Alamat IP</string>
-    <string name="trusted_node_entry_title">Atur node Litecoin terpercaya / Peer SPV</string>
-    <string name="trusted_node_entry_description">Masukkan alamat IPv4 dan port node Litecoin yang ingin disinkronkan dengan Brainwallet Anda.</string>
+    <string name="trusted_node_entry_title">Atur node WWC3 terpercaya / Peer SPV</string>
+    <string name="trusted_node_entry_description">Masukkan alamat IPv4 dan port node WWC3 yang ingin disinkronkan dengan WW3 Wallet Anda.</string>
     <string name="trusted_node_entry_ip_label">Alamat IP</string>
     <string name="trusted_node_entry_port_label">Port</string>
     <string name="trusted_node_entry_error">Masukkan alamat IPv4 yang valid, misalnya 192.168.1.10 atau 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">Simpan node terpercaya</string>
     <string name="peer_sync_mode">Mode sinkronisasi peer</string>
-    <string name="peer_sync_description">Atur dari peer SPV di jaringan utama Litecoin atau peer terpercaya untuk disinkronkan dengan blockchain</string>
+    <string name="peer_sync_description">Atur dari peer SPV di jaringan utama WWC3 atau peer terpercaya untuk disinkronkan dengan blockchain</string>
     <string name="peer_toggle_label">Mode toggle</string>
-    <string name="mainnet_peer_label">Jaringan utama Litecoin</string>
+    <string name="mainnet_peer_label">Jaringan utama WWC3</string>
 
     <string name="ww3_nav_home">Beranda</string>
     <string name="ww3_nav_wallet">Dompet</string>

@@ -61,7 +61,6 @@ object AppModule {
                 .newBuilder()
                 .addHeader("Accept", "application/json")
                 .addHeader("Content-Type", "application/json")
-                .addHeader("X-Litecoin-Testnet", "false")
                 .addHeader("Accept-Language", "en")
             chain.proceed(requestBuilder.build())
         }

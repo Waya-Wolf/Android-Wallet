@@ -12,7 +12,6 @@ import org.koin.core.component.inject
 import org.koin.core.context.loadKoinModules
 import org.koin.ksp.generated.module
 import kotlin.concurrent.thread
-import com.brainwallet.gameinterface.gameModule
 import com.grunt.brainwallet.iap.di.IapModule
 
 class AppInitializer(
@@ -25,8 +24,7 @@ class AppInitializer(
                     AppModule.dataModule,
                     AppModule.module,
                     IapModule.module,
-                    remoteConfigModule,
-                    gameModule
+                    remoteConfigModule
                 )
             )
         }

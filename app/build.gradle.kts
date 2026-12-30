@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import java.util.Properties
 import org.gradle.kotlin.dsl.androidTestImplementation
 import org.gradle.kotlin.dsl.grunt
 import org.gradle.kotlin.dsl.project
@@ -8,35 +9,51 @@ plugins {
     alias(grunt.plugins.jetbrains.kotlin.android)
     alias(grunt.plugins.jetbrains.kotlin.compose)
     alias(grunt.plugins.jetbrains.kotlin.serialization)
-    // Disabled for standalone WW3 build without proprietary google-services.json
-    // alias(libs.plugins.google.services)
-    // alias(libs.plugins.firebase.crashlytics)
+    // Google Services / Crashlytics plugins stay disabled for self-custodial standalone build
     alias(grunt.plugins.ksp)
     alias(grunt.plugins.buildlogic.test)
     alias(grunt.plugins.buildlogic.detekt)
 }
 
 val localProperties = gradleLocalProperties(rootDir, providers)
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun releaseConfigValue(propKey: String, localKey: String, vararg envKeys: String): String? {
+    keystoreProperties.getProperty(propKey)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+    localProperties.getProperty(localKey)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+    for (envKey in envKeys) {
+        System.getenv(envKey)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+    }
+    return null
+}
+
+val releaseStorePath = releaseConfigValue("storeFile", "RELEASE_STORE_FILE", "WW3_KEYSTORE_FILE", "RELEASE_STORE_FILE")
+val releaseStorePass = releaseConfigValue("storePassword", "RELEASE_STORE_PASSWORD", "WW3_KEYSTORE_PASSWORD", "RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = releaseConfigValue("keyAlias", "RELEASE_KEY_ALIAS", "WW3_KEY_ALIAS", "RELEASE_KEY_ALIAS")
+val releaseKeyPass = releaseConfigValue("keyPassword", "RELEASE_KEY_PASSWORD", "WW3_KEY_PASSWORD", "RELEASE_KEY_PASSWORD")
+val hasValidReleaseKeystore = !releaseStorePath.isNullOrBlank() &&
+    !releaseStorePass.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPass.isNullOrBlank() &&
+    rootProject.file(releaseStorePath).exists()
 
 android {
     namespace = "com.brainwallet"
     compileSdk = 36
 
-    // Disabled with firebase.crashlytics plugin for standalone WW3 build
-    // firebaseCrashlytics {
-    //     nativeSymbolUploadEnabled = true
-    // }
-
-    sourceSets["main"].assets.srcDir("${rootProject.projectDir}/bw-gdlib/assets")
-
     defaultConfig {
-        applicationId = "ltd.grunt.brainwallet"
+        applicationId = "com.ww3.wallet"
         minSdk = 29
         targetSdk = 36
-        versionCode = 202506364
-        versionName = "v4.14.0-beta4"
+        versionCode = 202506365
+        versionName = "4.14.0"
         multiDexEnabled = true
-        base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
+        base.archivesName.set("WW3-Wallet-${defaultConfig.versionName}(${defaultConfig.versionCode})")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
@@ -51,8 +68,6 @@ android {
         }
     }
 
-    assetPacks.addAll(setOf(":install_time_asset_pack"))
-
     signingConfigs {
         getByName("debug") {
             val debugStoreFile = localProperties.getProperty("DEBUG_STORE_FILE")
@@ -64,12 +79,11 @@ android {
             }
         }
         val release by creating {
-            val releaseStoreFile = localProperties.getProperty("RELEASE_STORE_FILE")
-            if (releaseStoreFile != null) {
-                storeFile = file(releaseStoreFile)
-                storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")
-                keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")
-                keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")
+            if (hasValidReleaseKeystore) {
+                storeFile = rootProject.file(releaseStorePath!!)
+                storePassword = releaseStorePass
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPass
             }
         }
     }
@@ -86,9 +100,10 @@ android {
             }
         }
         val release by getting {
-            signingConfig = if (localProperties.getProperty("RELEASE_STORE_FILE") != null) {
+            signingConfig = if (hasValidReleaseKeystore) {
                 signingConfigs.getByName("release")
             } else {
+                logger.warn("WW3 Wallet: keystore.properties / RELEASE_* not configured yet; release artifacts temporarily use debug signing.")
                 signingConfigs.getByName("debug")
             }
             isDebuggable = false
@@ -97,20 +112,18 @@ android {
             ndk {
                 isDebuggable = false
                 isMinifyEnabled = true
+                debugSymbolLevel = "SYMBOL_TABLE"
             }
         }
     }
 
     externalNativeBuild {
         cmake {
-            // When you specify a version of CMake, as shown below,
-            // the Android plugin searches for its binary within your
-            // PATH environmental variable.
-            path("CMakeLists.txt") //path can only be set outside (in android block)
+            path("CMakeLists.txt")
         }
     }
 
-    flavorDimensions.add("mode")
+    flavorDimensions.addAll(listOf("mode", "channel"))
     productFlavors {
         create("brainwallet") {
             dimension = "mode"
@@ -120,13 +133,18 @@ android {
 
             externalNativeBuild {
                 cmake {
-                    // When you specify a version of CMake, as shown below,
-                    // the Android plugin searches for its binary within your
-                    // PATH environmental variable.
                     cFlags("-DLITECOIN_TESTNET=0")
                     targets("core-lib")
                 }
             }
+        }
+        create("play") {
+            dimension = "channel"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "false")
+        }
+        create("github") {
+            dimension = "channel"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "true")
         }
     }
 
@@ -225,10 +243,10 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.google.zxing)
     implementation(platform(libs.firebase.bom))
-    implementation(platform(libs.firebase.analytics))
-    implementation(libs.bundles.firebase)
-    implementation(libs.bundles.google.play.asset.delivery)
-    implementation(libs.bundles.google.play.feature.delivery)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.messaging)
     implementation(libs.bundles.google.play.review)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
@@ -241,7 +259,6 @@ dependencies {
     implementation(libs.androidx.espresso.core)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.foundation)
-    implementation(libs.play.services.games)
     ksp(grunt.koin.annotation.compiler)
     implementation(platform(libs.squareup.okhttp.bom))
     implementation(libs.bundles.squareup.okhttp)
@@ -254,8 +271,6 @@ dependencies {
     implementation(libs.sigpipe.jbsdiff)
     implementation(libs.unstoppable.domain)
     implementation(libs.razir.progressbutton)
-    implementation(libs.appsflyer)
-    implementation(libs.android.installreferrer)
     implementation(libs.androidx.material3)
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

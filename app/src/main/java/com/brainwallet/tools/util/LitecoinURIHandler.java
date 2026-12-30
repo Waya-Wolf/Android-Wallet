@@ -178,10 +178,6 @@ public class LitecoinURIHandler {
             tmp = "ww3://" + tmp.substring("ww3://".length());
         } else if (lower.startsWith("ww3:")) {
             tmp = "ww3://" + tmp.substring("ww3:".length());
-        } else if (lower.startsWith("litecoin://")) {
-            tmp = "ww3://" + tmp.substring("litecoin://".length());
-        } else if (lower.startsWith("litecoin:")) {
-            tmp = "ww3://" + tmp.substring("litecoin:".length());
         } else if (!tmp.contains("://") && !tmp.contains(":")) {
             tmp = "ww3://".concat(tmp);
         }

@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
+import com.brainwallet.BuildConfig
 import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.data.model.AppSetting
@@ -20,6 +21,7 @@ import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.sqlite.TransactionDataSource
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
+import com.brainwallet.tools.util.Wwc3TransactionHelper
 import com.brainwallet.ui.BrainwalletViewModel
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoViewModel
 import com.brainwallet.ui.bentosections.transactionbento.TransactionFilterState
@@ -40,14 +42,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.json.JSONArray
-import org.json.JSONObject
 import org.koin.android.annotation.KoinViewModel
 import timber.log.Timber
 import java.math.BigDecimal
@@ -151,28 +150,6 @@ class MainViewModel(
         }
 
         viewModelScope.launch {
-            state.map { it.fiatAmount }
-                .debounce(1000)
-                .distinctUntilChanged()
-                .filter {
-                    val baseCurrency = state.value.moonpayCurrencyLimit.data.baseCurrency
-                    val baseCurrencyMin = BigDecimal(baseCurrency.min.toDouble())
-                    val baseCurrencyMax = BigDecimal(baseCurrency.max.toDouble())
-
-                    if (baseCurrencyMin == BigDecimal(0) &&
-                        baseCurrencyMax == BigDecimal(0)
-                    ) {
-                        return@filter false
-                    }
-
-                    it in baseCurrencyMin..baseCurrencyMax
-                }
-                .collect {
-                    onEvent(MainScreenEvent.OnFiatAmountChangeFromMPLimits(it))
-                }
-        }
-
-        viewModelScope.launch {
             balanceBentoViewModel.state
                 .map { it.brainwalletIsSyncing }
                 .distinctUntilChanged()
@@ -180,38 +157,6 @@ class MainViewModel(
                     _state.update { it.copy(brainwalletIsSyncing = brainwalletIsSyncing) }
                 }
         }
-    }
-    fun produceLaunchParams(): String {
-        val address = BRSharedPrefs.getReceiveAddress(app)
-        val timestamp = java.util.Date().time
-        val userLanguage = settingRepository.getCurrentLanguage().code
-        val emojis = runCatching { BRKeyStore.getEmojis(app, BWConstants.SHOW_EMOJIS_REQUEST_CODE) }
-            .getOrNull()?.decodeToString() ?: "NO_EMOJIS"
-
-        val emojiArray = JSONArray().apply {
-            val boundary = BreakIterator.getCharacterInstance()
-            boundary.setText(emojis)
-            var start = boundary.first()
-            var end = boundary.next()
-            while (end != BreakIterator.DONE) {
-                put(emojis.substring(start, end))
-                start = end
-                end = boundary.next()
-            }
-        }
-
-        val launchParameters = JSONObject().apply {
-            put("address", address)
-            put("language", userLanguage)
-            put("timestamp", timestamp)
-            put("emojis", emojiArray)
-        }
-
-        val obj = JSONObject().apply {
-            put("launchParameters", launchParameters)
-        }
-
-        return obj.toString()
     }
 
     fun onResume(
@@ -325,13 +270,7 @@ class MainViewModel(
                     }
 
                     _state.getAndUpdate {
-                        val limitResult = ltcRepository.fetchLimits(
-                            baseCurrencyCode = appSetting.value.currency.code
-                        )
-
                         it.copy(
-                            moonpayCurrencyLimit = limitResult,
-                            fiatAmount = BigDecimal(limitResult.data.baseCurrency.min.toDouble()),
                             selectedCurrency = currentSettings.currency,
                             fiatiSOCode = currentSettings.currency.code,
                             fiatSymbol = currentSettings.currency.symbol,
@@ -345,51 +284,6 @@ class MainViewModel(
                 }
             }
 
-            is MainScreenEvent.OnFiatAmountChangeFromMPLimits -> viewModelScope.launch {
-                // do validation based on the MP Limits
-                val (_, min, max) = state.value.moonpayCurrencyLimit.data.baseCurrency
-                val errorStringId = when {
-                    event.fiatAmount < BigDecimal(min.toDouble()) -> R.string.buy_litecoin_fiat_amount_validation_min
-                    event.fiatAmount > BigDecimal(max.toDouble()) -> R.string.buy_litecoin_fiat_amount_validation_max
-                    else -> null
-                }
-                _state.update {
-                    it.copy(
-                        errorFiatAmountStringId = errorStringId,
-                        fiatAmount = event.fiatAmount
-                    )
-                }
-
-                if (event.needFetch.not()) {
-                    return@launch
-                }
-
-                try {
-                    onLoading(true)
-
-                    _state.update {
-                        val result = ltcRepository.fetchBuyQuote(
-                            mapOf(
-                                "currencyCode" to "ltc",
-                                "baseCurrencyCode" to appSetting.value.currency.code,
-                                "baseCurrencyAmount" to event.fiatAmount.toString(),
-                            )
-                        )
-
-                        it.copy(
-                            ltcAmount = BigDecimal(result.data.quoteCurrencyAmount.toDouble()),
-                        )
-                    }
-                } catch (e: Exception) {
-                    handleError(e)
-                } finally {
-                    onLoading(false)
-                }
-            }
-            is MainScreenEvent.OnPostSocial -> viewModelScope.launch {
-                val jsonString = event.jsonString
-                val screenShotData = event.screenShotData
-            }
             is MainScreenEvent.OnToggleDarkMode -> viewModelScope.launch {
                 val currentSettings = appSetting.value
                 settingRepository.save(
@@ -426,77 +320,39 @@ class MainViewModel(
                 AnalyticsManager.logCustomAdHocEvent("did_toggle_txn_filter", null)
             }
             is MainScreenEvent.OnExportTransactions -> {
-                // TODO: Implement
-            }
-            is MainScreenEvent.OnToggleGameHub -> {
-                _state.update { it.copy(isGameHubOpen = !it.isGameHubOpen) }
+                // Handled via CSV export sheet
             }
             is MainScreenEvent.OnCopyTransactions -> {
                 val currentTransaction = event.transactionItem
 
-                val ltcAddressString = currentTransaction?.to?.firstOrNull() ?: ""
+                val resolvedAddress = Wwc3TransactionHelper.resolveDisplayAddress(currentTransaction)
+                    ?: currentTransaction.txHashHexReversed.orEmpty()
                 val formatter = SimpleDateFormat(
                     "MMM dd, yyyy hh:mm a",
                     Locale.getDefault()
                 )
-                val dateTimestamp = formatter.format(Date(currentTransaction?.timeStamp?.times(1000L) ?: 0L))
-                val wasReceived = currentTransaction?.getSent() == 0L
-                val amountReceived =
-                    BigDecimal(currentTransaction?.received ?: 0L).divide(
-                        BigDecimal(ONE_LITECOIN_OF_LITOSHIS),
-                        8,
-                        BWConstants.ROUNDING_MODE
-                    )
-
-                val outAmounts: LongArray? = currentTransaction?.getOutAmounts()
-                var opsAmount = Long.Companion.MAX_VALUE
-                if (outAmounts?.size == 3) {
-                    for (i in outAmounts.indices) {
-                        val value = outAmounts[i]
-
-                        if (value < opsAmount && value != 0L) {
-                            opsAmount = value
-                            Timber.d("timber: outAmounts size %d opsAmount value: %d", outAmounts.size, value)
-                        }
-                    }
-                } else {
-                    opsAmount = 0L
-                }
-
-                val txWasReceived = currentTransaction?.getReceived() ?: 0L
-                val txWasSent = currentTransaction?.getSent() ?: 0L
-
-                val sentLitoshisAmount: Long = when {
-                    wasReceived -> txWasReceived
-                    else -> txWasSent - txWasReceived - opsAmount
-                }
-                val isLTCPreferred = BRSharedPrefs.getLTCViewingPreference(app)
-                val iso = if (isLTCPreferred) "LTC" else BRSharedPrefs.getIsoSymbol(app)
+                val dateTimestamp = formatter.format(Date(currentTransaction.timeStamp * 1000L))
                 val txAmount = BigDecimal(currentTransaction.getReceived() - currentTransaction.getSent())
-                    .abs().divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS))
-                val wasSentVsReceived = currentTransaction.received - currentTransaction.sent < 0
+                    .abs().divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
+                val wasSentVsReceived = (currentTransaction.received - currentTransaction.sent) < 0
 
                 val amountString = if (wasSentVsReceived) {
-                    String.format(
-                        "-Ł $txAmount"
-                    )
+                    "-${txAmount.stripTrailingZeros().toPlainString()} WW3"
                 } else {
-                    String.format("+Ł $txAmount")
+                    "+${txAmount.stripTrailingZeros().toPlainString()} WW3"
                 }
 
-                val combinedFees = BigDecimal(currentTransaction?.fee ?: 0L) + BigDecimal(opsAmount)
-                val feesLitoshis = combinedFees.divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS))
-                val feesTotal = String.format("-Ł $feesLitoshis")
-                val txHxString = currentTransaction?.txHashHexReversed ?: ""
-                val txIDBrowserURL: String = run {
-                    "${BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL}$txHxString"
-                }
+                val combinedFees = BigDecimal(currentTransaction.fee.coerceAtLeast(0L))
+                val feesLitoshis = combinedFees.divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
+                val feesTotal = "-${feesLitoshis.stripTrailingZeros().toPlainString()} WW3"
+                val txHxString = currentTransaction.txHashHexReversed ?: ""
+                val txIDBrowserURL = "${BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL}$txHxString"
 
                 val transactionDetailsString = """
-                    LTC Address: $ltcAddressString  Timestamp: $dateTimestamp
+                    WW3 Address: $resolvedAddress  Timestamp: $dateTimestamp
                     Amount: $amountString  Fees: $feesTotal
                     Transaction Hash: $txHxString
-                    Blockchain browser URL: $txIDBrowserURL
+                    Explorer URL: $txIDBrowserURL
                 """.trimIndent()
 
                 try {

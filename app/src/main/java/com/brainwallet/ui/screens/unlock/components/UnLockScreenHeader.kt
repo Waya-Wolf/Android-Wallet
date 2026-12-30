@@ -44,11 +44,6 @@ fun UnLockScreenHeader(
         modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        val iconLogo = if (LocalIsDarkModeFlag.current) {
-            com.brainwallet.R.drawable.brainwallet_logotype_white
-        } else {
-            com.brainwallet.R.drawable.brainwallet_logotype_color
-        }
 
         Text(
             modifier = Modifier

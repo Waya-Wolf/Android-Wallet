@@ -6,10 +6,8 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Resources
 import android.os.Build
-import com.appsflyer.AppsFlyerLib
 import com.brainwallet.notification.NotificationHandler
 import com.brainwallet.presenter.activities.util.BRActivity
-import com.brainwallet.presenter.entities.ServiceItems
 import com.brainwallet.tools.listeners.SyncReceiver
 import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.tools.util.Utils
@@ -62,14 +60,6 @@ open class BrainwalletApp : Application() {
 //                            }
 //                        });
         DISPLAY_HEIGHT_PX = Resources.getSystem().displayMetrics.heightPixels
-
-        if (!BuildConfig.DEBUG) {
-            val afID = Utils.fetchServiceItem(this, ServiceItems.AFDEVID)
-            val appsFlyerLib = AppsFlyerLib.getInstance()
-            appsFlyerLib.init(afID, null, this)
-            appsFlyerLib.setCollectAndroidID(true)
-            appsFlyerLib.start(this)
-        }
     }
 
     /**
@@ -130,8 +120,6 @@ open class BrainwalletApp : Application() {
         @JvmField
         var DISPLAY_HEIGHT_PX: Int = 0
 
-        @JvmField
-        var HOST: String = "apigsltd.net"
         private var listeners: MutableList<OnAppBackgrounded>? = null
         private var foregroundListeners: MutableList<OnAppForegrounded>? = null
         private var isBackgroundChecker: Timer? = null

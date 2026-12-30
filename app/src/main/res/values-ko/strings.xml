@@ -30,13 +30,13 @@
     <!-- Total Cost: ($5.00) -->
     <string name="Confirmation.totalLabel">총 금액:</string>
     <!-- Messaging unavailable alert title -->
-    <string name="ErrorMessages.loopingLockScreen.android">Android 버전의 버그로 인해 Brainwallet을 인증할 수 없습니다. [자세한 내용은 여기를 누르세요.]</string>
+    <string name="ErrorMessages.loopingLockScreen.android">Android 버전의 버그로 인해 WW3 Wallet을 인증할 수 없습니다. [자세한 내용은 여기를 누르세요.]</string>
     <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
     <string name="ErrorMessages.touchIdFailed.android">지문 인식되지 않음. 다시 시도해 주세요.</string>
     <!-- Checking private key balance progress view text -->
     <string name="Import.checking">개인 열쇠 잔고 확인 중...</string>
     <!-- Sweep private key confirmation message -->
-    <string name="Import.confirm">이 개인 열쇠로부터 귀하의 지갑으로 %1$s 를 보낼까요? 라이트코인 네트워크가 %2$s의 수수료를 받게 됩니다.</string>
+    <string name="Import.confirm">이 개인 열쇠로부터 귀하의 지갑으로 %1$s 를 보낼까요? WWC3 네트워크가 %2$s의 수수료를 받게 됩니다.</string>
     <!-- empty private key error message -->
     <string name="Import.Error.empty">이 개인 열쇠는 비어 있습니다.</string>
     <!-- Not a valid private key error message -->
@@ -60,9 +60,9 @@
     <!-- Request expired payment protocol error message -->
     <string name="PaymentProtocol.Errors.requestExpired">요청 만료됨</string>
     <!-- Amount too small error message -->
-    <string name="PaymentProtocol.Errors.smallPayment">라이트코인 결제는 %1$s 보다 작을 수 없습니다.</string>
+    <string name="PaymentProtocol.Errors.smallPayment">WWC3 결제는 %1$s 보다 작을 수 없습니다.</string>
     <!-- Output too small error message. -->
-    <string name="PaymentProtocol.Errors.smallTransaction">라이트코인 거래 출력들은 %1$s보다 작을 수 없습니다.</string>
+    <string name="PaymentProtocol.Errors.smallTransaction">WWC3 거래 출력들은 %1$s보다 작을 수 없습니다.</string>
     <!-- Untrusted certificate payment protocol error message -->
     <string name="PaymentProtocol.Errors.untrustedCertificate">신용할 수 없는 증명서</string>
     <!-- Transaction rejected prompt body -->
@@ -90,7 +90,7 @@
     <!-- Alert message title -->
     <string name="ReScan.alertTitle">블록체인과 동기화하겠습니까?</string>
     <!-- Syncing explanation -->
-    <string name="ReScan.body2">거래가 라이트코인 네트워크에는 완료된 것으로 표시되지만, 브레드에는 표시되지 않는 경우.</string>
+    <string name="ReScan.body2">거래가 WWC3 네트워크에는 완료된 것으로 표시되지만, 브레드에는 표시되지 않는 경우.</string>
     <!-- Syncing explanation -->
     <string name="ReScan.body3">거래가 거절되었음을 알리는 오류 메시지가 반복적으로 나타납니다.</string>
     <!-- Start Sync button label -->
@@ -146,7 +146,7 @@
     <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
     <string name="TransactionDetails.to">%1$s에게</string>
     <!-- Transaction ID header -->
-    <string name="TransactionDetails.txHashHeader">Litecoin Transaction ID</string>
+    <string name="TransactionDetails.txHashHeader">WWC3 Transaction ID</string>
     <!-- (this transaction was) Received at this address: -->
     <string name="TransactionDirection.address">이 주소에서 받음</string>
     <!-- (this transaction was) Sent to this address: -->
@@ -187,7 +187,7 @@
     <string name="back">뒤쪽에</string>
     <string name="your_seed_words">당신의 씨앗 단어</string>
     <string name="your_seed_words_desc">"당신만을 위한 것입니다. \n 당신이 보낼 수 있게 해주는 것이 바로 이 것입니다."</string>
-    <string name="blockchain_litecoin">블록체인: 라이트코인</string>
+    <string name="blockchain_litecoin">블록체인: WWC3</string>
     <string name="i_saved_it_on_paper">종이나 금속에 저장했어요</string>
     <string name="you_saved_it_right">저장한 거 맞죠?</string>
     <string name="you_saved_it_right_desc">증명해보세요!\n올바른 순서로 단어를 드래그하세요.</string>
@@ -197,14 +197,14 @@
     <string name="ready_setup_details_2">앱 비밀번호를 설정하고 비밀번호 관리자를 열거나 펜을 가져와서 비밀번호와 새로운 시드 문구를 기록하세요.</string>
     <string name="ready_setup_details_3">우리는 그것을 모르고 사본도 없습니다!</string>
     <string name="setup_app_passcode">앱 비밀번호 설정</string>
-    <string name="setup_app_details_1">Brainwallet을 잠금 해제하려면 비밀번호를 선택하세요</string>
+    <string name="setup_app_details_1">WW3 Wallet을 잠금 해제하려면 비밀번호를 선택하세요</string>
     <string name="setup_app_details_2">전화 잠금 코드가 아닙니다!</string>
     <string name="setup_app_details_3">다르게 만드십시오. 시원하게 만드세요.</string>
     <string name="you_saved_your_keys">열쇠를 저장했습니다.</string>
     <string name="you_saved_your_keys_desc">다음 레벨을 크러시하세요.</string>
     <string name="restore_your_power">힘을 회복하세요</string>
     <string name="restore_your_power_desc">시작한 곳에서 다시 돌아올 수 있습니다.</string>
-    <string name="restore_my_brainwallet">내 Brainwallet을 복원하세요</string>
+    <string name="restore_my_brainwallet">내 WW3 Wallet을 복원하세요</string>
     <string name="clear">분명한</string>
     <string name="dont_guess_desc">추측하지 마세요.\n\n5,444,517,950,000,000,000,000,000,000,000,000,000,000,000,000,000번 시도해야 합니다.</string>
     <string name="confirm">확인하다</string>
@@ -215,8 +215,8 @@
     <string name="toggle_dark_mode">토글 다크 모드</string>
     <string name="tap_drag_a_word">단어를 탭하고 제자리로 드래그하세요</string>
     <string name="top_up_title">충전하시겠습니까?</string>
-    <string name="top_up_detail_1">5분 안에 라이트코인을 받으세요</string>
-    <string name="top_up_button_1">라이트코인을 획득하세요!</string>
+    <string name="top_up_detail_1">5분 안에 WWC3을 받으세요</string>
+    <string name="top_up_button_1">WWC3을 획득하세요!</string>
     <string name="top_up_button_2">어쩌면 나중에.</string>
     <string name="settings_title_security">보안</string>
     <string name="settings_title_language">언어</string>
@@ -240,13 +240,13 @@
     <string name="network_fee_options_medium">중간</string>
     <string name="network_fee_options_low">낮은</string>
     <string name="settings_title_sync_metadata">메타데이터 동기화:</string>
-    <string name="buy_ltc">라이트코인 구매</string>
+    <string name="buy_ltc">WWC3 구매</string>
     <string name="powered_by_moonpay">문페이 제공</string>
     <string name="loading">로드 중...</string>
     <string name="buy_litecoin_fiat_amount_validation_min">금액이 최소 한도(%1$f)보다 낮습니다.</string>
     <string name="buy_litecoin_fiat_amount_validation_max">금액이 최대 한도(%1$f)를 초과했습니다.</string>
-    <string name="buy_litecoin_title">라이트코인 구매</string>
-    <string name="buy_litecoin_desc">LTC 주소로 입금하세요:</string>
+    <string name="buy_litecoin_title">WWC3 구매</string>
+    <string name="buy_litecoin_desc">WW3 주소로 입금하세요:</string>
     <string name="buy_litecoin_button_moonpay">문페이로 구매하세요</string>
     <string name="new_address">새 주소</string>
     <string name="bottom_nav_item_buy_receive_title">구매 / 받기</string>
@@ -256,7 +256,7 @@
     <string name="game_hub_title">게임 허브</string>
     <string name="game_hub_tagline">당신은 1위가 될 만큼 충분히 뛰어난가요?</string>
     <string name="send_tab_description">전송 동작을 나타내는 종이비행기 아이콘</string>
-    <string name="buy_receive_tab_description">Litecoin 구매 및 수신을 나타내는 두 개의 화살표</string>
+    <string name="buy_receive_tab_description">WWC3 구매 및 수신을 나타내는 두 개의 화살표</string>
     <string name="game_hub_tab_description">게임 컨트롤러</string>
     <string name="history_tab_description">반시계 방향으로 회전하는 원형 화살표</string>
     <string name="history_title">거래 내역</string>
@@ -274,7 +274,7 @@
     <string name="no_transaction_detail_row">아직 없습니다. 지금 충전하세요!</string>
     <string name="no_transaction_title_row">거래 내역</string>
     <string name="recipient_label">받는 사람:</string>
-    <string name="send_litecoin_label">Litecoin 전송</string>
+    <string name="send_litecoin_label">WWC3 전송</string>
     <string name="confirm_send_label">전송 정보 확인:</string>
     <string name="edit_send_details">편집</string>
     <string name="network_fees_label">네트워크 수수료</string>
@@ -282,7 +282,7 @@
     <string name="amount_in_fiat_label">법정화폐 금액</string>
     <string name="balance_label">잔액:</string>
     <string name="exchange_rate_label">환율:</string>
-    <string name="send_error_message">유효한 LTC 주소와 금액을 입력하여 계속하세요</string>
+    <string name="send_error_message">유효한 WW3 주소와 금액을 입력하여 계속하세요</string>
     <string name="enter_pin">PIN을 입력하세요</string>
     <string name="tutorials_label">튜토리얼</string>
     <string name="rice_partner_03_tagline">파트너와 함께 5분 안에 충전하세요</string>
@@ -292,13 +292,13 @@
     <string name="all_label">전체</string>
     <string name="received_label">받음</string>
     <string name="sent_label">보냄</string>
-    <string name="ltc_price_label">LTC 가격</string>
-    <string name="send_tutorial_title">Litecoin을 보내는 방법</string>
-    <string name="brainwallet_walkthrough_title">Brainwallet 둘러보기</string>
-    <string name="brainwallet_walkthrough_description">암호화폐 송수신부터 키 관리까지 Brainwallet의 모든 기능을 체험해보세요.</string>
+    <string name="ltc_price_label">WW3 가격</string>
+    <string name="send_tutorial_title">WWC3을 보내는 방법</string>
+    <string name="brainwallet_walkthrough_title">WW3 Wallet 둘러보기</string>
+    <string name="brainwallet_walkthrough_description">암호화폐 송수신부터 키 관리까지 WW3 Wallet의 모든 기능을 체험해보세요.</string>
     <string name="send_tutorial_description">간단한 단계에 따라 LTC를 다른 사람의 지갑으로 보내세요. 몇 초 안에 도착합니다!</string>
     <string name="walkthrough_title_1">1. 잔액 확인</string>
-    <string name="walkthrough_description_1">잔액이 0이거나 동기화 중이면 보낼 수 없습니다. 필요하면 MoonPay로 5분 안에 충전하세요.</string>
+    <string name="walkthrough_description_1">잔액이 0이거나 동기화 중이면 보낼 수 없습니다. 필요하면 Qutrade로 5분 안에 충전하세요.</string>
     <string name="tap_moonpay_callout_title">여기를 탭하고 충전하세요!</string>
     <string name="walkthrough_title_2">2. 설정 및 다크 모드</string>
     <string name="walkthrough_description_2">우측 상단의 설정을 탭하여 조정하세요. 좌측 상단의 를 탭하여 다크 모드 설정을 변경하세요.</string>
@@ -306,8 +306,8 @@
     <string name="walkthrough_description_3">거래가 발생하면 여기에 표시됩니다. 위아래로 스와이프하여 확인하세요. 필터를 탭하여 모두, 수신 또는 발송을 전환하세요.</string>
     <string name="walkthrough_title_3a">자세히 보기!</string>
     <string name="walkthrough_description_3a">히스토리를 탭하면 더 자세한 정보가 표시되고 보기가 확장됩니다. 위아래로 스와이프하여 모든 정보를 살펴보세요.</string>
-    <string name="walkthrough_title_4">LTC 가격 확인</string>
-    <string name="walkthrough_description_4">Brainwallet은 Litecoin(LTC) 가격을 정기적으로 업데이트합니다. 스와이프로 현지 통화를 선택하여 환율을 확인하세요. 국기를 참고하세요!</string>
+    <string name="walkthrough_title_4">WW3 가격 확인</string>
+    <string name="walkthrough_description_4">WW3 Wallet은 Waya Wolf Coin V3 (WW3) 가격을 정기적으로 업데이트합니다. 스와이프로 현지 통화를 선택하여 환율을 확인하세요. 국기를 참고하세요!</string>
     <string name="send_tutorial_title_1a">2. 보내기 탭 탭하기</string>
     <string name="send_tutorial_description_1a">잔액이 0보다 많나요? 통화 또는 LTC로 전환하여 보낼 금액을 계산하세요. 설정에서 네트워크 수수료를 조정하세요.</string>
     <string name="send_tutorial_title_3a">3. 금액 설정</string>
@@ -316,12 +316,12 @@
     <string name="send_tutorial_description_3b">수신자 주소를 스캔하거나 붙여넣기하세요. 확인하세요! 현지 통화로 변경하여 보낼 수 있는 금액을 계산하세요. 편리한 참고를 위해 메모를 추가하세요. 계속을 탭하세요.</string>
     <string name="Send.cameraUnavailabeMessage.android">설정에서 카메라 접근을 허용해주세요</string>
     <string name="shop_tagline">LTC로 기프트 카드를 구매하세요!</string>
-    <string name="security_brainwallet_phrase_title">Brainwallet 문구</string>
+    <string name="security_brainwallet_phrase_title">WW3 Wallet 문구</string>
     <string name="pick_emojis_title">이모지 3개 선택</string>
     <string name="pick_emojis_button_title">고유한 이모지 3개 선택</string>
     <string name="pick_emojis_description">상자를 탭하세요. 단어를 표시하거나 숨겨 이모지를 선택하세요. 이모지를 탭하세요. 각 이모지는 달라야 합니다.</string>
     <string name="how_to_choose_emojis_title">게임용 이모지 3개 선택</string>
-    <string name="how_to_choose_emojis_description">실제 Brainwallet을 만드는 곳입니다. 게임을 통해 시드 문구를 외우세요.</string>
+    <string name="how_to_choose_emojis_description">실제 WW3 Wallet을 만드는 곳입니다. 게임을 통해 시드 문구를 외우세요.</string>
     <string name="how_to_choose_emojis_bullet_one_title">첫 번째 이모지 3개 선택</string>
     <string name="how_to_choose_emojis_bullet_one_description">시드 단어는 12개입니다. 처음 3개 단어를 사용하여 선택하세요.</string>
     <string name="how_to_choose_emojis_bullet_two_title">의미 있는 이모지</string>
@@ -329,22 +329,22 @@
     <string name="how_to_choose_emojis_bullet_three_title">기억에 남기는 시드</string>
     <string name="how_to_choose_emojis_bullet_three_description">이모지를 보면 시드 단어를 기억할 수 있습니다. 이모지를 외우면 포인트를 얻습니다!</string>
     <string name="lets_play_label">이모지 설정 완료. 게임을 시작하세요!</string>
-    <string name="your_emojis_title">당신의 Brainwallet 이모지</string>
+    <string name="your_emojis_title">당신의 WW3 Wallet 이모지</string>
     <string name="your_emojis_description">게임을 위해 선택한 이모지로 시드 문구를 기억하는 데 도움이 됩니다</string>
     <string name="your_emojis_reset">이모지 초기화</string>
     <string name="Send.unlockDeepLink">잠금 해제... 이 주소로 보내기 화면이 열립니다.</string>
-    <string name="trusted_ltc_node">신뢰할 수 있는 LTC 노드:</string>
+    <string name="trusted_ltc_node">신뢰할 수 있는 WW3 노드:</string>
     <string name="set_node_ip_address">IP 주소 설정</string>
-    <string name="trusted_node_entry_title">신뢰할 수 있는 Litecoin 노드 / SPV 피어 설정</string>
-    <string name="trusted_node_entry_description">Brainwallet이 동기화할 Litecoin 노드의 IPv4 주소와 포트를 입력하세요.</string>
+    <string name="trusted_node_entry_title">신뢰할 수 있는 WWC3 노드 / SPV 피어 설정</string>
+    <string name="trusted_node_entry_description">WW3 Wallet이 동기화할 WWC3 노드의 IPv4 주소와 포트를 입력하세요.</string>
     <string name="trusted_node_entry_ip_label">IP 주소</string>
     <string name="trusted_node_entry_port_label">포트</string>
     <string name="trusted_node_entry_error">유효한 IPv4 주소를 입력하세요. 예: 192.168.1.10 또는 192.168.1.10:9333</string>
     <string name="trusted_node_entry_save">신뢰할 수 있는 노드 저장</string>
     <string name="peer_sync_mode">피어 동기화 모드</string>
-    <string name="peer_sync_description">Litecoin 메인넷의 SPV 피어 또는 신뢰할 수 있는 피어에서 블록체인과 동기화하도록 설정하세요</string>
+    <string name="peer_sync_description">WWC3 메인넷의 SPV 피어 또는 신뢰할 수 있는 피어에서 블록체인과 동기화하도록 설정하세요</string>
     <string name="peer_toggle_label">모드 전환</string>
-    <string name="mainnet_peer_label">Litecoin 메인넷</string>
+    <string name="mainnet_peer_label">WWC3 메인넷</string>
 
     <string name="ww3_nav_home">홈</string>
     <string name="ww3_nav_wallet">지갑</string>

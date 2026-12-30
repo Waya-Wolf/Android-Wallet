@@ -2,7 +2,6 @@ package com.brainwallet.data.repository
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.brainwallet.data.repository.SelectedPeersRepository.Companion.LITECOIN_NODES_URL
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import okhttp3.Call

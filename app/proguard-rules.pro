@@ -30,6 +30,7 @@
 -dontwarn java.lang.management.MemoryMXBean
 -dontwarn java.lang.management.MemoryUsage
 -dontwarn javax.imageio.ImageIO
+-dontwarn javax.naming.**
 -dontwarn org.eclipse.jetty.jmx.ObjectMBean
 -dontwarn org.ietf.jgss.GSSContext
 -dontwarn org.ietf.jgss.GSSCredential
@@ -43,9 +44,6 @@
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn com.google.api.client.http.**
 -dontwarn org.joda.time.**
--dontwarn com.badlogic.gdx.maps.tiled.AtlasTmxMapLoader$AtlasTiledMapLoaderParameters
--dontwarn com.badlogic.gdx.maps.tiled.TmxMapLoader$Parameters
--dontwarn com.badlogic.gdx.utils.StringBuilder
 
 -keepclasseswithmembernames class * {
  native <methods>;

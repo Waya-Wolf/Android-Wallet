@@ -64,11 +64,8 @@ import com.brainwallet.constants.bentoBorderWidth
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.getFormattedText
 import com.brainwallet.data.model.isCustom
-import com.brainwallet.navigation.MoonPayWidgetLauncher
-import com.brainwallet.navigation.MoonPayWidgetLauncherViewModel
 import com.brainwallet.navigation.UiEffect
 import com.brainwallet.ui.LoadingState
-import com.brainwallet.ui.composable.MoonpayBuyButton
 import com.brainwallet.ui.composable.VerticalWheelPicker
 import com.brainwallet.ui.composable.WheelPickerState
 import com.brainwallet.ui.composable.rememberWheelPickerState
@@ -87,8 +84,7 @@ import com.brainwallet.ui.composable.WheelPickerFocusVertical
 fun ReceiveDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ReceiveDialogViewModel = koinViewModel(),
-    moonPayWidgetLauncherViewModel: MoonPayWidgetLauncherViewModel = koinViewModel()
+    viewModel: ReceiveDialogViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val loadingState by viewModel.loadingState.collectAsState()
@@ -133,12 +129,7 @@ fun ReceiveDialog(
         appSetting = appSetting,
         wheelPickerFiatCurrencyState = wheelPickerFiatCurrencyState,
         onDismissRequest = onDismissRequest,
-        onMoonPayLaunch = moonPayWidgetLauncherViewModel::launch,
         onEvent = viewModel::onEvent
-    )
-    MoonPayWidgetLauncher(
-        viewModel = moonPayWidgetLauncherViewModel,
-        onResult = onDismissRequest
     )
 }
 
@@ -150,7 +141,6 @@ private fun ReceiveDialog(
     loadingState: LoadingState = LoadingState(),
     wheelPickerFiatCurrencyState: WheelPickerState = rememberWheelPickerState(0),
     onDismissRequest: () -> Unit = {},
-    onMoonPayLaunch: (Map<String, String>) -> Unit = {},
     onEvent: (ReceiveDialogEvent) -> Unit = {}
 ) {
     val context = LocalContext.current

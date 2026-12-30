@@ -51,7 +51,7 @@ class CurrencyTests {
     }
 
     @Test
-    fun `invoke CurrencyDataSource instance and Brainwallet filtered Fiats for Buy, should return the correct number of supported currencies (moonpay)`() {
+    fun `invoke CurrencyDataSource instance and filtered Fiats for Receive, should return the correct number of supported currencies`() {
         // The actual number of BW currencies is 16. The 0 is a placeholder and needs to be replaced with a db query.
         mockCursorDataFromDatabase()
         assertEquals(currencyDataSource?.currenciesForBuy?.count(), 0)

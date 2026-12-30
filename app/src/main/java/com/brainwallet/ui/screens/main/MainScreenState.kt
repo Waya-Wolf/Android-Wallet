@@ -2,20 +2,14 @@ package com.brainwallet.ui.screens.main
 
 import com.brainwallet.data.model.CurrencyEntity
 import com.brainwallet.data.model.LtcStats
-import com.brainwallet.data.model.MoonpayCurrencyLimit
 import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.ui.bentosections.transactionbento.TransactionFilterState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.math.BigDecimal
-import java.net.URI
 
 data class MainScreenState(
-    val moonpayCurrencyLimit: MoonpayCurrencyLimit = MoonpayCurrencyLimit(),
-    val fiatAmount: BigDecimal = BigDecimal(moonpayCurrencyLimit.data.baseCurrency.min.toDouble()),
-    val ltcAmount: BigDecimal = BigDecimal(0),
     val address: String = "",
-    val errorFiatAmountStringId: Int? = null,
     val fiatSymbol: String = "",
     val fiatiSOCode: String = "USD",
     val fiatRate: BigDecimal = BigDecimal(0),
@@ -23,7 +17,6 @@ data class MainScreenState(
     val showTransactionDetail: Boolean = false,
     val shouldShowFiatValues: Boolean = false,
     val brainwalletIsSyncing: Boolean = false,
-    val isGameHubOpen: Boolean = false,
     val transactionItems: ImmutableList<TxItem> = persistentListOf(),
     val filterState: TransactionFilterState = TransactionFilterState.ALL,
     val allTransactionItems: ImmutableList<TxItem> = persistentListOf(),
@@ -43,9 +36,7 @@ data class MainScreenState(
     ),
     val isDrawerOpen: Boolean = false,
     val isInternetReachable: Boolean = true,
-    val formattedCurrency: String = "",
-    val gameURLString: String = "",
-    val gameImageURI: URI = URI.create("")
+    val formattedCurrency: String = ""
 ) {
     val fiatBalance: BigDecimal
         get() = litoshiBalance

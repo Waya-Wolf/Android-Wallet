@@ -447,12 +447,14 @@ class SendViewModelTest {
     }
 
     @Test
-    fun `passcode caps at four digits`() = runTest {
+    fun `passcode caps at six digits`() = runTest {
+        coEvery { bwSender.prepareTransaction(any()) } returns BWSendResult.Success
+        every { BRKeyStore.getPinCode(any()) } returns "111111"
         val vm = buildViewModel()
-        repeat(6) { vm.onEvent(SendEvent.OnPasscodeDigitAdded(1)) }
+        repeat(8) { vm.onEvent(SendEvent.OnPasscodeDigitAdded(1)) }
         advanceUntilIdle()
 
-        assertEquals(4, vm.state.value.passcode.size)
+        assertEquals(6, vm.state.value.passcode.size)
     }
 
     @Test

@@ -19,7 +19,7 @@ sealed class UiEffect {
     }
 
     data class ShowDialog(val name: String) : UiEffect()
-    data object ShowMoonPayDialog : UiEffect()
+    data object ShowReceiveDialog : UiEffect()
 
     object OpenQRScanner : UiEffect()
 

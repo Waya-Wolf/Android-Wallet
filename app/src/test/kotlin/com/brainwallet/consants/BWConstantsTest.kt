@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.RoundingMode
 import kotlinx.coroutines.runBlocking
-import kotlin.test.Ignore
+import org.junit.Ignore
 
 class BWConstantsTest {
 
@@ -72,8 +72,8 @@ class BWConstantsTest {
     // ── pin length ─────────────────────────────────────────────────────────
 
     @Test
-    fun `BW_PIN_LENGTH is 4`() {
-        assertEquals(4, BWConstants.BW_PIN_LENGTH)
+    fun `BW_PIN_LENGTH is 6`() {
+        assertEquals(6, BWConstants.BW_PIN_LENGTH)
     }
 
     // ── currency units ─────────────────────────────────────────────────────
@@ -106,13 +106,13 @@ class BWConstantsTest {
     // ── litecoin symbols ───────────────────────────────────────────────────
 
     @Test
-    fun `litecoinLowercase is correct unicode`() {
-        assertEquals("\u0142", BWConstants.litecoinLowercase)
+    fun `litecoinLowercase is correct WW3 ticker`() {
+        assertEquals("ww3", BWConstants.litecoinLowercase)
     }
 
     @Test
-    fun `litecoinUppercase is correct unicode`() {
-        assertEquals("\u0141", BWConstants.litecoinUppercase)
+    fun `litecoinUppercase is correct WW3 ticker`() {
+        assertEquals("WW3", BWConstants.litecoinUppercase)
     }
 
     @Test
@@ -167,25 +167,26 @@ class BWConstantsTest {
     @Test
     fun `all external URLs start with https`() {
         listOf(
-            BWConstants.TWITTER_LINK,
-            BWConstants.INSTAGRAM_LINK,
-            BWConstants.WEB_LINK,
+            BWConstants.GITHUB_REPO_URL,
             BWConstants.SUPPORT_WEB_LINK,
             BWConstants.TOS_LINK,
-            BWConstants.LINKTREE_URL,
+            BWConstants.PRIVACY_POLICY_URL,
             BWConstants.BW_API_PROD_HOST,
-            BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL,
-            BWConstants.BLOCKCYPHER_EXPLORER_BASE_URL,
+            BWConstants.EXCHANGE_RATES_USD_URL,
         ).forEach { url ->
             assertTrue("$url should start with https", url.startsWith("https://"))
         }
+        assertTrue(
+            "WWC3 Explorer URL should point to WWC3 explorer",
+            BWConstants.WWC3_EXPLORER_ROOT_URL.startsWith("http://5.189.147.158:3030/")
+        )
     }
 
     @Test
     @Ignore("Integration test - run manually or in dedicated network test job")
     fun `all external URLs are reachable`() = runBlocking {
         val urls = listOf(
-            BWConstants.WEB_LINK,
+            BWConstants.GITHUB_REPO_URL,
             BWConstants.SUPPORT_WEB_LINK,
             BWConstants.TOS_LINK,
         )
@@ -208,30 +209,7 @@ class BWConstantsTest {
     }
 
     @Test
-    fun `Instagram or Linktree BW account is reachable`() = runBlocking {
-        val urls = listOf(
-            BWConstants.INSTAGRAM_LINK,
-            BWConstants.LINKTREE_URL,
-        )
-
-        urls.forEach { url ->
-            val connection = java.net.URL(url).openConnection() as java.net.HttpURLConnection
-            connection.requestMethod = "HEAD"
-            connection.connectTimeout = 5000
-            connection.readTimeout = 5000
-            try {
-                val responseCode = connection.responseCode
-                assertTrue(
-                    "$url returned $responseCode",
-                    responseCode in 200..499
-                )
-            } finally {
-                connection.disconnect()
-            }
-        }
-    }
-
-    @Test
+    @Ignore("Integration test - run manually or in dedicated network test job")
     fun `API server is reachable`() = runBlocking {
         val connection = java.net.URL(BWConstants.BW_API_PROD_HOST)
             .openConnection() as java.net.HttpURLConnection
@@ -252,6 +230,7 @@ class BWConstantsTest {
     }
 
     @Test
+    @Ignore("Integration test - run manually or in dedicated network test job")
     fun `Blockcypher browser is reachable`() = runBlocking {
         val connection = java.net.URL(BWConstants.BLOCKCYPHER_EXPLORER_BASE_URL)
             .openConnection() as java.net.HttpURLConnection
@@ -260,7 +239,6 @@ class BWConstantsTest {
         connection.readTimeout = 5000
         try {
             val responseCode = connection.responseCode
-            // 404 is acceptable — server is up but root path has no handler
             assertTrue(
                 "${BWConstants.BLOCKCYPHER_EXPLORER_BASE_URL} " +
                     "returned $responseCode — server unreachable",
@@ -272,6 +250,7 @@ class BWConstantsTest {
     }
 
     @Test
+    @Ignore("Integration test - run manually or in dedicated network test job")
     fun `Blockchair browser is reachable`() = runBlocking {
         val connection = java.net.URL(BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL)
             .openConnection() as java.net.HttpURLConnection
@@ -280,7 +259,6 @@ class BWConstantsTest {
         connection.readTimeout = 5000
         try {
             val responseCode = connection.responseCode
-            // 404 is acceptable — server is up but root path has no handler
             assertTrue(
                 "${BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL} " +
                     "returned $responseCode — server unreachable",

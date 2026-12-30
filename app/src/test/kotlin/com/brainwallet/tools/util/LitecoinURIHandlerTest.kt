@@ -117,33 +117,40 @@ class LitecoinURIHandlerTest {
     }
 
     @Test
-    fun `getRequestFromString extracts the address from a litecoin colon URI`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr", resolver)
+    fun `getRequestFromString extracts the address from a wayawolfcoin colon URI`() {
+        val result = LitecoinURIHandler.getRequestFromString("wayawolfcoin:LQRScannedAddr", resolver)
 
         assertEquals("LQRScannedAddr", result!!.address)
+    }
+
+    @Test
+    fun `getRequestFromString ignores legacy litecoin colon URI`() {
+        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr", resolver)
+
+        assertNull(result!!.address)
     }
 
     @Test
     fun `getRequestFromString leaves address null when validateAddress rejects it`() {
         resolver.validAddresses = emptySet()
 
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:notAnAddress", resolver)
+        val result = LitecoinURIHandler.getRequestFromString("ww3:notAnAddress", resolver)
 
         assertNotNull(result)
         assertNull(result!!.address)
     }
 
     @Test
-    fun `getRequestFromString converts the amount param to litoshis`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr?amount=1", resolver)
+    fun `getRequestFromString converts the amount param to satoshis`() {
+        val result = LitecoinURIHandler.getRequestFromString("wayawolfcoin:LQRScannedAddr?amount=1", resolver)
 
         val expected = BigDecimal("1").multiply(BigDecimal("100000000")).toString()
         assertEquals(expected, result!!.amount)
     }
 
     @Test
-    fun `getRequestFromString converts a fractional amount to litoshis`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr?amount=0.5", resolver)
+    fun `getRequestFromString converts a fractional amount to satoshis`() {
+        val result = LitecoinURIHandler.getRequestFromString("ww3:LQRScannedAddr?amount=0.5", resolver)
 
         val expected = BigDecimal("0.5").multiply(BigDecimal("100000000")).toString()
         assertEquals(expected, result!!.amount)
@@ -151,7 +158,7 @@ class LitecoinURIHandlerTest {
 
     @Test
     fun `getRequestFromString leaves amount null when it is not a number`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr?amount=notANumber", resolver)
+        val result = LitecoinURIHandler.getRequestFromString("wayawolfcoin:LQRScannedAddr?amount=notANumber", resolver)
 
         assertNotNull(result)
         assertNull(result!!.amount)
@@ -160,7 +167,7 @@ class LitecoinURIHandlerTest {
     @Test
     fun `getRequestFromString parses label and message params`() {
         val result = LitecoinURIHandler.getRequestFromString(
-            "litecoin:LQRScannedAddr?label=Alice&message=Thanks",
+            "wayawolfcoin:LQRScannedAddr?label=Alice&message=Thanks",
             resolver
         )
 
@@ -171,7 +178,7 @@ class LitecoinURIHandlerTest {
     @Test
     fun `getRequestFromString parses the req param without confusing it for r`() {
         val result = LitecoinURIHandler.getRequestFromString(
-            "litecoin:LQRScannedAddr?req=https://example.com/pay",
+            "ww3:LQRScannedAddr?req=https://example.com/pay",
             resolver
         )
 
@@ -181,14 +188,14 @@ class LitecoinURIHandlerTest {
 
     @Test
     fun `getRequestFromString parses a bare r param as a payment request`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:?r=https://example.com/pay", resolver)
+        val result = LitecoinURIHandler.getRequestFromString("ww3:?r=https://example.com/pay", resolver)
 
         assertEquals("https://example.com/pay", result!!.r)
     }
 
     @Test
     fun `getRequestFromString ignores query pairs without an equals sign`() {
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:LQRScannedAddr?justAFlag", resolver)
+        val result = LitecoinURIHandler.getRequestFromString("ww3:LQRScannedAddr?justAFlag", resolver)
 
         assertNotNull(result)
         assertEquals("LQRScannedAddr", result!!.address)
@@ -199,7 +206,7 @@ class LitecoinURIHandlerTest {
     @Test
     fun `getRequestFromString returns null for a malformed URI`() {
         // An invalid percent-encoding sequence makes URI#create throw IllegalArgumentException.
-        val result = LitecoinURIHandler.getRequestFromString("litecoin:bad%zzhost", resolver)
+        val result = LitecoinURIHandler.getRequestFromString("wayawolfcoin:bad%zzhost", resolver)
 
         assertNull(result)
     }
@@ -208,12 +215,12 @@ class LitecoinURIHandlerTest {
 
     @Test
     fun `isValidLitecoinURI is true for a request with a valid address`() {
-        assertTrue(LitecoinURIHandler.isValidLitecoinURI("litecoin:LQRScannedAddr", resolver))
+        assertTrue(LitecoinURIHandler.isValidLitecoinURI("wayawolfcoin:LQRScannedAddr", resolver))
     }
 
     @Test
     fun `isValidLitecoinURI is true for a request with an r param`() {
-        assertTrue(LitecoinURIHandler.isValidLitecoinURI("litecoin:?r=https://example.com/pay", resolver))
+        assertTrue(LitecoinURIHandler.isValidLitecoinURI("ww3:?r=https://example.com/pay", resolver))
     }
 
     @Test
@@ -255,7 +262,7 @@ class LitecoinURIHandlerTest {
         // bare address is in validAddresses here, so this is expected to fail.
         resolver.validAddresses = setOf("LQRScannedAddr")
 
-        assertFalse(LitecoinURIHandler.isValidLitecoinUrl("litecoin:LQRScannedAddr", resolver))
+        assertFalse(LitecoinURIHandler.isValidLitecoinUrl("wayawolfcoin:LQRScannedAddr", resolver))
     }
 
     @Test
@@ -310,7 +317,7 @@ class LitecoinURIHandlerTest {
     fun `processRequest returns false and shows a dialog for a malformed request`() {
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:bad%zzhost", resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "wayawolfcoin:bad%zzhost", resolver)
 
         assertFalse(result)
         verifyDialogShown(activity)
@@ -321,16 +328,11 @@ class LitecoinURIHandlerTest {
         val activity = mockActivity()
         resolver.validAddresses = emptySet()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:?label=noAddress", resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "ww3:?label=noAddress", resolver)
 
         assertFalse(result)
         verifyDialogShown(activity)
     }
-
-    // isExternalDeepLink defaults to true on the 3-arg (AddressResolver) test overload,
-    // matching BreadActivity's real 2-arg processRequest(app, url) call - the manifest's
-    // litecoin: scheme intent-filter, i.e. the recipient's QR code scanned by the device
-    // camera/another app.
 
     @Test
     fun `processRequest (external deep link) always copies the address and toasts, then opens Unlock carrying it`() {
@@ -340,7 +342,7 @@ class LitecoinURIHandlerTest {
         // always toasts, and always routes through the real unlock flow.
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:LQRScannedAddr", resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "wayawolfcoin:LQRScannedAddr", resolver)
 
         assertTrue(result)
         verify(exactly = 0) { EventBus.postQRCodeScanned(any()) }
@@ -358,7 +360,7 @@ class LitecoinURIHandlerTest {
         // silent no-op beyond returning true - see tryLitecoinURL's amount guard.
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:LQRScannedAddr?amount=1", resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "ww3:LQRScannedAddr?amount=1", resolver)
 
         assertTrue(result)
         verify(exactly = 0) { EventBus.postQRCodeScanned(any()) }
@@ -370,7 +372,7 @@ class LitecoinURIHandlerTest {
     fun `processRequest returns true for a payment-protocol r param request`() {
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:?r=https://example.com/pay", resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "ww3:?r=https://example.com/pay", resolver)
 
         assertTrue(result)
         verify(exactly = 0) { EventBus.postQRCodeScanned(any()) }
@@ -382,13 +384,9 @@ class LitecoinURIHandlerTest {
 
     @Test
     fun `processRequest (in-app scan) posts the verified address via EventBus without navigating anywhere`() {
-        // e.g. tapping "Scan" on an already-open Send screen (BRActivity.onActivityResult's
-        // SCANNER_REQUEST case) - the user is already authenticated and already looking at
-        // Send, so this should just hand the address to whichever screen is listening
-        // (SendViewModel), not copy to clipboard/toast/navigate like an external deep link.
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:LQRScannedAddr", false, resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "wayawolfcoin:LQRScannedAddr", false, resolver)
 
         assertTrue(result)
         verify(exactly = 1) { EventBus.postQRCodeScanned("LQRScannedAddr") }
@@ -400,7 +398,7 @@ class LitecoinURIHandlerTest {
     fun `processRequest (in-app scan) does not post an address when an amount is present`() {
         val activity = mockActivity()
 
-        val result = LitecoinURIHandler.processRequest(activity, "litecoin:LQRScannedAddr?amount=1", false, resolver)
+        val result = LitecoinURIHandler.processRequest(activity, "ww3:LQRScannedAddr?amount=1", false, resolver)
 
         assertTrue(result)
         verify(exactly = 0) { EventBus.postQRCodeScanned(any()) }

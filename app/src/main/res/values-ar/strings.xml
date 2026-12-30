@@ -475,4 +475,8 @@
     <string name="ww3_terminal_copied">تم نسخ سجل SPV</string>
     <string name="ww3_terminal_filter_all">الكل</string>
     <string name="ww3_terminal_filter_blocks">الكتل</string>
-    <string name="ww3_terminal_filter_errors">أخطاء</string></resources>
+    <string name="ww3_terminal_filter_errors">أخطاء</string>
+    <string name="ww3_tx_self_stake">Staking / تحويل ذاتي</string>
+    <string name="ww3_unknown_address">المحفظة / داخلي</string>
+    <string name="ww3_stake_err_no_peers">انتظر اتصال نظير SPV نشط واحد على الأقل قبل البث.</string>
+</resources>

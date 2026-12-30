@@ -475,4 +475,8 @@
     <string name="ww3_terminal_copied">SPV-logg kopierad</string>
     <string name="ww3_terminal_filter_all">Alla</string>
     <string name="ww3_terminal_filter_blocks">Block</string>
-    <string name="ww3_terminal_filter_errors">Fel</string></resources>
+    <string name="ww3_terminal_filter_errors">Fel</string>
+    <string name="ww3_tx_self_stake">Stake / Intern överföring</string>
+    <string name="ww3_unknown_address">Plånbok / Internt</string>
+    <string name="ww3_stake_err_no_peers">Vänta på minst en aktiv SPV-peeranslutning innan sändning.</string>
+</resources>

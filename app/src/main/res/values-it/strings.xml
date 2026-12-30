@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">Log SPV copiato</string>
     <string name="ww3_terminal_filter_all">Tutto</string>
     <string name="ww3_terminal_filter_blocks">Blocchi</string>
-    <string name="ww3_terminal_filter_errors">Errori</string></resources>
+    <string name="ww3_terminal_filter_errors">Errori</string>
+    <string name="ww3_tx_self_stake">Stake / Trasferimento interno</string>
+    <string name="ww3_unknown_address">Portafoglio / Interno</string>
+    <string name="ww3_stake_err_no_peers">Attendi almeno una connessione peer SPV attiva prima di trasmettere.</string>
+</resources>

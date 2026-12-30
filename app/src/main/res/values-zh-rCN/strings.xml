@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">SPV 日志已复制</string>
     <string name="ww3_terminal_filter_all">全部</string>
     <string name="ww3_terminal_filter_blocks">区块</string>
-    <string name="ww3_terminal_filter_errors">错误</string></resources>
+    <string name="ww3_terminal_filter_errors">错误</string>
+    <string name="ww3_tx_self_stake">质押 / 内部转账</string>
+    <string name="ww3_unknown_address">钱包 / 内部</string>
+    <string name="ww3_stake_err_no_peers">广播前请至少等待一个活跃的 SPV 节点连接。</string>
+</resources>

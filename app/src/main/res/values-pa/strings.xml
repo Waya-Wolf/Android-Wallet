@@ -573,4 +573,8 @@
     <string name="ww3_terminal_copied">SPV ਲੌਗ ਕਾਪੀ ਕੀਤਾ</string>
     <string name="ww3_terminal_filter_all">ਸਾਰੇ</string>
     <string name="ww3_terminal_filter_blocks">ਬਲਾਕ</string>
-    <string name="ww3_terminal_filter_errors">ਗਲਤੀਆਂ</string></resources>
+    <string name="ww3_terminal_filter_errors">ਗਲਤੀਆਂ</string>
+    <string name="ww3_tx_self_stake">ਸਟੇਕ / ਅੰਦਰੂਨੀ ਟ੍ਰਾਂਸਫਰ</string>
+    <string name="ww3_unknown_address">ਵਾਲਿਟ / ਅੰਦਰੂਨੀ</string>
+    <string name="ww3_stake_err_no_peers">ਪ੍ਰਸਾਰਣ ਤੋਂ ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਰਗਰਮ SPV ਪੀਅਰ ਕਨੈਕਸ਼ਨ ਦੀ ਉਡੀਕ ਕਰੋ।</string>
+</resources>

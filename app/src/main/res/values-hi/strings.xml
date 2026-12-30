@@ -475,4 +475,8 @@
     <string name="ww3_terminal_copied">SPV लॉग कॉपी किया गया</string>
     <string name="ww3_terminal_filter_all">सभी</string>
     <string name="ww3_terminal_filter_blocks">ब्लॉक</string>
-    <string name="ww3_terminal_filter_errors">त्रुटियां</string></resources>
+    <string name="ww3_terminal_filter_errors">त्रुटियां</string>
+    <string name="ww3_tx_self_stake">स्टेक / स्व-हस्तांतरण</string>
+    <string name="ww3_unknown_address">वॉलेट / आंतरिक</string>
+    <string name="ww3_stake_err_no_peers">प्रसारण से पहले कम से कम एक सक्रिय SPV पीयर कनेक्शन की प्रतीक्षा करें।</string>
+</resources>

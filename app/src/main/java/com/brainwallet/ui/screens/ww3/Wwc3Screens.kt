@@ -47,7 +47,6 @@ import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
@@ -97,7 +96,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -107,6 +105,7 @@ import androidx.compose.ui.unit.sp
 import com.brainwallet.BuildConfig
 import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
+import com.brainwallet.tools.util.Wwc3TransactionHelper
 import com.brainwallet.data.model.CurrencyEntity
 import com.brainwallet.data.model.GlobalCurrency
 import com.brainwallet.data.model.Language
@@ -129,8 +128,6 @@ import com.brainwallet.ui.screens.settings.SettingsState
 import com.brainwallet.ui.screens.settings.settingsrows.SetTrustedNodeSheet
 import com.brainwallet.ui.theme.IBMPlexSans
 import com.brainwallet.ui.theme.ww3Amber
-import com.brainwallet.ui.theme.ww3BgDark
-import com.brainwallet.ui.theme.ww3BgLight
 import com.brainwallet.ui.theme.ww3BorderDark
 import com.brainwallet.ui.theme.ww3BorderLight
 import com.brainwallet.ui.theme.ww3Emerald
@@ -599,7 +596,12 @@ fun Wwc3HomeDashboard(
                         .background(ww3Purple.copy(alpha = 0.16f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.Bolt, contentDescription = null, tint = ww3Purple, modifier = Modifier.size(20.dp))
+                    Icon(
+                        Icons.Rounded.Bolt,
+                        contentDescription = null,
+                        tint = ww3Purple,
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
                 Column {
                     Text(
@@ -813,22 +815,38 @@ fun Wwc3TransactionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val wasSent = (txItem.received - txItem.sent) < 0
+    val isSelf = Wwc3TransactionHelper.isSelfTransfer(txItem)
+    val wasSent = !isSelf && (txItem.received - txItem.sent) < 0L
     val deltaSats = BigDecimal(txItem.received - txItem.sent).abs()
     val deltaCoins = deltaSats.divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
-    val amountLabel = (if (wasSent) "-" else "+") + formatWwc3Coins(deltaCoins) + " WW3"
+    val amountLabel = when {
+        isSelf -> "-${formatWwc3Coins(deltaCoins)} WW3"
+        wasSent -> "-${formatWwc3Coins(deltaCoins)} WW3"
+        else -> "+${formatWwc3Coins(deltaCoins)} WW3"
+    }
 
     val isConfirmed = txItem.blockHeight in 1 until Int.MAX_VALUE &&
         (currentBlockHeight <= 0 || (currentBlockHeight - txItem.blockHeight + 1) >= 2)
 
     val unconfirmedText = ww3Str(R.string.ww3_tx_unconfirmed)
     val formattedDate = remember(txItem.timeStamp, unconfirmedText) {
-        if (txItem.timeStamp <= 0L) unconfirmedText
-        else SimpleDateFormat("dd MMM · HH:mm", Locale.getDefault()).format(Date(txItem.timeStamp * 1000L))
+        if (txItem.timeStamp <= 0L) {
+            unconfirmedText
+        } else {
+            SimpleDateFormat("dd MMM · HH:mm", Locale.getDefault()).format(Date(txItem.timeStamp * 1000L))
+        }
     }
 
-    val rawAddress = if (wasSent) txItem.to?.firstOrNull() else txItem.from?.firstOrNull() ?: txItem.to?.firstOrNull()
-    val directionTitle = if (wasSent) ww3Str(R.string.ww3_tx_sent) else ww3Str(R.string.ww3_tx_received)
+    val resolvedAddress = Wwc3TransactionHelper.resolveDisplayAddress(txItem)
+    val addressLabel = shortWwc3Address(
+        resolvedAddress,
+        shortWwc3Address(txItem.txHashHexReversed, ww3Str(R.string.ww3_unknown_address))
+    )
+    val directionTitle = when {
+        isSelf -> ww3Str(R.string.ww3_tx_self_stake)
+        wasSent -> ww3Str(R.string.ww3_tx_sent)
+        else -> ww3Str(R.string.ww3_tx_received)
+    }
     val primaryText = wwc3PrimaryText(isDarkMode)
     val secondaryText = wwc3SecondaryText(isDarkMode)
     val accent = if (isDarkMode) ww3Emerald else ww3EmeraldDark
@@ -843,7 +861,16 @@ fun Wwc3TransactionCard(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val iconColor = if (wasSent) ww3Red else accent
+        val iconColor = when {
+            isSelf -> ww3Purple
+            wasSent -> ww3Red
+            else -> accent
+        }
+        val iconVector = when {
+            isSelf -> Icons.Rounded.Bolt
+            wasSent -> Icons.Rounded.ArrowUpward
+            else -> Icons.Rounded.ArrowDownward
+        }
         Box(
             modifier = Modifier
                 .size(36.dp)
@@ -852,7 +879,7 @@ fun Wwc3TransactionCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = if (wasSent) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                imageVector = iconVector,
                 contentDescription = directionTitle,
                 tint = iconColor,
                 modifier = Modifier.size(18.dp)
@@ -870,7 +897,7 @@ fun Wwc3TransactionCard(
                 color = primaryText
             )
             Text(
-                text = "$formattedDate · ${shortWwc3AddressUi(rawAddress)}",
+                text = "$formattedDate · $addressLabel",
                 fontFamily = IBMPlexSans,
                 fontSize = 12.sp,
                 color = secondaryText,
@@ -887,7 +914,7 @@ fun Wwc3TransactionCard(
                 fontFamily = IBMPlexSans,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
-                color = if (wasSent) primaryText else accent
+                color = if (wasSent || isSelf) primaryText else accent
             )
             Text(
                 text = if (isConfirmed) ww3Str(R.string.ww3_tx_completed) else ww3Str(R.string.ww3_tx_pending),
@@ -986,8 +1013,9 @@ fun Wwc3HistoryScreen(
             }
             val matchesQuery = q.isEmpty() ||
                 tx.txHashHexReversed.orEmpty().lowercase(Locale.ROOT).contains(q) ||
-                tx.to?.any { it.lowercase(Locale.ROOT).contains(q) } == true ||
-                tx.from?.any { it.lowercase(Locale.ROOT).contains(q) } == true
+                tx.to?.any { !it.isNullOrBlank() && it.lowercase(Locale.ROOT).contains(q) } == true ||
+                tx.from?.any { !it.isNullOrBlank() && it.lowercase(Locale.ROOT).contains(q) } == true ||
+                tx.metaData?.comment.orEmpty().lowercase(Locale.ROOT).contains(q)
             matchesFilter && matchesQuery
         }
     }
@@ -1025,7 +1053,13 @@ fun Wwc3HistoryScreen(
                 onValueChange = { query = it },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
-                placeholder = { Text(ww3Str(R.string.ww3_history_search_hint), fontSize = 13.sp, color = secondaryText) },
+                placeholder = {
+                    Text(
+                        ww3Str(R.string.ww3_history_search_hint),
+                        fontSize = 13.sp,
+                        color = secondaryText
+                    )
+                },
                 leadingIcon = {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = secondaryText)
                 },
@@ -1264,7 +1298,13 @@ private fun Wwc3MarketMetricRow(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(text = label, fontFamily = IBMPlexSans, fontSize = 13.sp, color = labelColor)
-        Text(text = value, fontFamily = IBMPlexSans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = valueColor)
+        Text(
+            text = value,
+            fontFamily = IBMPlexSans,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            color = valueColor
+        )
     }
 }
 
@@ -1287,7 +1327,13 @@ private fun Wwc3ActionBannerCard(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, fontFamily = IBMPlexSans, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = wwc3PrimaryText(isDarkMode))
+            Text(
+                title,
+                fontFamily = IBMPlexSans,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                color = wwc3PrimaryText(isDarkMode)
+            )
             Text(subtitle, fontFamily = IBMPlexSans, fontSize = 12.sp, color = wwc3SecondaryText(isDarkMode))
         }
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = accent)
@@ -1379,7 +1425,11 @@ fun Wwc3SettingsScreen(
                     ).show()
                 }
             }) {
-                Icon(Icons.Rounded.ContentCopy, contentDescription = ww3Str(R.string.ww3_settings_copy_addr), tint = accent)
+                Icon(
+                    Icons.Rounded.ContentCopy,
+                    contentDescription = ww3Str(R.string.ww3_settings_copy_addr),
+                    tint = accent
+                )
             }
         }
 
@@ -1448,7 +1498,11 @@ fun Wwc3SettingsScreen(
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
                     ) {
-                        Text(ww3Str(R.string.ww3_settings_change_pin), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text(
+                            ww3Str(R.string.ww3_settings_change_pin),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp
+                        )
                     }
                     OutlinedButton(
                         onClick = { onEvent(SettingsEvent.OnToggleLock) },
@@ -1532,7 +1586,12 @@ fun Wwc3SettingsScreen(
                         onClick = { onEvent(SettingsEvent.OnBlockchainSyncClick) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
+                        Icon(
+                            Icons.Rounded.Refresh,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = accent
+                        )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(ww3Str(R.string.ww3_settings_rescan_spv), fontSize = 12.sp, color = primaryText)
                     }
@@ -1542,7 +1601,12 @@ fun Wwc3SettingsScreen(
                     onClick = onOpenTerminalClick,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Rounded.Terminal, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color(0xFF38BDF8))
+                    Icon(
+                        Icons.Rounded.Terminal,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = Color(0xFF38BDF8)
+                    )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(ww3Str(R.string.ww3_settings_open_terminal), fontSize = 12.sp, color = primaryText)
                 }
@@ -1625,7 +1689,11 @@ fun Wwc3SettingsScreen(
                     color = primaryText
                 )
                 Text(
-                    text = ww3Str(R.string.ww3_update_source, GitHubUpdateManager.REPO_OWNER, GitHubUpdateManager.REPO_NAME),
+                    text = ww3Str(
+                        R.string.ww3_update_source,
+                        GitHubUpdateManager.REPO_OWNER,
+                        GitHubUpdateManager.REPO_NAME
+                    ),
                     fontFamily = IBMPlexSans,
                     fontSize = 11.sp,
                     color = secondaryText
@@ -1648,7 +1716,10 @@ fun Wwc3SettingsScreen(
                             autoCheckUpdates = enabled
                             GitHubUpdateManager.setAutoCheckEnabled(context, enabled)
                         },
-                        colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = Color(0xFF0A140F))
+                        colors = SwitchDefaults.colors(
+                            checkedTrackColor = accent,
+                            checkedThumbColor = Color(0xFF0A140F)
+                        )
                     )
                 }
                 Row(
@@ -1669,7 +1740,10 @@ fun Wwc3SettingsScreen(
                             autoDownloadUpdates = enabled
                             GitHubUpdateManager.setAutoDownloadEnabled(context, enabled)
                         },
-                        colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = Color(0xFF0A140F))
+                        colors = SwitchDefaults.colors(
+                            checkedTrackColor = accent,
+                            checkedThumbColor = Color(0xFF0A140F)
+                        )
                     )
                 }
                 when (val st = updateState) {
@@ -1691,9 +1765,16 @@ fun Wwc3SettingsScreen(
                         Button(
                             onClick = { GitHubUpdateManager.launchApkInstaller(context, st.apkFile) },
                             modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accent,
+                                contentColor = Color(0xFF0A140F)
+                            )
                         ) {
-                            Text(ww3Str(R.string.ww3_update_install_btn, st.release.versionName), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(
+                                ww3Str(R.string.ww3_update_install_btn, st.release.versionName),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
                         }
                     }
                     is GitHubUpdateState.UpdateAvailable -> {
@@ -1702,9 +1783,16 @@ fun Wwc3SettingsScreen(
                                 updaterScope.launch { GitHubUpdateManager.downloadUpdate(context, st.release) }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accent,
+                                contentColor = Color(0xFF0A140F)
+                            )
                         ) {
-                            Text(ww3Str(R.string.ww3_update_download_btn, st.release.versionName), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(
+                                ww3Str(R.string.ww3_update_download_btn, st.release.versionName),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
                         }
                     }
                     is GitHubUpdateState.UpToDate -> {
@@ -1724,9 +1812,21 @@ fun Wwc3SettingsScreen(
                         )
                     }
                     GitHubUpdateState.Checking -> {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            CircularProgressIndicator(modifier = Modifier.size(14.dp), color = accent, strokeWidth = 2.dp)
-                            Text(ww3Str(R.string.ww3_update_checking_releases), fontFamily = IBMPlexSans, fontSize = 12.sp, color = secondaryText)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(14.dp),
+                                color = accent,
+                                strokeWidth = 2.dp
+                            )
+                            Text(
+                                ww3Str(R.string.ww3_update_checking_releases),
+                                fontFamily = IBMPlexSans,
+                                fontSize = 12.sp,
+                                color = secondaryText
+                            )
                         }
                     }
                     GitHubUpdateState.Idle -> Unit
@@ -1737,7 +1837,12 @@ fun Wwc3SettingsScreen(
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
+                    Icon(
+                        Icons.Rounded.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = accent
+                    )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(ww3Str(R.string.ww3_update_check_now), fontSize = 12.sp, color = primaryText)
                 }
@@ -1764,7 +1869,12 @@ fun Wwc3SettingsScreen(
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.Contrast, contentDescription = null, tint = secondaryText, modifier = Modifier.size(20.dp))
+            Icon(
+                Icons.Rounded.Contrast,
+                contentDescription = null,
+                tint = secondaryText,
+                modifier = Modifier.size(20.dp)
+            )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = ww3Str(R.string.ww3_settings_theme_row),
@@ -1899,7 +2009,12 @@ fun Wwc3SettingsScreen(
                         ) {
                             Text(lang.title, fontFamily = IBMPlexSans, fontSize = 14.sp, color = primaryText)
                             if (lang.code == settingsState.selectedLanguage.code) {
-                                Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+                                Icon(
+                                    Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = accent,
+                                    modifier = Modifier.size(18.dp)
+                                )
                             }
                         }
                     }
@@ -1944,9 +2059,19 @@ fun Wwc3SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("${cur.countryFlag}  ${cur.code} (${cur.symbol})", fontFamily = IBMPlexSans, fontSize = 14.sp, color = primaryText)
+                            Text(
+                                "${cur.countryFlag}  ${cur.code} (${cur.symbol})",
+                                fontFamily = IBMPlexSans,
+                                fontSize = 14.sp,
+                                color = primaryText
+                            )
                             if (cur.code == settingsState.selectedCurrency.code) {
-                                Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+                                Icon(
+                                    Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = accent,
+                                    modifier = Modifier.size(18.dp)
+                                )
                             }
                         }
                     }

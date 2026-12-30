@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -74,7 +73,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
-import com.brainwallet.data.repository.ExternalStakingNodeConfig
 import com.brainwallet.data.repository.ExternalStakingNodeStatus
 import com.brainwallet.data.repository.Wwc3ExplorerNetworkStats
 import com.brainwallet.data.repository.Wwc3StakingNodeClient
@@ -102,6 +100,7 @@ import com.brainwallet.ui.theme.ww3EmeraldDark
 import com.brainwallet.ui.theme.ww3Purple
 import com.brainwallet.ui.theme.ww3Red
 import com.brainwallet.ui.theme.ww3SurfaceDarkAlt
+import com.brainwallet.wallet.BRPeerManager
 import com.brainwallet.wallet.BRWalletManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -170,7 +169,7 @@ fun Wwc3StakeScreen(
             maxSpendableSat = maxSat
             minOutputSat = minSat
             if (splitAmountText.isBlank() && maxSat > 0L) {
-                val safeMax = (maxSat - maxOf(50_000L, splitCount * 40_000L)).coerceAtLeast(0L)
+                val safeMax = (maxSat - maxOf(100_000L, splitCount * 60_000L)).coerceAtLeast(0L)
                 if (safeMax > 0L) {
                     splitAmountText = formatWwc3Coins(
                         BigDecimal(safeMax).divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
@@ -213,7 +212,11 @@ fun Wwc3StakeScreen(
                     if (isLoading) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
                     } else {
-                        Icon(Icons.Rounded.Refresh, contentDescription = ww3Str(R.string.ww3_stake_refresh), tint = accent)
+                        Icon(
+                            Icons.Rounded.Refresh,
+                            contentDescription = ww3Str(R.string.ww3_stake_refresh),
+                            tint = accent
+                        )
                     }
                 }
             }
@@ -290,7 +293,12 @@ fun Wwc3StakeScreen(
                 val maturingCoins = BigDecimal(stakingSummary.maturingSat + stakingSummary.unconfirmedSat)
                     .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(ww3Str(R.string.ww3_stake_maturing), fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
+                    Text(
+                        ww3Str(R.string.ww3_stake_maturing),
+                        fontFamily = IBMPlexSans,
+                        fontSize = 10.sp,
+                        color = secondaryText
+                    )
                     Text(
                         text = "${formatWwc3Coins(maturingCoins)} WW3",
                         fontFamily = IBMPlexSans,
@@ -313,7 +321,12 @@ fun Wwc3StakeScreen(
                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                     val rewardCoins = BigDecimal(stakingSummary.blockRewardSat)
                         .divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
-                    Text(ww3Str(R.string.ww3_stake_pos_reward), fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText)
+                    Text(
+                        ww3Str(R.string.ww3_stake_pos_reward),
+                        fontFamily = IBMPlexSans,
+                        fontSize = 10.sp,
+                        color = secondaryText
+                    )
                     Text(
                         text = "${formatWwc3Coins(rewardCoins)} WW3",
                         fontFamily = IBMPlexSans,
@@ -327,7 +340,14 @@ fun Wwc3StakeScreen(
                         } else {
                             ww3Str(R.string.ww3_market_connecting)
                         }
-                    Text(diffLabel, fontFamily = IBMPlexSans, fontSize = 10.sp, color = secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        diffLabel,
+                        fontFamily = IBMPlexSans,
+                        fontSize = 10.sp,
+                        color = secondaryText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
         }
@@ -343,7 +363,12 @@ fun Wwc3StakeScreen(
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Icon(Icons.Rounded.Schedule, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+            Icon(
+                Icons.Rounded.Schedule,
+                contentDescription = null,
+                tint = Color(0xFF38BDF8),
+                modifier = Modifier.size(18.dp)
+            )
             Text(
                 text = ww3Str(R.string.ww3_stake_info_banner),
                 fontFamily = IBMPlexSans,
@@ -426,7 +451,9 @@ fun Wwc3StakeScreen(
                         color = accent,
                         modifier = Modifier
                             .clickable {
-                                val safeMax = (maxSpendableSat - maxOf(50_000L, splitCount * 40_000L)).coerceAtLeast(0L)
+                                val safeMax = (maxSpendableSat - maxOf(100_000L, splitCount * 60_000L)).coerceAtLeast(
+                                    0L
+                                )
                                 splitAmountText = formatWwc3Coins(
                                     BigDecimal(safeMax).divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 8, BWConstants.ROUNDING_MODE)
                                 ).replace(",", "")
@@ -510,7 +537,11 @@ fun Wwc3StakeScreen(
                 shape = RoundedCornerShape(12.dp)
             ) {
                 if (isPreparingSplit) {
-                    CircularProgressIndicator(modifier = Modifier.size(16.dp), color = Color(0xFF0A140F), strokeWidth = 2.dp)
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        color = Color(0xFF0A140F),
+                        strokeWidth = 2.dp
+                    )
                     Spacer(modifier = Modifier.width(8.dp))
                 }
                 Text(
@@ -546,7 +577,12 @@ fun Wwc3StakeScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Rounded.Hub, contentDescription = null, tint = ww3Purple, modifier = Modifier.size(18.dp))
+                    Icon(
+                        Icons.Rounded.Hub,
+                        contentDescription = null,
+                        tint = ww3Purple,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Column {
                         Text(
                             text = ww3Str(R.string.ww3_stake_node_title),
@@ -637,7 +673,11 @@ fun Wwc3StakeScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         if (isCheckingNode) {
-                            CircularProgressIndicator(modifier = Modifier.size(16.dp), color = accent, strokeWidth = 2.dp)
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                color = accent,
+                                strokeWidth = 2.dp
+                            )
                             Spacer(modifier = Modifier.width(6.dp))
                         }
                         Text(ww3Str(R.string.ww3_stake_node_save), color = accent, fontSize = 12.sp)
@@ -746,6 +786,21 @@ fun Wwc3StakeScreen(
 
         val executePublish: () -> Unit = {
             scope.launch {
+                val peerReady = withContext(Dispatchers.IO) {
+                    val pm = BRPeerManager.getInstance()
+                    if (!pm.isCreated) return@withContext false
+                    if (!pm.isConnected) {
+                        pm.connect()
+                        return@withContext false
+                    }
+                    true
+                }
+                if (!peerReady) {
+                    pendingSplitPayload = null
+                    splitError = Wwc3LocaleHelper.getString(context, R.string.ww3_stake_err_no_peers)
+                    return@launch
+                }
+
                 val ok = withContext(Dispatchers.IO) {
                     runCatching {
                         val targetAddr = receiveAddress.ifBlank { BRWalletManager.getReceiveAddress().orEmpty() }
@@ -760,8 +815,7 @@ fun Wwc3StakeScreen(
                             "WW3 Stake UTXO ($splitCount)"
                         )
                         PostAuth.getInstance().setTransactionItem(txItem)
-                        PostAuth.getInstance().onPublishTxAuth(context, false)
-                        true
+                        PostAuth.getInstance().onPublishTxAuthWithResult(context, false)
                     }.getOrDefault(false)
                 }
                 pendingSplitPayload = null
@@ -904,7 +958,12 @@ private fun Wwc3UtxoStakeCard(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 if (utxo.isEligible) {
-                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = statusColor, modifier = Modifier.size(12.dp))
+                    Icon(
+                        Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = statusColor,
+                        modifier = Modifier.size(12.dp)
+                    )
                 }
                 Text(
                     text = statusLabel,
@@ -938,7 +997,10 @@ private fun Wwc3UtxoStakeCard(
                 else -> "0m/72h"
             }
             Text(
-                text = "${shortWwc3AddressUi(utxo.address)} · ${utxo.confirmations} conf · $ageText",
+                text = "${shortWwc3Address(
+                    utxo.address,
+                    shortWwc3Address(utxo.txId)
+                )} · ${utxo.confirmations} conf · $ageText",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
                 color = secondaryText,
@@ -948,10 +1010,20 @@ private fun Wwc3UtxoStakeCard(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = onCopyTx, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = ww3Str(R.string.ww3_settings_copy_addr), tint = secondaryText, modifier = Modifier.size(15.dp))
+                    Icon(
+                        Icons.Rounded.ContentCopy,
+                        contentDescription = ww3Str(R.string.ww3_settings_copy_addr),
+                        tint = secondaryText,
+                        modifier = Modifier.size(15.dp)
+                    )
                 }
                 IconButton(onClick = onOpenExplorer, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = ww3Str(R.string.ww3_open_explorer), tint = accent, modifier = Modifier.size(15.dp))
+                    Icon(
+                        Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = ww3Str(R.string.ww3_open_explorer),
+                        tint = accent,
+                        modifier = Modifier.size(15.dp)
+                    )
                 }
             }
         }

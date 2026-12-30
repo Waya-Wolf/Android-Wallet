@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">SPV ログをコピーしました</string>
     <string name="ww3_terminal_filter_all">すべて</string>
     <string name="ww3_terminal_filter_blocks">ブロック</string>
-    <string name="ww3_terminal_filter_errors">エラー</string></resources>
+    <string name="ww3_terminal_filter_errors">エラー</string>
+    <string name="ww3_tx_self_stake">ステーク / 内部送金</string>
+    <string name="ww3_unknown_address">ウォレット / 内部</string>
+    <string name="ww3_stake_err_no_peers">送信前に少なくとも1つの有効なSPVピア接続を待ってください。</string>
+</resources>

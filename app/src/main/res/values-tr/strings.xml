@@ -564,4 +564,8 @@
     <string name="ww3_terminal_copied">SPV günlüğü kopyalandı</string>
     <string name="ww3_terminal_filter_all">Tümü</string>
     <string name="ww3_terminal_filter_blocks">Bloklar</string>
-    <string name="ww3_terminal_filter_errors">Hatalar</string></resources>
+    <string name="ww3_terminal_filter_errors">Hatalar</string>
+    <string name="ww3_tx_self_stake">Stake / İç transfer</string>
+    <string name="ww3_unknown_address">Cüzdan / Dahili</string>
+    <string name="ww3_stake_err_no_peers">Yayınlamadan önce en az bir etkin SPV eş bağlantısı bekleyin.</string>
+</resources>

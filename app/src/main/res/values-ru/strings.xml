@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">Журнал SPV скопирован</string>
     <string name="ww3_terminal_filter_all">Все</string>
     <string name="ww3_terminal_filter_blocks">Блоки</string>
-    <string name="ww3_terminal_filter_errors">Ошибки</string></resources>
+    <string name="ww3_terminal_filter_errors">Ошибки</string>
+    <string name="ww3_tx_self_stake">Стейкинг / Себе</string>
+    <string name="ww3_unknown_address">Кошелёк / Внутренний</string>
+    <string name="ww3_stake_err_no_peers">Дождитесь хотя бы одного активного SPV-пира перед отправкой.</string>
+</resources>

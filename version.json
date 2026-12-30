@@ -1,10 +1,10 @@
 {
-  "versionCode": 202506363,
-  "versionName": "v4.14.0-beta3",
-  "tag": "WW3-Wallet-beta3",
-  "apkUrl": "https://github.com/aetherischain/ww3-android-wallet/raw/main/releases/WW3-Wallet-beta3.apk",
-  "apkSizeBytes": 75303961,
-  "sha256": "92d1bddd61d690cf084e1256d6745f4999d5872b27ecc11624173cca2bfadd32",
-  "releaseUrl": "https://github.com/aetherischain/ww3-android-wallet/releases/tag/WW3-Wallet-beta3",
-  "notes": "WW3 Wallet beta3 (v4.14.0-beta3): fixes in-app language switching across Android 10-16, adds complete 23-language localization across Home, Send, Receive, History, Market, Stake, SPV Terminal, Settings, Onboarding, and GitHub Auto-Updater, plus Portuguese (pt/pt-BR) and Indonesian (in/id) locale resolution."
+  "versionCode": 202506364,
+  "versionName": "v4.14.0-beta4",
+  "tag": "WW3-Wallet-beta4",
+  "apkUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/download/WW3-Wallet-beta4/WW3-Wallet-beta4.apk",
+  "apkSizeBytes": 75326457,
+  "sha256": "288e29c8c220a55e8eaf5a48e5f1eb8bd14ae194375dd0c62bcd8eedd901c487",
+  "releaseUrl": "https://github.com/Waya-Wolf/Android-Wallet/releases/tag/WW3-Wallet-beta4",
+  "notes": "WW3 Wallet beta4 (v4.14.0-beta4): fixes Stake/self-transfer & received transaction display (eliminates ERROR-ADDRESS and Generating address... in wallet cards, details, and QR payloads), validates active SPV peer connection before Stake split broadcast, and migrates repository & GitHub auto-updater to Waya-Wolf/Android-Wallet."
 }

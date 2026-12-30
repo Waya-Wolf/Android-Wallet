@@ -31,6 +31,7 @@ import com.brainwallet.presenter.entities.ServiceItems
 import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
 import com.brainwallet.tools.util.Utils
+import com.brainwallet.tools.util.Wwc3TransactionHelper
 import com.brainwallet.ui.bentosections.transactionbento.TransactionBentoViewModel
 import com.brainwallet.ui.theme.DesignTheme
 import com.brainwallet.ui.theme.IBMPlexSans
@@ -66,26 +67,27 @@ fun TransactionRow(
     val wasSentVsReceived = txItem.received - txItem.sent < 0
 
     // formatted transaction amount
-    val amountString = if (wasSentVsReceived) String.format("-%s WW3", txAmount.toPlainString()) else String.format("+%s WW3", txAmount.toPlainString())
+    val amountString = if (wasSentVsReceived) String.format(
+        "-%s WW3",
+        txAmount.toPlainString()
+    ) else String.format("+%s WW3", txAmount.toPlainString())
 
     // LTC address to recipient or Brainwallet user
     val ltcAddress: String?
 
-    // Output addresses
-    val outputAddressSet = txItem.to.toHashSet()
     val opsSet = Utils.fetchServiceItem(context, ServiceItems.OPSALL)
         .split(",")
+        .filter { it.isNotBlank() }
         .toHashSet()
 
-    ltcAddress = outputAddressSet
-        .filter { it !in opsSet }
-        .filterNotNull()
-        .firstOrNull() ?: "ERROR-ADDRESS"
+    ltcAddress = Wwc3TransactionHelper.resolveDisplayAddress(txItem, opsSet)
+        ?: txItem.txHashHexReversed
+        ?: ""
 
-    val toFromAddressFormatting: String = if (wasSentVsReceived) {
-        String.format(stringResource(R.string.TransactionDetails_to), ltcAddress)
-    } else {
-        String.format(stringResource(R.string.TransactionDetails_from), ltcAddress)
+    val toFromAddressFormatting: String = when {
+        Wwc3TransactionHelper.isSelfTransfer(txItem) -> stringResource(R.string.ww3_tx_self_stake)
+        wasSentVsReceived -> String.format(stringResource(R.string.TransactionDetails_to), ltcAddress)
+        else -> String.format(stringResource(R.string.TransactionDetails_from), ltcAddress)
     }
 
     val currentLtcStats = state.ltcStats ?: LtcStats(

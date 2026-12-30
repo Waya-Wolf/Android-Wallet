@@ -53,13 +53,13 @@ sealed interface GitHubUpdateState {
 }
 
 /**
- * Automatic and manual GitHub updater for `aetherischain/ww3-android-wallet`.
+ * Automatic and manual GitHub updater for `Waya-Wolf/Android-Wallet`.
  * Checks both `version.json` on `main` and GitHub `/releases/latest`, verifies APK integrity,
  * and launches Android's PackageInstaller via [FileProvider].
  */
 object GitHubUpdateManager {
-    const val REPO_OWNER = "aetherischain"
-    const val REPO_NAME = "ww3-android-wallet"
+    const val REPO_OWNER = "Waya-Wolf"
+    const val REPO_NAME = "Android-Wallet"
     const val REPO_WEB_URL = "https://github.com/$REPO_OWNER/$REPO_NAME"
     private const val MANIFEST_URL =
         "https://raw.githubusercontent.com/$REPO_OWNER/$REPO_NAME/main/version.json"

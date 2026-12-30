@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">Log SPV disalin</string>
     <string name="ww3_terminal_filter_all">Semua</string>
     <string name="ww3_terminal_filter_blocks">Blok</string>
-    <string name="ww3_terminal_filter_errors">Error</string></resources>
+    <string name="ww3_terminal_filter_errors">Error</string>
+    <string name="ww3_tx_self_stake">Stake / Transfer internal</string>
+    <string name="ww3_unknown_address">Dompet / Internal</string>
+    <string name="ww3_stake_err_no_peers">Tunggu minimal satu koneksi peer SPV aktif sebelum menyiarkan.</string>
+</resources>

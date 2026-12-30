@@ -7,7 +7,7 @@ WW3 Wallet is a self-custodial Android SPV wallet for Waya Wolf Coin V3 (`WWC3`)
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
 To report a vulnerability privately, please use GitHub Security Advisories on this repository:
-`https://github.com/aetherischain/ww3-android-wallet/security/advisories/new`
+`https://github.com/Waya-Wolf/Android-Wallet/security/advisories/new`
 
 When reporting, please include:
 - A description of the vulnerability and its potential impact
@@ -32,5 +32,5 @@ When reporting, please include:
 
 | Version | Supported |
 | ------- | :-------: |
-| `WW3-Wallet-beta3` (`v4.14.0-beta3`, latest `main`) | Yes |
+| `WW3-Wallet-beta4` (`v4.14.0-beta4`, latest `main`) | Yes |
 | Older builds | No |

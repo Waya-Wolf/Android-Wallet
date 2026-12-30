@@ -376,22 +376,39 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getTr
         int outCountAfterFilter = 0;
 
         for (int j = 0; j < outCountTemp; j++) {
+            const char *outAddr = tempTx->outputs[j].address;
+            if (outAddr[0] == '\0') continue;
             if (Jsent > 0) {
-                if (!BRWalletContainsAddress(_wallet, tempTx->outputs[j].address)) {
-                    jstring str = (*env)->NewStringUTF(env,
-                                                       tempTx->outputs[j].address);
+                if (!BRWalletContainsAddress(_wallet, outAddr)) {
+                    jstring str = (*env)->NewStringUTF(env, outAddr);
                     (*env)->SetObjectArrayElement(env, JtoAddresses, outCountAfterFilter, str);
                     (*env)->SetLongArrayRegion(env, JoutAmounts, outCountAfterFilter++, 1,
                                                (const jlong *) &tempTx->outputs[j].amount);
                     (*env)->DeleteLocalRef(env, str);
                 }
 
-            } else if (BRWalletContainsAddress(_wallet, tempTx->outputs[j].address)) {
-                jstring str = (*env)->NewStringUTF(env, tempTx->outputs[j].address);
+            } else if (BRWalletContainsAddress(_wallet, outAddr)) {
+                jstring str = (*env)->NewStringUTF(env, outAddr);
                 (*env)->SetObjectArrayElement(env, JtoAddresses, outCountAfterFilter, str);
                 (*env)->SetLongArrayRegion(env, JoutAmounts, outCountAfterFilter++, 1,
                                            (const jlong *) &tempTx->outputs[j].amount);
                 (*env)->DeleteLocalRef(env, str);
+            }
+        }
+
+        // Self-transfers (e.g. Stake UTXO splits / consolidations) pay only to wallet addresses.
+        // Fall back to owned outputs so Java/Kotlin never receives an all-null JtoAddresses array.
+        if (Jsent > 0 && outCountAfterFilter == 0) {
+            for (int j = 0; j < outCountTemp; j++) {
+                const char *outAddr = tempTx->outputs[j].address;
+                if (outAddr[0] == '\0') continue;
+                if (BRWalletContainsAddress(_wallet, outAddr)) {
+                    jstring str = (*env)->NewStringUTF(env, outAddr);
+                    (*env)->SetObjectArrayElement(env, JtoAddresses, outCountAfterFilter, str);
+                    (*env)->SetLongArrayRegion(env, JoutAmounts, outCountAfterFilter++, 1,
+                                               (const jlong *) &tempTx->outputs[j].amount);
+                    (*env)->DeleteLocalRef(env, str);
+                }
             }
         }
 
@@ -401,14 +418,15 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getTr
         int inCountAfterFilter = 0;
 
         for (int j = 0; j < inCountTemp; j++) {
-            if (Jsent > 0) {
-                jstring str = (*env)->NewStringUTF(env, tempTx->inputs[j].address);
-
-                (*env)->SetObjectArrayElement(env, JfromAddresses, inCountAfterFilter++, str);
-                (*env)->DeleteLocalRef(env, str);
-            } else {
-                jstring str = (*env)->NewStringUTF(env, tempTx->inputs[j].address);
-
+            const char *inAddr = tempTx->inputs[j].address;
+            if (inAddr[0] == '\0') {
+                BRTransaction *prevTx = BRWalletTransactionForHash(_wallet, tempTx->inputs[j].txHash);
+                if (prevTx && tempTx->inputs[j].index < prevTx->outCount) {
+                    inAddr = prevTx->outputs[tempTx->inputs[j].index].address;
+                }
+            }
+            if (inAddr && inAddr[0] != '\0') {
+                jstring str = (*env)->NewStringUTF(env, inAddr);
                 (*env)->SetObjectArrayElement(env, JfromAddresses, inCountAfterFilter++, str);
                 (*env)->DeleteLocalRef(env, str);
             }
@@ -688,15 +706,21 @@ Java_com_brainwallet_wallet_BRWalletManager_publishSerializedTransaction(JNIEnv 
                                                                          jbyteArray serializedTransaction,
                                                                          jbyteArray phrase) {
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "publishSerializedTransaction");
-    if (!_peerManager) return NULL;
+    if (!_wallet || !_peerManager || !serializedTransaction || !phrase) return NULL;
 
     int txLength = (*env)->GetArrayLength(env, serializedTransaction);
     jbyte *byteTx = (*env)->GetByteArrayElements(env, serializedTransaction, 0);
+    if (!byteTx) return NULL;
     BRTransaction *tmpTx = BRTransactionParse((uint8_t *) byteTx, (size_t) txLength);
+    (*env)->ReleaseByteArrayElements(env, serializedTransaction, byteTx, JNI_ABORT);
 
     if (!tmpTx) return NULL;
 
     jbyte *bytePhrase = (*env)->GetByteArrayElements(env, phrase, 0);
+    if (!bytePhrase) {
+        BRTransactionFree(tmpTx);
+        return NULL;
+    }
     UInt512 key = UINT512_ZERO;
     char *charPhrase = (char *) bytePhrase;
     BRBIP39DeriveKey(key.u8, charPhrase, NULL);
@@ -704,14 +728,21 @@ Java_com_brainwallet_wallet_BRWalletManager_publishSerializedTransaction(JNIEnv 
     size_t seedSize = sizeof(key);
 
     BRWalletSignTransaction(_wallet, tmpTx, 0, key.u8, seedSize);
-    assert(BRTransactionIsSigned(tmpTx));
-    if (!tmpTx) return NULL;
-    BRPeerManagerPublishTx(_peerManager, tmpTx, tmpTx, callback);
+    memset(&key, 0, sizeof(key));
     (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "returning true");
+
+    if (!BRTransactionIsSigned(tmpTx)) {
+        BRTransactionFree(tmpTx);
+        return NULL;
+    }
+
     UInt256 txid = tmpTx->txHash;
+    BRPeerManagerPublishTx(_peerManager, tmpTx, tmpTx, callback);
+    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "returning true");
     jbyteArray JtxHash = (*env)->NewByteArray(env, sizeof(txid));
-    (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
+    if (JtxHash) {
+        (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
+    }
 
     return JtxHash;
 }

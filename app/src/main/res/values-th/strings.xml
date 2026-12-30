@@ -475,4 +475,8 @@
     <string name="ww3_terminal_copied">คัดลอกบันทึก SPV แล้ว</string>
     <string name="ww3_terminal_filter_all">ทั้งหมด</string>
     <string name="ww3_terminal_filter_blocks">บล็อก</string>
-    <string name="ww3_terminal_filter_errors">ข้อผิดพลาด</string></resources>
+    <string name="ww3_terminal_filter_errors">ข้อผิดพลาด</string>
+    <string name="ww3_tx_self_stake">Stake / โอนภายใน</string>
+    <string name="ww3_unknown_address">กระเป๋าเงิน / ภายใน</string>
+    <string name="ww3_stake_err_no_peers">รอการเชื่อมต่อ SPV peer ที่ใช้งานอยู่อย่างน้อยหนึ่งรายการก่อนส่ง</string>
+</resources>

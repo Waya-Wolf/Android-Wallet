@@ -475,4 +475,8 @@
     <string name="ww3_terminal_copied">SPV-log gekopieerd</string>
     <string name="ww3_terminal_filter_all">Alles</string>
     <string name="ww3_terminal_filter_blocks">Blokken</string>
-    <string name="ww3_terminal_filter_errors">Fouten</string></resources>
+    <string name="ww3_terminal_filter_errors">Fouten</string>
+    <string name="ww3_tx_self_stake">Stake / Zelf-overdracht</string>
+    <string name="ww3_unknown_address">Wallet / Intern</string>
+    <string name="ww3_stake_err_no_peers">Wacht op minstens één actieve SPV-peerverbinding voordat u verzendt.</string>
+</resources>

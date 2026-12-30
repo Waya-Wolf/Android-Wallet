@@ -563,4 +563,8 @@
     <string name="ww3_terminal_copied">SPV 로그가 복사됨</string>
     <string name="ww3_terminal_filter_all">전체</string>
     <string name="ww3_terminal_filter_blocks">블록</string>
-    <string name="ww3_terminal_filter_errors">오류</string></resources>
+    <string name="ww3_terminal_filter_errors">오류</string>
+    <string name="ww3_tx_self_stake">스테이킹 / 내부 전송</string>
+    <string name="ww3_unknown_address">지갑 / 내부</string>
+    <string name="ww3_stake_err_no_peers">전송하기 전에 활성 SPV 피어 연결을 하나 이상 기다려 주세요.</string>
+</resources>

@@ -7,6 +7,7 @@ import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.ui.screens.ww3.SpvTerminalLogBridge
 import com.brainwallet.wallet.BRPeerManager
 import com.brainwallet.wallet.BRWalletManager
+import com.platform.tools.KVStoreManager
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -48,6 +49,9 @@ class TxRepositoryImpl(
     override suspend fun refresh() = withContext(Dispatchers.IO) {
         val localItems = transactionSource.getTransactions()
             ?.toImmutableList() ?: persistentListOf()
+        if (transactionSource === BRWalletManager.getInstance()) {
+            attachTxMetadata(localItems)
+        }
         Timber.d("TxRepositoryImpl refresh: local count=${localItems.size}")
         _transactionItems.update { localItems }
 
@@ -62,11 +66,24 @@ class TxRepositoryImpl(
                 if (changed) {
                     val updated = transactionSource.getTransactions()
                         ?.toImmutableList() ?: persistentListOf()
+                    attachTxMetadata(updated)
                     _transactionItems.update { updated }
                     BRWalletManager.onBalanceChanged(BRWalletManager.getInstance().nativeBalance())
                 }
             } finally {
                 isExplorerSyncing.set(false)
+            }
+        }
+    }
+
+    private fun attachTxMetadata(items: List<TxItem>) {
+        if (items.isEmpty()) return
+        runCatching {
+            val kv = KVStoreManager.getInstance()
+            for (item in items) {
+                if (item.metaData == null && item.txHash != null) {
+                    item.metaData = kv.getTxMetaData(app, item.txHash)
+                }
             }
         }
     }

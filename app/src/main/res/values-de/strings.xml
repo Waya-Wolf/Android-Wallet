@@ -530,4 +530,8 @@
     <string name="ww3_terminal_copied">SPV-Protokoll kopiert</string>
     <string name="ww3_terminal_filter_all">Alle</string>
     <string name="ww3_terminal_filter_blocks">Blöcke</string>
-    <string name="ww3_terminal_filter_errors">Fehler</string></resources>
+    <string name="ww3_terminal_filter_errors">Fehler</string>
+    <string name="ww3_tx_self_stake">Stake / Eigenübertrag</string>
+    <string name="ww3_unknown_address">Wallet / Intern</string>
+    <string name="ww3_stake_err_no_peers">Warte vor dem Senden auf mindestens eine aktive SPV-Peer-Verbindung.</string>
+</resources>

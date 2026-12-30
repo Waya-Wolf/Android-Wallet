@@ -547,4 +547,8 @@
     <string name="ww3_terminal_copied">Registro SPV copiado</string>
     <string name="ww3_terminal_filter_all">Todo</string>
     <string name="ww3_terminal_filter_blocks">Bloques</string>
-    <string name="ww3_terminal_filter_errors">Errores</string></resources>
+    <string name="ww3_terminal_filter_errors">Errores</string>
+    <string name="ww3_tx_self_stake">Stake / Autotransferencia</string>
+    <string name="ww3_unknown_address">Billetera / Interno</string>
+    <string name="ww3_stake_err_no_peers">Espera al menos una conexión de par SPV activa antes de transmitir.</string>
+</resources>

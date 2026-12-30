@@ -32,6 +32,7 @@ import com.brainwallet.tools.util.BRCurrency
 import com.brainwallet.tools.util.BRExchange
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
 import com.brainwallet.tools.util.Utils
+import com.brainwallet.tools.util.Wwc3TransactionHelper
 import com.brainwallet.ui.theme.IBMPlexSans
 import com.brainwallet.ui.theme.mainBentoSurface
 import timber.log.Timber
@@ -49,27 +50,24 @@ fun TransactionDetail(
 ) {
     val context = LocalContext.current
 
-    // LTC address to recipient or Brainwallet user
-    val ltcAddress: String?
-
-    // determine sent vs received state
-    val wasSentVsReceived = ((currentTransaction?.received ?: 0L) - (currentTransaction?.sent ?: 0L)) < 0
-
-    // Output addresses
-    val outputAddressSet = currentTransaction?.to?.toHashSet()
     val opsSet = Utils.fetchServiceItem(context, ServiceItems.OPSALL)
         .split(",")
+        .filter { it.isNotBlank() }
         .toHashSet()
 
-    ltcAddress = outputAddressSet
-        ?.filter { it !in opsSet }
-        ?.filterNotNull()
-        ?.firstOrNull() ?: "ERROR-ADDRESS"
+    val isSelfTransfer = Wwc3TransactionHelper.isSelfTransfer(currentTransaction)
+    val wasSentVsReceived = !isSelfTransfer &&
+        ((currentTransaction?.received ?: 0L) - (currentTransaction?.sent ?: 0L)) < 0L
 
-    val toFromAddressFormatting: String = if (wasSentVsReceived) {
-        String.format(stringResource(R.string.TransactionDetails_to), ltcAddress)
-    } else {
-        String.format(stringResource(R.string.TransactionDetails_from), ltcAddress)
+    val resolvedAddress = Wwc3TransactionHelper.resolveDisplayAddress(currentTransaction, opsSet)
+    val ltcAddress: String = resolvedAddress
+        ?: currentTransaction?.txHashHexReversed?.takeIf { it.isNotBlank() }
+        ?: stringResource(R.string.ww3_unknown_address)
+
+    val toFromAddressFormatting: String = when {
+        isSelfTransfer -> stringResource(R.string.ww3_tx_self_stake)
+        wasSentVsReceived -> String.format(stringResource(R.string.TransactionDetails_to), ltcAddress)
+        else -> String.format(stringResource(R.string.TransactionDetails_from), ltcAddress)
     }
 
     val formatter = SimpleDateFormat(
@@ -77,35 +75,31 @@ fun TransactionDetail(
         LocalLocale.current.platformLocale
     )
     val dateTimestamp = formatter.format(Date(currentTransaction?.timeStamp?.times(1000L) ?: 0L))
-    val wasReceived = currentTransaction?.getSent() == 0L
-    val amountReceived =
-        BigDecimal(currentTransaction?.received ?: 0L).divide(
-            BigDecimal(ONE_LITECOIN_OF_LITOSHIS),
-            8,
-            BWConstants.ROUNDING_MODE
-        )
+    val wasReceived = (currentTransaction?.getSent() ?: 0L) == 0L
 
     val outAmounts: LongArray? = currentTransaction?.getOutAmounts()
-    var opsAmount = Long.Companion.MAX_VALUE
-    if (outAmounts?.size == 3) {
-        for (i in outAmounts.indices) {
-            val value = outAmounts[i]
-
-            if (value < opsAmount && value != 0L) {
-                opsAmount = value
-                Timber.d("timber: outAmounts size %d opsAmount value: %d", outAmounts.size, value)
+    val hasOpsOutput = opsSet.isNotEmpty() &&
+        currentTransaction?.to?.any { !it.isNullOrBlank() && it in opsSet } == true
+    var opsAmount = 0L
+    if (hasOpsOutput && outAmounts?.size == 3) {
+        var smallest = Long.MAX_VALUE
+        for (value in outAmounts) {
+            if (value in 1L until smallest) {
+                smallest = value
             }
         }
-    } else {
-        opsAmount = 0L
+        if (smallest != Long.MAX_VALUE) {
+            opsAmount = smallest
+            Timber.d("timber: outAmounts size %d opsAmount value: %d", outAmounts.size, smallest)
+        }
     }
 
     val txWasReceived = currentTransaction?.getReceived() ?: 0L
     val txWasSent = currentTransaction?.getSent() ?: 0L
 
     val sentLitoshisAmount: Long = when {
-        wasReceived -> txWasReceived
-        else -> txWasSent - txWasReceived - opsAmount
+        wasReceived || isSelfTransfer -> txWasReceived
+        else -> (txWasSent - txWasReceived - opsAmount).coerceAtLeast(0L)
     }
     val isLTCPreferred = BRSharedPrefs.getLTCViewingPreference(context)
     val iso = if (isLTCPreferred) "LTC" else BRSharedPrefs.getIsoSymbol(context)
@@ -116,16 +110,20 @@ fun TransactionDetail(
         BRExchange.getAmountFromLitoshis(context, iso, BigDecimal(sentLitoshisAmount))
     )
 
-    val amountSent =
-        BigDecimal(currentTransaction?.sent ?: 0L).divide(
-            BigDecimal(ONE_LITECOIN_OF_LITOSHIS),
-            8,
-            BWConstants.ROUNDING_MODE
-        )
-    val combinedFees = BigDecimal(currentTransaction?.fee ?: 0L) + BigDecimal(opsAmount)
-    val feesLitoshis = combinedFees.divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS))
-    val feesTotal = String.format("-WW3 $feesLitoshis")
-    val qrBitmap = QRUtils.generateQR(context, "wayawolfcoin:$ltcAddress").asImageBitmap()
+    val rawFeeSat = (currentTransaction?.fee ?: 0L).coerceAtLeast(0L)
+    val combinedFees = BigDecimal(rawFeeSat) + BigDecimal(opsAmount)
+    val feesLitoshis = combinedFees.divide(
+        BigDecimal(ONE_LITECOIN_OF_LITOSHIS),
+        8,
+        BWConstants.ROUNDING_MODE
+    ).stripTrailingZeros()
+    val feesTotal = "-${feesLitoshis.toPlainString()} WW3"
+    val qrPayload = if (!resolvedAddress.isNullOrBlank()) {
+        "wayawolfcoin:$resolvedAddress"
+    } else {
+        currentTransaction?.txHashHexReversed?.takeIf { it.isNotBlank() } ?: "wayawolfcoin:"
+    }
+    val qrBitmap = QRUtils.generateQR(context, qrPayload).asImageBitmap()
     val txIDBrowserURL: String = run {
         "${BWConstants.BLOCKCHAIR_EXPLORER_BASE_URL}${currentTransaction?.txHashHexReversed ?: ""}"
     }
@@ -306,7 +304,7 @@ fun TransactionDetail(
                     )
                     Text(
                         modifier = Modifier,
-                        text = "${currentTransaction?.metaData ?: ""}",
+                        text = currentTransaction?.metaData?.comment.orEmpty(),
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
                             fontWeight = FontWeight.Normal,

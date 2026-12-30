@@ -212,6 +212,10 @@ public class PostAuth {
     }
 
     public void onPublishTxAuth(final Context app, boolean authAsked) {
+        onPublishTxAuthWithResult(app, authAsked);
+    }
+
+    public boolean onPublishTxAuthWithResult(final Context app, boolean authAsked) {
         if (ActivityUTILS.isMainThread()) throw new NetworkOnMainThreadException();
 
         final BRWalletManager walletManager = BRWalletManager.getInstance();
@@ -224,9 +228,9 @@ public class PostAuth {
                 }.getClass().getEnclosingMethod().getName());
                 isStuckWithAuthLoop = true;
             }
-            return;
+            return false;
         }
-        if (rawSeed.length < 10) return;
+        if (rawSeed == null || rawSeed.length < 10) return false;
         final byte[] seed = TypesConverter.getNullTerminatedPhrase(rawSeed);
         try {
             if (seed.length != 0) {
@@ -235,18 +239,21 @@ public class PostAuth {
                     Timber.d("timber: onPublishTxAuth: txhash:" + Arrays.toString(txHash));
                     if (Utils.isNullOrEmpty(txHash)) {
                         Timber.d("timber: onPublishTxAuth: publishSerializedTransaction returned FALSE");
+                        transactionItem = null;
+                        return false;
                     } else {
                         TxMetaData txMetaData = new TxMetaData();
                         txMetaData.comment = transactionItem.comment;
                         KVStoreManager.getInstance().putTxMetaData(app, txMetaData, txHash);
+                        transactionItem = null;
+                        return true;
                     }
-                    transactionItem = null;
                 } else {
                     throw new NullPointerException("payment item is null");
                 }
             } else {
                 Timber.d("timber: onPublishTxAuth: seed length is 0!");
-                return;
+                return false;
             }
         } finally {
             Arrays.fill(seed, (byte) 0);
